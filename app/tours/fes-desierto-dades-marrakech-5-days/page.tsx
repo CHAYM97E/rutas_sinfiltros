@@ -16,7 +16,6 @@ import {
   Clock,
   Compass,
   ExternalLink,
-  Globe2,
   Heart,
   Hotel,
   Languages,
@@ -34,29 +33,16 @@ import {
   Users,
   Utensils,
   Wallet,
-  Waves,
   X,
 } from "lucide-react"
 import { BookingForm } from "@/components/booking-form"
 import { TourFaq } from "@/components/tour-faq"
+import { TourMapFrame } from "@/components/tour-map"
+import { TOUR_ROUTES } from "@/lib/tour-routes"
 
-/* ══ PREMIUM RESPONSIVE SVG MAP ══ */
-const MAP_STOPS = [
-  { num: 1, name: "Fez", x: 60, y: 28, side: "left" },
-  { num: 2, name: "Ifrane", x: 62, y: 32, side: "right" },
-  { num: 3, name: "Azrou", x: 60, y: 37, side: "left" },
-  { num: 4, name: "Midelt", x: 64, y: 47, side: "right" },
-  { num: 5, name: "Valle del Ziz", x: 68, y: 55, side: "right" },
-  { num: 6, name: "Merzouga", x: 70, y: 70, side: "right" },
-  { num: 7, name: "Rissani", x: 67, y: 72, side: "left" },
-  { num: 8, name: "Todra Gorge", x: 55, y: 64, side: "left" },
-  { num: 9, name: "Valle del Dades", x: 50, y: 67, side: "left" },
-  { num: 10, name: "Ouarzazate", x: 41, y: 73, side: "left" },
-  { num: 11, name: "Ait Ben Haddou", x: 36, y: 71, side: "left" },
-  { num: 12, name: "Marrakech", x: 30, y: 62, side: "left" },
-]
+/* ══ Mapa real de la ruta (paradas en lib/tour-routes.ts) ══ */
+const MAP_STOPS = TOUR_ROUTES["fes-desierto-dades-marrakech-5-days"]
 
-const ROUTE_ORDER = MAP_STOPS.map((s) => s.num)
 const ALL_STOPS = MAP_STOPS.map((s) => s.name)
 
 const mapFullUrl = `https://www.google.com/maps/dir/${[
@@ -64,203 +50,6 @@ const mapFullUrl = `https://www.google.com/maps/dir/${[
   "Merzouga", "Rissani", "Todra Gorge", "Dades Valley",
   "Ouarzazate", "Ait Ben Haddou", "Marrakech",
 ].map((s) => encodeURIComponent(s)).join("/")}`
-
-function RouteMap() {
-  const points = ROUTE_ORDER.map((n) => MAP_STOPS.find((s) => s.num === n)!)
-  const pathD = points.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x} ${p.y}`).join(" ")
-
-  return (
-    <div className="w-full overflow-hidden rounded-2xl border border-emerald-900/10 bg-[#10251f] shadow-xl">
-      <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-6">
-        <div>
-          <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-emerald-400">
-            Morocco · Private Journey
-          </p>
-          <h3 className="mt-1 text-sm font-bold text-white sm:text-base">
-            Fez to Marrakech
-          </h3>
-        </div>
-        <span className="shrink-0 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1 text-[10px] font-semibold text-emerald-300">
-          12 Stops
-        </span>
-      </div>
-
-      <div className="w-full px-2 py-3 sm:px-5 sm:py-5">
-        <svg
-          viewBox="0 0 100 100"
-          className="mx-auto block h-auto w-full max-w-[680px]"
-          role="img"
-          aria-label="Mapa de la ruta desde Fez hasta Marrakech"
-        >
-          <defs>
-            <linearGradient id="premiumLand" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#29483a" />
-              <stop offset="100%" stopColor="#1b332b" />
-            </linearGradient>
-            <linearGradient id="premiumRoute" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#34d399" />
-              <stop offset="100%" stopColor="#fbbf24" />
-            </linearGradient>
-            <pattern id="premiumTexture" width="5" height="5" patternUnits="userSpaceOnUse">
-              <path d="M0 5L5 0" stroke="#ffffff" strokeOpacity=".035" strokeWidth=".2" />
-            </pattern>
-            <filter id="premiumGlow">
-              <feGaussianBlur stdDeviation="1.2" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-          </defs>
-
-          <rect width="100" height="100" rx="3" fill="#142d35" />
-
-          <path
-            d="M52 2 L62 8 L81 12 L90 20 L85 35 L97 55 L80 62 L72 70 L60 78 L40 88 L22 98 L8 96 L12 82 L20 68 L28 52 L34 35 L42 28 L48 15 Z"
-            fill="url(#premiumLand)"
-            stroke="#8cae8d"
-            strokeWidth=".65"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M52 2 L62 8 L81 12 L90 20 L85 35 L97 55 L80 62 L72 70 L60 78 L40 88 L22 98 L8 96 L12 82 L20 68 L28 52 L34 35 L42 28 L48 15 Z"
-            fill="url(#premiumTexture)"
-          />
-
-          <path
-            d="M29 56 Q40 47 49 54 T70 57 M25 74 Q42 65 57 72 T78 75 M38 31 Q50 23 63 30"
-            fill="none"
-            stroke="#c4d7b7"
-            strokeOpacity=".2"
-            strokeWidth=".45"
-          />
-
-          <text
-            x="8"
-            y="42"
-            fontSize="3"
-            fontStyle="italic"
-            fill="#8ebbc5"
-            transform="rotate(-64 8 42)"
-          >
-            Océano Atlántico
-          </text>
-          <text x="86" y="42" fontSize="2.6" fill="#8ebbc5" opacity=".8">
-            Argelia
-          </text>
-          <text x="56" y="88" fontSize="3.2" fill="#d8b879" opacity=".45" letterSpacing=".8">
-            SAHARA
-          </text>
-          <text x="43" y="48" fontSize="2.5" fill="#d8cba7" opacity=".5" letterSpacing=".5">
-            ATLAS
-          </text>
-
-          <path
-            d={pathD}
-            fill="none"
-            stroke="#34d399"
-            strokeOpacity=".15"
-            strokeWidth="3"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            filter="url(#premiumGlow)"
-          />
-          <path
-            d={pathD}
-            fill="none"
-            stroke="url(#premiumRoute)"
-            strokeWidth=".9"
-            strokeDasharray="2.2 1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-
-          {MAP_STOPS.map((s) => {
-            const right = s.side === "right"
-            const labelX = s.x + (right ? 3.8 : -3.8)
-
-            return (
-              <g key={s.num}>
-                <title>{`${s.num}. ${s.name}`}</title>
-                <circle cx={s.x} cy={s.y} r="3.8" fill="#34d399" opacity=".13" />
-                <circle
-                  cx={s.x}
-                  cy={s.y}
-                  r="2.6"
-                  fill="#10251f"
-                  stroke="#6ee7b7"
-                  strokeWidth=".65"
-                />
-                <text
-                  x={s.x}
-                  y={s.y + .05}
-                  dominantBaseline="central"
-                  textAnchor="middle"
-                  fontSize="2.5"
-                  fontWeight="800"
-                  fill="#d1fae5"
-                >
-                  {s.num}
-                </text>
-                <path
-                  d={`M ${s.x + (right ? 2.7 : -2.7)} ${s.y} L ${labelX + (right ? -.5 : .5)} ${s.y}`}
-                  stroke="#a7f3d0"
-                  strokeOpacity=".65"
-                  strokeWidth=".35"
-                />
-                <text
-                  x={labelX}
-                  y={s.y + .8}
-                  textAnchor={right ? "start" : "end"}
-                  fontSize="2.7"
-                  fontWeight="700"
-                  fill="#f0fdf4"
-                  paintOrder="stroke"
-                  stroke="#18352b"
-                  strokeWidth=".8"
-                  strokeLinejoin="round"
-                >
-                  {s.name}
-                </text>
-              </g>
-            )
-          })}
-
-          <g transform="translate(87 12)">
-            <circle r="4.5" fill="#ffffff" fillOpacity=".06" stroke="#ffffff" strokeOpacity=".25" strokeWidth=".3" />
-            <path d="M0 -3 L1.3 1 L0 .3 L-1.3 1 Z" fill="#fbbf24" />
-            <text x="0" y="-5.5" textAnchor="middle" fontSize="2" fill="#e5e7eb">N</text>
-          </g>
-
-          <text x="5" y="95" fontSize="2.2" fill="#a7c5b5" letterSpacing=".5">
-            RUTA SIN FILTROS
-          </text>
-        </svg>
-      </div>
-
-      <div className="flex flex-col gap-3 border-t border-white/10 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <div className="flex flex-wrap items-center gap-3 text-[10px] text-emerald-100/75">
-          <span className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-emerald-400" />
-            Route stops
-          </span>
-          <span className="flex items-center gap-1.5">
-            <span className="h-0.5 w-5 bg-amber-400" />
-            Journey route
-          </span>
-        </div>
-        <a
-          href={mapFullUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center justify-center rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-2.5 text-xs font-semibold text-emerald-200 transition hover:bg-emerald-400/20"
-        >
-          Open route in Google Maps ↗
-        </a>
-      </div>
-    </div>
-  )
-}
 
 function InfoCell({ icon, label, value }: { icon: ReactNode; label: string; value: string }) {
   return (
@@ -727,7 +516,17 @@ export default function FesDesiertoDadesMarrakechClient() {
                     <span className="text-xs text-gray-400">Pasa el cursor por los números</span>
                   </div>
                   <div className="flex-1 bg-white p-6">
-                    <RouteMap />
+                    <TourMapFrame
+                      variant="forest"
+                      stops={MAP_STOPS}
+                      eyebrow="Morocco · Private Journey"
+                      title="Fez to Marrakech"
+                      badge="12 Stops"
+                      legendStops="Route stops"
+                      legendRoute="Journey route"
+                      mapFullUrl={mapFullUrl}
+                      linkLabel="Open route in Google Maps ↗"
+                    />
                   </div>
                   <div className="flex items-center justify-between gap-3 border-t border-gray-100 bg-gray-50 px-5 py-3">
                     <span className="text-xs text-gray-500">¿Quieres navegar la ruta real?</span>

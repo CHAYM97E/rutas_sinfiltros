@@ -1,0 +1,75 @@
+/* Estilos del mapa interactivo de los tours (Leaflet).
+   Los colores llegan como variables CSS desde map-themes.ts. */
+
+.rsf-tour-map.leaflet-container {
+  background: var(--rsf-map-bg);
+  font-family: inherit;
+}
+
+.rsf-tour-map .leaflet-tile-pane {
+  filter: var(--rsf-tile-filter);
+}
+
+.rsf-map-marker {
+  background: transparent;
+  border: 0;
+}
+
+.rsf-map-marker__pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background: var(--rsf-marker-fill);
+  border: 2px solid var(--rsf-marker-border);
+  color: var(--rsf-marker-text);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.28);
+  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.leaflet-marker-icon:hover .rsf-map-marker__pin,
+.leaflet-marker-icon:focus-visible .rsf-map-marker__pin,
+.rsf-map-marker--active .rsf-map-marker__pin {
+  transform: scale(1.12);
+  background: var(--rsf-marker-active-fill);
+  color: var(--rsf-marker-active-text);
+}
+
+.leaflet-marker-icon:focus-visible {
+  outline: none;
+}
+
+.leaflet-marker-icon:focus-visible .rsf-map-marker__pin {
+  box-shadow: 0 0 0 3px var(--rsf-marker-border);
+}
+
+.rsf-map-label.leaflet-tooltip {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0 2px;
+  color: var(--rsf-label-text);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  text-shadow:
+    0 0 2px var(--rsf-label-halo),
+    0 0 3px var(--rsf-label-halo),
+    1px 1px 0 var(--rsf-label-halo),
+    -1px -1px 0 var(--rsf-label-halo),
+    1px -1px 0 var(--rsf-label-halo),
+    -1px 1px 0 var(--rsf-label-halo);
+}
+
+.rsf-map-label.leaflet-tooltip::before {
+  display: none;
+}
+
+.rsf-tour-map .leaflet-control-attribution {
+  font-size: 10px;
+}

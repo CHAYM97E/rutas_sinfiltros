@@ -1,7 +1,7 @@
 "use client"
 
 import Image from "next/image"
-import { Fragment, type ReactNode, useEffect, useMemo, useState, useRef } from "react"
+import { Fragment, useEffect, useMemo, useState, useRef } from "react"
 import {
   ArrowRight,
   Award,
@@ -24,128 +24,19 @@ import {
 import { BookingForm } from "@/components/booking-form"
 import { TourFaq } from "@/components/tour-faq"
 import { Tour } from "@/lib/tours-data"
+import { TourMap } from "@/components/tour-map"
+import { buildRouteFromNames } from "@/lib/geo/route"
 
-/* ══ Mapa SVG dinámico ══ */
-const CITY_COORDS: Record<string, { x: number; y: number }> = {
-  "Marrakech": { x: 30, y: 62 },
-  "Fes": { x: 60, y: 28 },
-  "Fez": { x: 60, y: 28 },
-  "Casablanca": { x: 34, y: 35 },
-  "Tanger": { x: 52, y: 4 },
-  "Tánger": { x: 52, y: 4 },
-  "Chefchaouen": { x: 57, y: 12 },
-  "Merzouga": { x: 70, y: 70 },
-  "Ouarzazate": { x: 41, y: 73 },
-  "Ait Ben Haddou": { x: 36, y: 71 },
-  "Valle del Dades": { x: 50, y: 67 },
-  "Dades Valley": { x: 50, y: 67 },
-  "Todra Gorge": { x: 55, y: 64 },
-  "Gargantas del Todra": { x: 55, y: 64 },
-  "Midelt": { x: 64, y: 47 },
-  "Ifrane": { x: 62, y: 32 },
-  "Azrou": { x: 60, y: 37 },
-  "Rabat": { x: 42, y: 28 },
-  "Agadir": { x: 14, y: 80 },
-  "Essaouira": { x: 12, y: 65 },
-  "Errachidia": { x: 68, y: 50 },
-  "Valle del Ziz": { x: 68, y: 55 },
-  "Ziz Valley": { x: 68, y: 55 },
-  "Rissani": { x: 65, y: 75 },
-  "Zagora": { x: 45, y: 85 },
-  "M'Hamid": { x: 48, y: 92 },
-  "M'Hamid El Ghizlane": { x: 48, y: 92 },
-  "Dakhla": { x: 5, y: 95 },
-  "Laguna de Dakhla": { x: 8, y: 92 },
-  "Isla Blanca": { x: 3, y: 98 },
-  "Volubilis": { x: 55, y: 25 },
-  "Meknes": { x: 52, y: 30 },
-  "Tizi n'Tichka": { x: 38, y: 65 },
-  "Setti Fatma": { x: 35, y: 68 },
-}
-
-function RouteMap({ stops }: { stops: { name: string }[] }) {
-  const points = stops.map((s) => ({
-    name: s.name,
-    ...(CITY_COORDS[s.name] || { x: 50, y: 50 }),
-  }))
-
-  const pathD = points
-    .map((p, i) => `${i === 0 ? "M" : "L"} ${p.x} ${p.y}`)
-    .join(" ")
-
+/* ══ Mapa real de la ruta: coordenadas de lib/geo/places.ts ══ */
+function RouteMap({ stops, title }: { stops: { name: string }[]; title: string }) {
+  const route = useMemo(() => buildRouteFromNames(stops.map((s) => s.name)), [stops])
   return (
-    <svg
-      viewBox="0 0 100 100"
-      className="mx-auto w-full max-w-[540px]"
-      role="img"
-      aria-label="Mapa ilustrado de la ruta"
-    >
-      <text
-        x="8"
-        y="42"
-        fontSize="3"
-        fontStyle="italic"
-        fill="#CBD5E1"
-        transform="rotate(-64 8 42)"
-      >
-        Océano Atlántico
-      </text>
-
-      <text
-        x="86"
-        y="42"
-        fontSize="2.6"
-        fontStyle="italic"
-        fill="#CBD5E1"
-      >
-        Argelia
-      </text>
-
-      <path
-        d="M52 2 L62 8 L81 12 L90 20 L85 35 L97 55 L80 62 L72 70 L60 78 L40 88 L22 98 L8 96 L12 82 L20 68 L28 52 L34 35 L42 28 L48 15 Z"
-        fill="#ECFDF5"
-        stroke="#A7F3D0"
-        strokeWidth="0.6"
-        strokeLinejoin="round"
-      />
-
-      <path
-        d={pathD}
-        fill="none"
-        stroke="#10B981"
-        strokeWidth="0.8"
-        strokeDasharray="2 1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-
-      {points.map((p, i) => (
-        <g key={i} className="cursor-pointer">
-          <title>{`${i + 1}. ${p.name}`}</title>
-
-          <circle
-            cx={p.x}
-            cy={p.y}
-            r="2.7"
-            fill="#059669"
-            stroke="#ffffff"
-            strokeWidth="0.7"
-          />
-
-          <text
-            x={p.x}
-            y={p.y}
-            dominantBaseline="central"
-            textAnchor="middle"
-            fontSize="2.7"
-            fontWeight="700"
-            fill="#ffffff"
-          >
-            {i + 1}
-          </text>
-        </g>
-      ))}
-    </svg>
+    <TourMap
+      stops={route}
+      theme="emerald"
+      title={title}
+      className="mx-auto aspect-square max-w-[540px] rounded-xl"
+    />
   )
 }
 
@@ -512,7 +403,7 @@ export default function TourPageClient({ tour }: { tour: Tour }) {
               </div>
 
               <div className="mt-6 overflow-hidden rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-                <RouteMap stops={tour.stops || []} />
+                <RouteMap stops={tour.stops || []} title={tour.title} />
               </div>
             </section>
 

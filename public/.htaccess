@@ -1,4 +1,4 @@
-Options -MultiViews
+Options -MultiViews -Indexes
 RewriteEngine On
 RewriteBase /
 
@@ -17,3 +17,13 @@ RewriteRule ^(.*)$ $1/ [R=301,L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
 RewriteRule ^(.*)$ $1/index.html [L]
+
+# Cabeceras de seguridad básicas (solo si mod_headers está disponible).
+# No se define Content-Security-Policy ni HSTS: requieren validar antes los
+# dominios externos (mapas, analítica, imágenes) y que todo el sitio use HTTPS.
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+</IfModule>

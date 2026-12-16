@@ -6,6 +6,12 @@ __v0_jsx-dev-runtime.ts
 # Common ignores
 node_modules/
 .next/
-.env*.local
+# Variables de entorno: nunca se suben (sí la plantilla .env.example)
+.env
+.env.*
+!.env.example
 .DS_Store
 .vercel
+
+# Archivos generados por TypeScript
+*.tsbuildinfo

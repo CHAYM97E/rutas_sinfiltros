@@ -22,7 +22,6 @@ import {
   Mail,
   MapPin,
   MessageCircle,
-  Mountain,
   Phone,
   Route,
   ShieldCheck,
@@ -33,11 +32,12 @@ import {
   Users,
   Utensils,
   Wallet,
-  Waves,
   X,
 } from "lucide-react"
 import { BookingForm } from "@/components/booking-form"
 import { TourFaq } from "@/components/tour-faq"
+import { TourMap } from "@/components/tour-map"
+import { TOUR_ROUTES } from "@/lib/tour-routes"
 
 export const metadata: Metadata = {
   title: "Del Norte Azul a las Dunas del Sahara | 5 Días Tour Privado",
@@ -45,55 +45,13 @@ export const metadata: Metadata = {
     "Un gran viaje de lujo de 5 días desde Tánger pasando por Chefchaouen, Fez, el desierto del Sahara y Ait Ben Haddou hasta llegar a la vibrante ciudad de Marrakech.",
 }
 
-/* ══ Mapa SVG propio — Ruta Tánger → Marrakech vía Merzouga ══ */
-const MAP_STOPS = [
-  { num: 1, name: "Tánger", x: 52, y: 4 },
-  { num: 2, name: "Chefchaouen", x: 57, y: 12 },
-  { num: 3, name: "Fez", x: 60, y: 28 },
-  { num: 4, name: "Ifrane", x: 62, y: 32 },
-  { num: 5, name: "Azrou", x: 60, y: 37 },
-  { num: 6, name: "Midelt", x: 64, y: 47 },
-  { num: 7, name: "Valle del Ziz", x: 68, y: 55 },
-  { num: 8, name: "Merzouga", x: 70, y: 70 },
-  { num: 9, name: "Todra Gorge", x: 55, y: 64 },
-  { num: 10, name: "Valle del Dades", x: 50, y: 67 },
-  { num: 11, name: "Ouarzazate", x: 41, y: 73 },
-  { num: 12, name: "Ait Ben Haddou", x: 36, y: 71 },
-  { num: 13, name: "Tizi n'Tichka", x: 38, y: 65 },
-  { num: 14, name: "Marrakech", x: 30, y: 62 },
-]
-const ROUTE_ORDER = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+/* ══ Mapa real de la ruta (paradas en lib/tour-routes.ts) ══ */
+const MAP_STOPS = TOUR_ROUTES["tanger-a-marrakech-via-merzouga-5-dias"]
 const ALL_STOPS = MAP_STOPS.map((s) => s.name)
 const mapFullUrl = `https://www.google.com/maps/dir/${[
   "Tanger", "Chefchaouen", "Fez", "Midelt", "Merzouga",
   "Todra Gorge", "Dades Valley", "Ouarzazate", "Ait Ben Haddou", "Marrakech",
 ].map((s) => encodeURIComponent(s)).join("/")}`
-
-function RouteMap() {
-  const points = ROUTE_ORDER.map((n) => MAP_STOPS.find((s) => s.num === n)!)
-  const pathD = points.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x} ${p.y}`).join(" ")
-  return (
-    <svg viewBox="0 0 100 100" className="mx-auto w-full max-w-[540px]" role="img" aria-label="Mapa ilustrado de la ruta">
-      <text x="8" y="42" fontSize="3" fontStyle="italic" fill="#CBD5E1" transform="rotate(-64 8 42)">Océano Atlántico</text>
-      <text x="60" y="3.5" fontSize="2.6" fontStyle="italic" fill="#CBD5E1">Mar Mediterráneo</text>
-      <text x="86" y="42" fontSize="2.6" fontStyle="italic" fill="#CBD5E1">Argelia</text>
-      <path
-        d="M52 2 L62 8 L81 12 L90 20 L85 35 L97 55 L80 62 L72 70 L60 78 L40 88 L22 98 L8 96 L12 82 L20 68 L28 52 L34 35 L42 28 L48 15 Z"
-        fill="#ECFDF5" stroke="#A7F3D0" strokeWidth="0.6" strokeLinejoin="round"
-      />
-      <path d={pathD} fill="none" stroke="#10B981" strokeWidth="0.8" strokeDasharray="2 1.6" strokeLinecap="round" strokeLinejoin="round" />
-      {MAP_STOPS.map((s) => (
-        <g key={s.num} className="cursor-pointer">
-          <title>{`${s.num}. ${s.name}`}</title>
-          <circle cx={s.x} cy={s.y} r="2.7" fill="#059669" stroke="#ffffff" strokeWidth="0.7" />
-          <text x={s.x} y={s.y} dominantBaseline="central" textAnchor="middle" fontSize="2.7" fontWeight="700" fill="#ffffff">
-            {s.num}
-          </text>
-        </g>
-      ))}
-    </svg>
-  )
-}
 
 function InfoCell({ icon, label, value }: { icon: ReactNode; label: string; value: string }) {
   return (
@@ -504,7 +462,7 @@ export default function TangerToMarrakechViaMerzougaPage() {
                     <span className="text-xs text-gray-400">Pasa el cursor por los números</span>
                   </div>
                   <div className="flex-1 bg-white p-6">
-                    <RouteMap />
+                    <TourMap stops={MAP_STOPS} theme="emerald" title="Tánger → Marrakech" className="mx-auto aspect-square max-w-[540px] rounded-xl" />
                   </div>
                   <div className="flex items-center justify-between gap-3 border-t border-gray-100 bg-gray-50 px-5 py-3">
                     <span className="text-xs text-gray-500">¿Quieres navegar la ruta real?</span>

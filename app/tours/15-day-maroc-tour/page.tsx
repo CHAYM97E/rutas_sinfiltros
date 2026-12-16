@@ -40,257 +40,14 @@ import {
 } from "lucide-react"
 import { BookingForm } from "@/components/booking-form"
 import { TourFaq } from "@/components/tour-faq"
+import { TourMapFrame } from "@/components/tour-map"
+import { TOUR_ROUTES } from "@/lib/tour-routes"
 
-const MAP_STOPS = [
-  { num: 1, name: "Agadir", x: 245, y: 520, side: "left" as const },
-  { num: 2, name: "Taroudant", x: 320, y: 445, side: "right" as const },
-  { num: 3, name: "Taliouine", x: 390, y: 375, side: "right" as const },
-  { num: 4, name: "Ouarzazate", x: 485, y: 315, side: "right" as const },
-  { num: 5, name: "Boumalne Dades", x: 565, y: 265, side: "right" as const },
-  { num: 6, name: "Tinghir", x: 620, y: 300, side: "right" as const },
-  { num: 7, name: "Merzouga", x: 735, y: 350, side: "right" as const },
-  { num: 8, name: "Rissani", x: 690, y: 390, side: "left" as const },
-  { num: 9, name: "Zagora", x: 565, y: 430, side: "left" as const },
-  { num: 10, name: "M'Hamid", x: 510, y: 485, side: "left" as const },
-  { num: 11, name: "Foum Zguid", x: 420, y: 510, side: "left" as const },
-  { num: 12, name: "Tata", x: 345, y: 485, side: "left" as const },
-  { num: 13, name: "Essaouira", x: 155, y: 350, side: "left" as const },
-  { num: 14, name: "Marrakech", x: 350, y: 290, side: "left" as const },
-]
+const MAP_STOPS = TOUR_ROUTES["15-day-maroc-tour"]
 
-const ROUTE_ORDER = MAP_STOPS.map((stop) => stop.num)
 const ALL_STOPS = MAP_STOPS.map((stop) => stop.name)
 
 const mapFullUrl = `https://www.google.com/maps/dir/${ALL_STOPS.map((stop) => encodeURIComponent(stop)).join("/")}`
-
-function RouteMap() {
-  const [activeStop, setActiveStop] = useState<number | null>(null)
-
-  const routePoints = ROUTE_ORDER
-    .map((num) => MAP_STOPS.find((stop) => stop.num === num))
-    .filter(Boolean) as typeof MAP_STOPS
-
-  const routePath = routePoints
-    .map((stop, index) => `${index === 0 ? "M" : "L"} ${stop.x} ${stop.y}`)
-    .join(" ")
-
-  return (
-    <div className="w-full overflow-hidden rounded-2xl border border-amber-900/20 bg-[#101b1b] shadow-2xl">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-4 py-4 sm:px-6">
-        <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-amber-400">
-            Morocco · Grand Route
-          </p>
-          <h3 className="mt-1 text-lg font-bold text-white sm:text-xl">
-            The Ultimate Moroccan Journey
-          </h3>
-        </div>
-        <span className="rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 text-xs font-semibold text-amber-300">
-          {MAP_STOPS.length} Destinations
-        </span>
-      </div>
-
-      <div className="relative w-full">
-        <svg
-          viewBox="0 0 900 650"
-          className="block h-auto w-full"
-          role="img"
-          aria-label="Map of the Grand Tour of Morocco with fourteen destinations"
-        >
-          <defs>
-            <linearGradient id="mapLand" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#263b32" />
-              <stop offset="100%" stopColor="#172923" />
-            </linearGradient>
-            <linearGradient id="mapSea" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#132c36" />
-              <stop offset="100%" stopColor="#0c202b" />
-            </linearGradient>
-            <linearGradient id="routeGradient" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#fbbf24" />
-              <stop offset="100%" stopColor="#f97316" />
-            </linearGradient>
-            <filter id="mapGlow">
-              <feGaussianBlur stdDeviation="5" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-            <pattern id="mapTexture" width="38" height="38" patternUnits="userSpaceOnUse">
-              <path d="M0 38L38 0M-10 10L10 -10M28 48L48 28" stroke="#ffffff" strokeOpacity=".025" strokeWidth="1" />
-            </pattern>
-          </defs>
-
-          <rect width="900" height="650" fill="url(#mapSea)" />
-
-          {Array.from({ length: 12 }).map((_, i) => (
-            <path
-              key={i}
-              d={`M ${i * 90 - 30} ${70 + i * 35} Q ${i * 90 + 30} ${90 + i * 35} ${i * 90 + 70} ${70 + i * 35}`}
-              fill="none"
-              stroke="#6ba3a8"
-              strokeOpacity=".08"
-              strokeWidth="1.5"
-            />
-          ))}
-
-          <path
-            d="M125 0 L900 0 L900 650 L0 650 L0 520 L65 470 L95 390 L115 310 L105 230 L130 160 Z"
-            fill="url(#mapLand)"
-            stroke="#8eaa83"
-            strokeOpacity=".35"
-            strokeWidth="2"
-          />
-          <path
-            d="M125 0 L900 0 L900 650 L0 650 L0 520 L65 470 L95 390 L115 310 L105 230 L130 160 Z"
-            fill="url(#mapTexture)"
-          />
-
-          <path
-            d="M250 160 Q370 90 500 155 T760 170 M180 250 Q320 190 450 235 T760 250 M220 370 Q350 300 510 350 T780 370 M170 480 Q350 410 530 460 T790 480"
-            fill="none"
-            stroke="#d6c59b"
-            strokeOpacity=".12"
-            strokeWidth="2"
-          />
-
-          <path
-            d="M330 180 Q390 145 450 190 L510 220 L480 270 L420 260 L370 230 Z"
-            fill="#b8a77b"
-            fillOpacity=".12"
-          />
-          <path
-            d="M500 380 Q610 330 760 390 L800 520 L650 580 L500 530 L430 450 Z"
-            fill="#d1a35b"
-            fillOpacity=".12"
-          />
-
-          <text x="35" y="315" fill="#8fb4bb" fontSize="17" letterSpacing="5" transform="rotate(-90 35 315)" opacity=".65">
-            ATLANTIC OCEAN
-          </text>
-          <text x="615" y="545" fill="#d8b879" fontSize="22" fontWeight="700" letterSpacing="8" opacity=".25">
-            SAHARA
-          </text>
-          <text x="420" y="205" fill="#d8c9a2" fontSize="14" letterSpacing="5" opacity=".3">
-            HIGH ATLAS
-          </text>
-
-          <path
-            d={routePath}
-            fill="none"
-            stroke="#f59e0b"
-            strokeOpacity=".13"
-            strokeWidth="13"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            filter="url(#mapGlow)"
-          />
-          <path
-            d={routePath}
-            fill="none"
-            stroke="url(#routeGradient)"
-            strokeWidth="4"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeDasharray="9 7"
-          />
-
-          {MAP_STOPS.map((stop) => {
-            const isActive = activeStop === stop.num
-            const labelX = stop.x + (stop.side === "right" ? 19 : -19)
-            const anchor = stop.side === "right" ? "start" : "end"
-
-            return (
-              <g
-                key={stop.num}
-                onMouseEnter={() => setActiveStop(stop.num)}
-                onMouseLeave={() => setActiveStop(null)}
-                onClick={() => setActiveStop(isActive ? null : stop.num)}
-                className="cursor-pointer"
-              >
-                <circle cx={stop.x} cy={stop.y} r={isActive ? 22 : 17} fill="#f59e0b" opacity=".13" />
-                <circle
-                  cx={stop.x}
-                  cy={stop.y}
-                  r={isActive ? 13 : 11}
-                  fill={isActive ? "#fbbf24" : "#172923"}
-                  stroke="#fbbf24"
-                  strokeWidth="2.5"
-                />
-                <text
-                  x={stop.x}
-                  y={stop.y + 4}
-                  textAnchor="middle"
-                  fontSize="10"
-                  fontWeight="800"
-                  fill={isActive ? "#172923" : "#fbbf24"}
-                >
-                  {stop.num}
-                </text>
-                <path
-                  d={`M ${stop.x + (stop.side === "right" ? 12 : -12)} ${stop.y} L ${labelX + (stop.side === "right" ? -5 : 5)} ${stop.y}`}
-                  stroke="#fbbf24"
-                  strokeOpacity=".65"
-                  strokeWidth="1"
-                />
-                <text
-                  x={labelX}
-                  y={stop.y + 4}
-                  textAnchor={anchor}
-                  fontSize="13"
-                  fontWeight={isActive ? "800" : "600"}
-                  fill={isActive ? "#fbbf24" : "#f3ead7"}
-                  paintOrder="stroke"
-                  stroke="#172923"
-                  strokeWidth="4"
-                  strokeLinejoin="round"
-                >
-                  {stop.name}
-                </text>
-              </g>
-            )
-          })}
-
-          <g transform="translate(835 55)">
-            <circle r="25" fill="#ffffff" fillOpacity=".05" stroke="#ffffff" strokeOpacity=".2" />
-            <path d="M0 -16 L6 5 L0 1 L-6 5 Z" fill="#fbbf24" />
-            <text x="0" y="-31" textAnchor="middle" fontSize="10" fill="#d6d3c8" fontWeight="700">N</text>
-          </g>
-
-          <text x="28" y="615" fontSize="11" fill="#a8b6a7" letterSpacing="2">
-            RUTA SIN FILTROS
-          </text>
-          <text x="870" y="615" textAnchor="end" fontSize="10" fill="#a8b6a7" letterSpacing="1">
-            MOROCCO · 2026
-          </text>
-        </svg>
-      </div>
-
-      <div className="flex flex-col gap-3 border-t border-white/10 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-stone-300">
-          <span className="flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
-            Route stops
-          </span>
-          <span className="flex items-center gap-2">
-            <span className="h-0.5 w-5 bg-orange-400" />
-            Journey route
-          </span>
-        </div>
-        <a
-          href={mapFullUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 rounded-full border border-amber-400/40 bg-amber-400/10 px-4 py-2.5 text-xs font-bold text-amber-300 transition hover:bg-amber-400/20"
-        >
-          Open route in Google Maps
-          <ArrowUpRight className="h-4 w-4" />
-        </a>
-      </div>
-    </div>
-  )
-}
 
 function InfoCell({ icon, label, value }: { icon: ReactNode; label: string; value: string }) {
   return (
@@ -862,7 +619,22 @@ export default function Maroc15DayTourClient() {
                     <span className="text-xs text-gray-400">Interactivo</span>
                   </div>
                   <div className="flex-1 bg-white p-6">
-                    <RouteMap />
+                    <TourMapFrame
+                      variant="amber"
+                      stops={MAP_STOPS}
+                      eyebrow="Morocco · Grand Route"
+                      title="The Ultimate Moroccan Journey"
+                      badge={`${MAP_STOPS.length} Destinations`}
+                      legendStops="Route stops"
+                      legendRoute="Journey route"
+                      mapFullUrl={mapFullUrl}
+                      linkLabel={
+                        <>
+                          Open route in Google Maps
+                          <ArrowUpRight className="h-4 w-4" />
+                        </>
+                      }
+                    />
                   </div>
                   <div className="flex items-center justify-between gap-3 border-t border-gray-100 bg-gray-50 px-5 py-3">
                     <span className="text-xs text-gray-500">¿Quieres navegar la ruta real?</span>

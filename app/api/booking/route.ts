@@ -1,34 +1,49 @@
-
 import { Resend } from "resend";
 import { NextResponse } from "next/server";
 
+import {
+  escapeHtml,
+  FIELD_LIMITS,
+  getMailConfig,
+  isValidEmail,
+  readJsonObject,
+  readText,
+  singleLine,
+} from "@/lib/server/mail";
+
+/** Valores del selector del formulario: "1"…"4" y "5+". */
+const TRAVELERS_PATTERN = /^\d{1,3}\+?$/;
+
 export async function POST(req: Request) {
   try {
-    const apiKey = process.env.RESEND_API_KEY;
+    const { apiKey, recipient, from } = getMailConfig("BOOKING_RECIPIENT_EMAIL");
 
     if (!apiKey) {
+      console.error("RESEND_API_KEY is missing");
       return NextResponse.json(
         { success: false, error: "El servicio de correo no está configurado." },
         { status: 500 }
       );
     }
 
-    const {
-      tourTitle,
-      name,
-      email,
-      phone,
-      travelDate,
-      travelers,
-      specialRequests,
-    } = await req.json();
+    const body = await readJsonObject(req);
+    const tourTitle = readText(body?.tourTitle, FIELD_LIMITS.short, true);
+    const name = readText(body?.name, FIELD_LIMITS.short, true);
+    const email = readText(body?.email, FIELD_LIMITS.email, true);
+    const phone = readText(body?.phone, FIELD_LIMITS.phone, false);
+    const travelDate = readText(body?.travelDate, FIELD_LIMITS.short, true);
+    const specialRequests = readText(body?.specialRequests, FIELD_LIMITS.long, false);
+    const travelers = readText(String(body?.travelers ?? ""), 4, true);
 
     if (
-      !tourTitle?.trim() ||
-      !name?.trim() ||
-      !email?.trim() ||
-      !travelDate?.trim() ||
-      !travelers
+      tourTitle === null ||
+      name === null ||
+      email === null ||
+      travelDate === null ||
+      phone === null ||
+      specialRequests === null ||
+      travelers === null ||
+      !TRAVELERS_PATTERN.test(travelers)
     ) {
       return NextResponse.json(
         { success: false, error: "Faltan campos obligatorios." },
@@ -36,25 +51,20 @@ export async function POST(req: Request) {
       );
     }
 
-    const escapeHtml = (value: unknown) =>
-      String(value ?? "").replace(/[&<>"']/g, (char) => {
-        const entities: Record<string, string> = {
-          "&": "&amp;",
-          "<": "&lt;",
-          ">": "&gt;",
-          '"': "&quot;",
-          "'": "&#39;",
-        };
-        return entities[char];
-      });
+    if (!isValidEmail(email)) {
+      return NextResponse.json(
+        { success: false, error: "Formato de correo electrónico no válido." },
+        { status: 400 }
+      );
+    }
 
     const resend = new Resend(apiKey);
 
     const { data, error } = await resend.emails.send({
-      from: "Ruta Sin Filtros <onboarding@resend.dev>",
-      to: ["maroctraveltour@gmail.com"],
-      replyTo: email.trim(),
-      subject: `Nueva reserva: ${tourTitle.trim()}`,
+      from,
+      to: [recipient],
+      replyTo: email,
+      subject: `Nueva reserva: ${singleLine(tourTitle)}`,
       html: `
         <div style="font-family:Arial,sans-serif;padding:20px;color:#333;">
           <h2>Nueva solicitud de reserva</h2>

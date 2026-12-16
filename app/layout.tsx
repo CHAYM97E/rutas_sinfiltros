@@ -5,6 +5,7 @@ import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
 import { WhatsAppButton } from '@/components/whatsapp-button'
 import "./globals.css"
+import { DEFAULT_LOCALE, OPEN_GRAPH_LOCALE } from '@/lib/i18n/config'
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
     description:
       'Tours privados por el desierto, ciudades imperiales y experiencias auténticas en Marruecos.',
     type: 'website',
-    locale: 'es_ES',
+    locale: OPEN_GRAPH_LOCALE[DEFAULT_LOCALE],
     siteName: 'Ruta sin filtros',
   },
 }
@@ -45,7 +46,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="es" className={poppins.variable}>
+    <html lang={DEFAULT_LOCALE} className={poppins.variable}>
       <body className="font-sans antialiased">
         <Navbar />
         <main>{children}</main>

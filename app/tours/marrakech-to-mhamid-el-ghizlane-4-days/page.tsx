@@ -23,7 +23,6 @@ import {
   Mail,
   MapPin,
   MessageCircle,
-  Mountain,
   Phone,
   Route,
   ShieldCheck,
@@ -39,48 +38,15 @@ import {
 } from "lucide-react"
 import { BookingForm } from "@/components/booking-form"
 import { TourFaq } from "@/components/tour-faq"
+import { TourMap } from "@/components/tour-map"
+import { TOUR_ROUTES } from "@/lib/tour-routes"
 
-/* ══ Mapa SVG propio — Ruta Marrakech → M'Hamid El Ghizlane ══ */
-const MAP_STOPS = [
-  { num: 1, name: "Marrakech", x: 30, y: 62 },
-  { num: 2, name: "Tizi n'Tichka", x: 38, y: 65 },
-  { num: 3, name: "Ait Ben Haddou", x: 36, y: 71 },
-  { num: 4, name: "Ouarzazate", x: 41, y: 73 },
-  { num: 5, name: "Agdz", x: 46, y: 76 },
-  { num: 6, name: "Valle del Draa", x: 51, y: 79 },
-  { num: 7, name: "Zagora", x: 57, y: 83 },
-  { num: 8, name: "M'Hamid El Ghizlane", x: 64, y: 87 },
-]
-const ROUTE_ORDER = [1, 2, 3, 4, 5, 6, 7, 8]
+/* ══ Mapa real de la ruta (paradas en lib/tour-routes.ts) ══ */
+const MAP_STOPS = TOUR_ROUTES["marrakech-to-mhamid-el-ghizlane-4-days"]
 const ALL_STOPS = MAP_STOPS.map((s) => s.name)
 const mapFullUrl = `https://www.google.com/maps/dir/${[
   "Marrakech", "Ait Ben Haddou", "Ouarzazate", "Agdz", "Zagora", "M'Hamid El Ghizlane",
 ].map((s) => encodeURIComponent(s)).join("/")}`
-
-function RouteMap() {
-  const points = ROUTE_ORDER.map((n) => MAP_STOPS.find((s) => s.num === n)!)
-  const pathD = points.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x} ${p.y}`).join(" ")
-  return (
-    <svg viewBox="0 0 100 100" className="mx-auto w-full max-w-[540px]" role="img" aria-label="Mapa ilustrado de la ruta">
-      <text x="8" y="42" fontSize="3" fontStyle="italic" fill="#CBD5E1" transform="rotate(-64 8 42)">Océano Atlántico</text>
-      <text x="86" y="42" fontSize="2.6" fontStyle="italic" fill="#CBD5E1">Argelia</text>
-      <path
-        d="M52 2 L62 8 L81 12 L90 20 L85 35 L97 55 L80 62 L72 70 L60 78 L40 88 L22 98 L8 96 L12 82 L20 68 L28 52 L34 35 L42 28 L48 15 Z"
-        fill="#ECFDF5" stroke="#A7F3D0" strokeWidth="0.6" strokeLinejoin="round"
-      />
-      <path d={pathD} fill="none" stroke="#10B981" strokeWidth="0.8" strokeDasharray="2 1.6" strokeLinecap="round" strokeLinejoin="round" />
-      {MAP_STOPS.map((s) => (
-        <g key={s.num} className="cursor-pointer">
-          <title>{`${s.num}. ${s.name}`}</title>
-          <circle cx={s.x} cy={s.y} r="2.7" fill="#059669" stroke="#ffffff" strokeWidth="0.7" />
-          <text x={s.x} y={s.y} dominantBaseline="central" textAnchor="middle" fontSize="2.7" fontWeight="700" fill="#ffffff">
-            {s.num}
-          </text>
-        </g>
-      ))}
-    </svg>
-  )
-}
 
 function InfoCell({ icon, label, value }: { icon: ReactNode; label: string; value: string }) {
   return (
@@ -586,7 +552,7 @@ export default function MarrakechToMhamidElGhizlaneClient() {
                       </p>
                       <span className="text-xs text-gray-400">Pasa el cursor por los números</span>
                     </div>
-                    <div className="flex-1 bg-white p-6"><RouteMap /></div>
+                    <div className="flex-1 bg-white p-6"><TourMap stops={MAP_STOPS} theme="emerald" title="Marrakech → M'Hamid El Ghizlane" className="mx-auto aspect-square max-w-[540px] rounded-xl" /></div>
                     <div className="flex items-center justify-between gap-3 border-t border-gray-100 bg-gray-50 px-5 py-3">
                       <span className="text-xs text-gray-500">¿Quieres navegar la ruta real?</span>
                       <a href={mapFullUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-xs font-bold text-emerald-600 transition hover:text-emerald-700">

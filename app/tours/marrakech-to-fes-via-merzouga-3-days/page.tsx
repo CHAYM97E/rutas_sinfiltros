@@ -3,7 +3,6 @@
 import Image from "next/image"
 import { Fragment, type ReactNode, useEffect, useState, useRef } from "react"
 import {
-  Anchor,
   ArrowRight,
   ArrowUpRight,
   ArrowUp,
@@ -39,24 +38,12 @@ import {
 } from "lucide-react"
 import { BookingForm } from "@/components/booking-form"
 import { TourFaq } from "@/components/tour-faq"
-import { RouteMap, type MapStop } from "@/components/route-map"
+import { RouteMap } from "@/components/route-map"
+import { TOUR_ROUTES } from "@/lib/tour-routes"
 
-/* ══ Premium shared route map — Marrakech → Fez via Merzouga ══ */
-const MAP_STOPS: MapStop[] = [
-  { num: 1, name: "Marrakech", x: 30, y: 62, labelX: 26, labelY: 58, labelAnchor: "end" },
-  { num: 2, name: "Tizi n'Tichka", x: 38, y: 65, labelX: 42, labelY: 62 },
-  { num: 3, name: "Ait Ben Haddou", x: 36, y: 71, labelX: 31, labelY: 76, labelAnchor: "end" },
-  { num: 4, name: "Ouarzazate", x: 41, y: 73, labelX: 44, labelY: 79 },
-  { num: 5, name: "Valle del Dades", x: 50, y: 67, labelX: 48, labelY: 62, labelAnchor: "end" },
-  { num: 6, name: "Todra Gorge", x: 55, y: 64, labelX: 59, labelY: 60 },
-  { num: 7, name: "Merzouga", x: 70, y: 70, labelX: 74, labelY: 75 },
-  { num: 8, name: "Midelt", x: 64, y: 47, labelX: 68, labelY: 45 },
-  { num: 9, name: "Azrou", x: 60, y: 37, labelX: 55, labelY: 36, labelAnchor: "end" },
-  { num: 10, name: "Ifrane", x: 62, y: 32, labelX: 67, labelY: 28 },
-  { num: 11, name: "Fez", x: 60, y: 28, labelX: 56, labelY: 23, labelAnchor: "end" },
-]
+/* ══ Ruta real — Marrakech → Fez vía Merzouga (coordenadas en lib/geo/places.ts) ══ */
+const MAP_STOPS = TOUR_ROUTES["marrakech-to-fes-via-merzouga-3-days"]
 
-const ROUTE_ORDER = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
 const ALL_STOPS = MAP_STOPS.map((s) => s.name)
 
 const mapFullUrl = `https://www.google.com/maps/dir/${[
@@ -573,7 +560,6 @@ export default function MarrakechToFesViaMerzougaClient() {
                     <div className="flex-1 bg-white p-6">
                       <RouteMap
                         stops={MAP_STOPS}
-                        routeOrder={ROUTE_ORDER}
                         title="Marrakech → Fez"
                         subtitle="Sahara · Atlas · 3 días"
                         mapFullUrl={mapFullUrl}
