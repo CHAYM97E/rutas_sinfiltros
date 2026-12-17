@@ -1,12 +1,12 @@
 "use client"
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react"
+import { createContext, useCallback, useContext, useMemo, type ReactNode } from "react"
 import { LOCALE_STORAGE_KEY, PRERENDER_LOCALE, type Locale } from "./config"
-import { resolveLocale } from "./detect"
+import { localizePath } from "./routes"
 
 type LocaleContextValue = {
   locale: Locale
-  /** Cambia el idioma y guarda la elección para próximas visitas. */
+  /** Guarda la elección y abre la misma página en el otro idioma. */
   setLocale: (locale: Locale) => void
 }
 
@@ -15,43 +15,30 @@ const LocaleContext = createContext<LocaleContextValue>({
   setLocale: () => {},
 })
 
-function readStoredLocale(): string | null {
+/** Guarda la elección manual del visitante (manda en las próximas visitas). */
+export function rememberLocale(locale: Locale): void {
   try {
-    return window.localStorage.getItem(LOCALE_STORAGE_KEY)
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, locale)
   } catch {
-    return null
+    // Sin almacenamiento (modo privado estricto): el cambio vale para esta visita.
   }
 }
 
-function browserLanguages(): string[] {
-  const nav = window.navigator
-  return nav.languages && nav.languages.length > 0 ? [...nav.languages] : [nav.language]
-}
-
-export function LocaleProvider({ children }: { children: ReactNode }) {
-  // El HTML estático está en español; el idioma real se aplica al montar.
-  const [locale, setLocaleState] = useState<Locale>(PRERENDER_LOCALE)
-
-  useEffect(() => {
-    // Sincroniza con el navegador (localStorage y navigator) tras la hidratación.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setLocaleState(resolveLocale(readStoredLocale(), browserLanguages()))
-  }, [])
-
-  useEffect(() => {
-    document.documentElement.lang = locale
-    document.documentElement.classList.remove("rsf-locale-pending")
-  }, [locale])
-
-  const setLocale = useCallback((next: Locale) => {
-    try {
-      window.localStorage.setItem(LOCALE_STORAGE_KEY, next)
-    } catch {
-      // Sin almacenamiento (modo privado estricto): el cambio vale para esta visita.
-    }
-    setLocaleState(next)
-  }, [])
-
+/**
+ * Idioma de la página. Lo fija la dirección: las páginas bajo `/en/` están en
+ * inglés y las demás en español, así que el HTML generado ya sale en el idioma
+ * correcto (cada versión se puede indexar por separado).
+ */
+export function LocaleProvider({ locale, children }: { locale: Locale; children: ReactNode }) {
+  const setLocale = useCallback(
+    (next: Locale) => {
+      rememberLocale(next)
+      if (next === locale) return
+      const { pathname, search, hash } = window.location
+      window.location.assign(localizePath(pathname, next) + search + hash)
+    },
+    [locale],
+  )
   const value = useMemo(() => ({ locale, setLocale }), [locale, setLocale])
   return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>
 }

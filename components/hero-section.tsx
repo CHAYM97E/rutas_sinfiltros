@@ -1,7 +1,7 @@
 "use client"
 
 import Image from "next/image"
-import Link from "next/link"
+import Link from "@/components/localized-link"
 import { ArrowRight, ChevronDown, Phone, Star, Info } from "lucide-react"
 import { useLocale, type Locale } from "@/lib/i18n"
 import { es as messagesEs } from "@/locales/es/components/hero-section"

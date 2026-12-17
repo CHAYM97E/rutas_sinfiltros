@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { useLocale, type Locale } from "@/lib/i18n"
+import { localizePath, useLocale, type Locale } from "@/lib/i18n"
 import { es as messagesEs } from "@/locales/es/components/partners-section"
 import { en as messagesEn } from "@/locales/en/components/partners-section"
 
@@ -212,7 +212,7 @@ export default function PartnersSection() {
             <p className="relative z-10 text-sm text-muted-foreground">
               {msg.p3}</p>
             <a 
-              href="/contacto" 
+              href={localizePath("/contacto", __locale)} 
               className="group relative z-10 inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-all hover:shadow-lg hover:shadow-primary/25 hover:scale-105 overflow-hidden"
             >
               <span className="relative z-10">{msg.span3}</span>

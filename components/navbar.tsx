@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import Link from "next/link"
+import Link from "@/components/localized-link"
 import Image from "next/image"
 import { LanguageSwitcher } from "@/components/language-switcher"
 import { Menu, X, Phone, ChevronDown, ChevronRight } from "lucide-react"
@@ -531,7 +531,7 @@ function buildContent(msg: Messages) {
     { label: msg.label3, href: "/tours/casablanca-a-desierto-4-dias/" },
     { label: msg.label4, href: "/tours/tanger-a-marrakech-via-merzouga-5-dias/" },
     { label: msg.label5, href: "/tours/fes-desierto-dades-marrakech-5-days/" },
-    { label: msg.label6, href: "/tours/ouarzazate-merzouga-fez-chefchaouen-rabat-casablanca//" },
+    { label: msg.label6, href: "/tours/ouarzazate-merzouga-fez-chefchaouen-rabat-casablanca/" },
       { label: msg.label7, href: "/tours/marrakech-zagora-merzouga-nomadic-5-days/" },
   
   ]

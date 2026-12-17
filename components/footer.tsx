@@ -1,6 +1,6 @@
 "use client"
 
-import Link from "next/link"
+import Link from "@/components/localized-link"
 import { MapPin, Phone, Mail } from "lucide-react"
 import { useLocale, type Locale } from "@/lib/i18n"
 import { es as messagesEs } from "@/locales/es/components/footer"

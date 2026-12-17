@@ -1,6 +1,7 @@
 "use client"
 
-import { SUPPORTED_LOCALES, useLocale, useSetLocale, type Locale } from "@/lib/i18n"
+import { usePathname } from "next/navigation"
+import { localizePath, rememberLocale, SUPPORTED_LOCALES, useLocale, type Locale } from "@/lib/i18n"
 import { es as messagesEs } from "@/locales/es/components/language-switcher"
 import { en as messagesEn } from "@/locales/en/components/language-switcher"
 
@@ -31,8 +32,9 @@ function Flag({ locale }: { locale: Locale }) {
 }
 
 /**
- * Selector Español / English. La elección se guarda en el navegador y
- * tiene prioridad sobre el idioma del navegador en las próximas visitas.
+ * Selector Español / English. Cada opción es un enlace a la misma página en
+ * el otro idioma (los buscadores pueden seguirlo). La elección se guarda en el
+ * navegador y tiene prioridad sobre su idioma en las próximas visitas.
  */
 export function LanguageSwitcher({
   tone = "light",
@@ -43,7 +45,7 @@ export function LanguageSwitcher({
   className?: string
 }) {
   const locale = useLocale()
-  const setLocale = useSetLocale()
+  const pathname = usePathname() || "/"
   const msg = MESSAGES[locale]
 
   return (
@@ -57,12 +59,16 @@ export function LanguageSwitcher({
       {SUPPORTED_LOCALES.map((option) => {
         const active = option === locale
         return (
-          <button
+          <a
             key={option}
-            type="button"
+            href={localizePath(pathname, option)}
+            hrefLang={option}
             lang={option}
-            onClick={() => setLocale(option)}
-            aria-pressed={active}
+            onClick={(event) => {
+              rememberLocale(option)
+              if (active) event.preventDefault()
+            }}
+            aria-current={active ? "page" : undefined}
             title={MESSAGES[option][option]}
             className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 transition-colors ${
               active
@@ -75,7 +81,7 @@ export function LanguageSwitcher({
             <Flag locale={option} />
             <span>{option.toUpperCase()}</span>
             <span className="sr-only">{MESSAGES[option][option]}</span>
-          </button>
+          </a>
         )
       })}
     </div>

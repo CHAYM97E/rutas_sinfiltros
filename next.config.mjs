@@ -4,6 +4,11 @@ const nextConfig = {
   output: "export",
   trailingSlash: true,
 
+  // Dos layouts raíz (español y /en/): la 404 global vive en app/global-not-found.tsx
+  experimental: {
+    globalNotFound: true,
+  },
+
   turbopack: {
     root: process.cwd(),
   },

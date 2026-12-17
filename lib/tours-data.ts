@@ -2,6 +2,7 @@
 import type { Locale } from "./i18n/config.ts"
 import { es as messagesEs } from "../locales/es/data/tours.ts"
 import { en as messagesEn } from "../locales/en/data/tours.ts"
+import { STOP_NAMES_EN } from "../locales/en/data/stop-names.ts"
 
 export interface Tour {
   slug: string
@@ -38,7 +39,10 @@ export interface Tour {
 type Messages = typeof messagesEs
 const MESSAGES: Record<Locale, Messages> = { es: messagesEs, en: messagesEn }
 
-function buildContent(msg: Messages) {
+function buildContent(msg: Messages, locale: Locale) {
+  /** Nombre de lugar en el idioma de la página (los datos están en español). */
+  const place = (name: string) => (locale === "en" ? (STOP_NAMES_EN[name] ?? name) : name)
+
   
   const tours: Tour[] = [
     {
@@ -51,10 +55,10 @@ function buildContent(msg: Messages) {
       image: "/tourpic/zagora.webp",
       mapUrl: "https://www.google.com/maps?q=Marrakech,Zagora,Merzouga,Dades+Valley,Marrakech&output=embed",
       stops: [
-        { name: "Marrakech", url: "https://www.google.com/maps?q=Marrakech" },
-        { name: "Zagora", url: "https://www.google.com/maps?q=Zagora" },
-        { name: "Merzouga", url: "https://www.google.com/maps?q=Merzouga" },
-        { name: "Valle del Dades", url: "https://www.google.com/maps?q=Dades+Valley" },
+        { name: place("Marrakech"), url: "https://www.google.com/maps?q=Marrakech" },
+        { name: place("Zagora"), url: "https://www.google.com/maps?q=Zagora" },
+        { name: place("Merzouga"), url: "https://www.google.com/maps?q=Merzouga" },
+        { name: place("Valle del Dades"), url: "https://www.google.com/maps?q=Dades+Valley" },
       ],
       shortDescription:
         msg.shortDescription1,
@@ -136,11 +140,11 @@ function buildContent(msg: Messages) {
       mapUrl:
         "https://www.google.com/maps?q=Marrakech,Tizi%20n%27Tichka,Ait%20Ben%20Haddou,Ouarzazate,Dades%20Valley,Todra%20Gorge,Merzouga,Ziz%20Valley,Midelt,Azrou,Ifrane,Fes&output=embed",
       stops: [
-        { name: "Marrakech", url: "https://www.google.com/maps?q=Marrakech" },
-        { name: "Ait Ben Haddou", url: "https://www.google.com/maps?q=Ait+Ben+Haddou" },
-        { name: "Valle del Dades", url: "https://www.google.com/maps?q=Dades+Valley" },
-        { name: "Merzouga", url: "https://www.google.com/maps?q=Merzouga" },
-        { name: "Fez", url: "https://www.google.com/maps?q=Fez" },
+        { name: place("Marrakech"), url: "https://www.google.com/maps?q=Marrakech" },
+        { name: place("Ait Ben Haddou"), url: "https://www.google.com/maps?q=Ait+Ben+Haddou" },
+        { name: place("Valle del Dades"), url: "https://www.google.com/maps?q=Dades+Valley" },
+        { name: place("Merzouga"), url: "https://www.google.com/maps?q=Merzouga" },
+        { name: place("Fez"), url: "https://www.google.com/maps?q=Fez" },
       ],
       shortDescription:
         msg.shortDescription2,
@@ -210,11 +214,11 @@ function buildContent(msg: Messages) {
       mapUrl:
         "https://www.google.com/maps?q=Marrakech,Tizi%20n%27Tichka,Ait%20Ben%20Haddou,Ouarzazate,Agdz,Zagora,M%27Hamid%20El%20Ghizlane&output=embed",
       stops: [
-        { name: "Marrakech", url: "https://www.google.com/maps?q=Marrakech" },
-        { name: "Ait Ben Haddou", url: "https://www.google.com/maps?q=Ait+Ben+Haddou" },
-        { name: "Ouarzazate", url: "https://www.google.com/maps?q=Ouarzazate" },
-        { name: "Zagora", url: "https://www.google.com/maps?q=Zagora" },
-        { name: "M'Hamid El Ghizlane", url: "https://www.google.com/maps?q=M'Hamid+El+Ghizlane" },
+        { name: place("Marrakech"), url: "https://www.google.com/maps?q=Marrakech" },
+        { name: place("Ait Ben Haddou"), url: "https://www.google.com/maps?q=Ait+Ben+Haddou" },
+        { name: place("Ouarzazate"), url: "https://www.google.com/maps?q=Ouarzazate" },
+        { name: place("Zagora"), url: "https://www.google.com/maps?q=Zagora" },
+        { name: place("M'Hamid El Ghizlane"), url: "https://www.google.com/maps?q=M'Hamid+El+Ghizlane" },
       ],
       shortDescription:
         msg.shortDescription3,
@@ -290,11 +294,11 @@ function buildContent(msg: Messages) {
       mapUrl:
         "https://www.google.com/maps?q=Marrakech,Essaouira,Imsouane,Taghazout,Agadir&output=embed",
       stops: [
-        { name: "Marrakech", url: "https://www.google.com/maps?q=Marrakech" },
-        { name: "Essaouira", url: "https://www.google.com/maps?q=Essaouira" },
-        { name: "Imsouane", url: "https://www.google.com/maps?q=Imsouane" },
-        { name: "Taghazout", url: "https://www.google.com/maps?q=Taghazout" },
-        { name: "Agadir", url: "https://www.google.com/maps?q=Agadir" },
+        { name: place("Marrakech"), url: "https://www.google.com/maps?q=Marrakech" },
+        { name: place("Essaouira"), url: "https://www.google.com/maps?q=Essaouira" },
+        { name: place("Imsouane"), url: "https://www.google.com/maps?q=Imsouane" },
+        { name: place("Taghazout"), url: "https://www.google.com/maps?q=Taghazout" },
+        { name: place("Agadir"), url: "https://www.google.com/maps?q=Agadir" },
       ],
       shortDescription:
         msg.shortDescription4,
@@ -384,12 +388,12 @@ function buildContent(msg: Messages) {
       mapUrl:
         "https://www.google.com/maps?q=Fes,Ifrane,Azrou,Midelt,Ziz%20Valley,Merzouga,Todra%20Gorge,Dades%20Valley,Ouarzazate,Ait%20Ben%20Haddou,Tizi%20n%27Tichka,Marrakech&output=embed",
       stops: [
-        { name: "Fez", url: "https://www.google.com/maps?q=Fez" },
-        { name: "Ifrane", url: "https://www.google.com/maps?q=Ifrane" },
-        { name: "Azrou", url: "https://www.google.com/maps?q=Azrou" },
-        { name: "Merzouga", url: "https://www.google.com/maps?q=Merzouga" },
-        { name: "Valle del Dades", url: "https://www.google.com/maps?q=Dades+Valley" },
-        { name: "Marrakech", url: "https://www.google.com/maps?q=Marrakech" },
+        { name: place("Fez"), url: "https://www.google.com/maps?q=Fez" },
+        { name: place("Ifrane"), url: "https://www.google.com/maps?q=Ifrane" },
+        { name: place("Azrou"), url: "https://www.google.com/maps?q=Azrou" },
+        { name: place("Merzouga"), url: "https://www.google.com/maps?q=Merzouga" },
+        { name: place("Valle del Dades"), url: "https://www.google.com/maps?q=Dades+Valley" },
+        { name: place("Marrakech"), url: "https://www.google.com/maps?q=Marrakech" },
       ],
       shortDescription:
         msg.shortDescription5,
@@ -459,11 +463,11 @@ function buildContent(msg: Messages) {
       mapUrl:
         "https://www.google.com/maps/dir/Casablanca/Marrakech/Tizi+n'Tichka/Ait+Ben+Haddou/Ouarzazate/Dades+Valley/Todra+Gorge/Merzouga",
       stops: [
-        { name: "Casablanca", url: "https://www.google.com/maps?q=Casablanca" },
-        { name: "Marrakech", url: "https://www.google.com/maps?q=Marrakech" },
-        { name: "Ait Ben Haddou", url: "https://www.google.com/maps?q=Ait+Ben+Haddou" },
-        { name: "Valle del Dades", url: "https://www.google.com/maps?q=Dades+Valley" },
-        { name: "Merzouga", url: "https://www.google.com/maps?q=Merzouga" },
+        { name: place("Casablanca"), url: "https://www.google.com/maps?q=Casablanca" },
+        { name: place("Marrakech"), url: "https://www.google.com/maps?q=Marrakech" },
+        { name: place("Ait Ben Haddou"), url: "https://www.google.com/maps?q=Ait+Ben+Haddou" },
+        { name: place("Valle del Dades"), url: "https://www.google.com/maps?q=Dades+Valley" },
+        { name: place("Merzouga"), url: "https://www.google.com/maps?q=Merzouga" },
       ],
       shortDescription:
         msg.shortDescription6,
@@ -540,13 +544,13 @@ function buildContent(msg: Messages) {
       mapUrl:
         "https://www.google.com/maps?q=Casablanca,Rabat,Fes,Chefchaouen,Tanger,Meknes,Merzouga,Ouarzazate,Marrakech&output=embed",
       stops: [
-        { name: "Casablanca", url: "https://www.google.com/maps?q=Casablanca" },
-        { name: "Rabat", url: "https://www.google.com/maps?q=Rabat" },
-        { name: "Fez", url: "https://www.google.com/maps?q=Fez" },
-        { name: "Chefchaouen", url: "https://www.google.com/maps?q=Chefchaouen" },
-        { name: "Tánger", url: "https://www.google.com/maps?q=Tangier" },
-        { name: "Merzouga", url: "https://www.google.com/maps?q=Merzouga" },
-        { name: "Marrakech", url: "https://www.google.com/maps?q=Marrakech" },
+        { name: place("Casablanca"), url: "https://www.google.com/maps?q=Casablanca" },
+        { name: place("Rabat"), url: "https://www.google.com/maps?q=Rabat" },
+        { name: place("Fez"), url: "https://www.google.com/maps?q=Fez" },
+        { name: place("Chefchaouen"), url: "https://www.google.com/maps?q=Chefchaouen" },
+        { name: place("Tánger"), url: "https://www.google.com/maps?q=Tangier" },
+        { name: place("Merzouga"), url: "https://www.google.com/maps?q=Merzouga" },
+        { name: place("Marrakech"), url: "https://www.google.com/maps?q=Marrakech" },
       ],
       shortDescription:
         msg.shortDescription7,
@@ -691,12 +695,12 @@ function buildContent(msg: Messages) {
       mapUrl:
         "https://www.google.com/maps/dir/Tanger/Chefchaouen/Fes/Ifrane/Azrou/Midelt/Ziz+Valley/Merzouga/Todra+Gorge/Dades+Valley/Ouarzazate/Ait+Ben+Haddou/Tizi+n'Tichka/Marrakech",
       stops: [
-        { name: "Tánger", url: "https://www.google.com/maps?q=Tanger" },
-        { name: "Chefchaouen", url: "https://www.google.com/maps?q=Chefchaouen" },
-        { name: "Fez", url: "https://www.google.com/maps?q=Fez" },
-        { name: "Merzouga", url: "https://www.google.com/maps?q=Merzouga" },
-        { name: "Valle del Dades", url: "https://www.google.com/maps?q=Dades+Valley" },
-        { name: "Marrakech", url: "https://www.google.com/maps?q=Marrakech" },
+        { name: place("Tánger"), url: "https://www.google.com/maps?q=Tanger" },
+        { name: place("Chefchaouen"), url: "https://www.google.com/maps?q=Chefchaouen" },
+        { name: place("Fez"), url: "https://www.google.com/maps?q=Fez" },
+        { name: place("Merzouga"), url: "https://www.google.com/maps?q=Merzouga" },
+        { name: place("Valle del Dades"), url: "https://www.google.com/maps?q=Dades+Valley" },
+        { name: place("Marrakech"), url: "https://www.google.com/maps?q=Marrakech" },
       ],
       shortDescription:
         msg.shortDescription8,
@@ -888,21 +892,21 @@ function buildContent(msg: Messages) {
     mapUrl:
       "https://www.google.com/maps/dir/Fez/Ifrane/Azrou/Midelt/Merzouga/Rissani/Alnif/Zagora/Tamegroute/M'Hamid+El+Ghizlane/Erg+Chigaga/Foum+Zguid/Tata/Taroudant/Agadir",
     stops: [
-      { name: "Fez", url: "https://www.google.com/maps?q=Fez" },
-      { name: "Ifrane", url: "https://www.google.com/maps?q=Ifrane" },
-      { name: "Azrou", url: "https://www.google.com/maps?q=Azrou" },
-      { name: "Midelt", url: "https://www.google.com/maps?q=Midelt" },
-      { name: "Merzouga", url: "https://www.google.com/maps?q=Merzouga" },
-      { name: "Rissani", url: "https://www.google.com/maps?q=Rissani" },
-      { name: "Alnif", url: "https://www.google.com/maps?q=Alnif" },
-      { name: "Zagora", url: "https://www.google.com/maps?q=Zagora" },
-      { name: "Tamegroute", url: "https://www.google.com/maps?q=Tamegroute" },
-      { name: "M’Hamid El Ghizlane", url: "https://www.google.com/maps?q=Mhamid+El+Ghizlane" },
-      { name: "Erg Chigaga", url: "https://www.google.com/maps?q=Erg+Chigaga" },
-      { name: "Foum Zguid", url: "https://www.google.com/maps?q=Foum+Zguid" },
-      { name: "Tata", url: "https://www.google.com/maps?q=Tata+Morocco" },
-      { name: "Taroudant", url: "https://www.google.com/maps?q=Taroudant" },
-      { name: "Agadir", url: "https://www.google.com/maps?q=Agadir" },
+      { name: place("Fez"), url: "https://www.google.com/maps?q=Fez" },
+      { name: place("Ifrane"), url: "https://www.google.com/maps?q=Ifrane" },
+      { name: place("Azrou"), url: "https://www.google.com/maps?q=Azrou" },
+      { name: place("Midelt"), url: "https://www.google.com/maps?q=Midelt" },
+      { name: place("Merzouga"), url: "https://www.google.com/maps?q=Merzouga" },
+      { name: place("Rissani"), url: "https://www.google.com/maps?q=Rissani" },
+      { name: place("Alnif"), url: "https://www.google.com/maps?q=Alnif" },
+      { name: place("Zagora"), url: "https://www.google.com/maps?q=Zagora" },
+      { name: place("Tamegroute"), url: "https://www.google.com/maps?q=Tamegroute" },
+      { name: place("M’Hamid El Ghizlane"), url: "https://www.google.com/maps?q=Mhamid+El+Ghizlane" },
+      { name: place("Erg Chigaga"), url: "https://www.google.com/maps?q=Erg+Chigaga" },
+      { name: place("Foum Zguid"), url: "https://www.google.com/maps?q=Foum+Zguid" },
+      { name: place("Tata"), url: "https://www.google.com/maps?q=Tata+Morocco" },
+      { name: place("Taroudant"), url: "https://www.google.com/maps?q=Taroudant" },
+      { name: place("Agadir"), url: "https://www.google.com/maps?q=Agadir" },
     ],
     shortDescription:
       msg.shortDescription11,
@@ -996,126 +1000,126 @@ function buildContent(msg: Messages) {
   const destinos = [
     {
       slug: "marrakech",
-      name: "Marrakech",
+      name: place("Marrakech"),
       image: "/images/marrakech.webp",
       description:
         msg.description62,
     },
     {
       slug: "fez",
-      name: "Fez",
+      name: place("Fez"),
       image: "/images/fes.webp",
       description:
         msg.description63,
     },
     {
       slug: "merzouga",
-      name: "Merzouga (Erg Chebbi)",
+      name: place("Merzouga (Erg Chebbi)"),
       image: "/images/merzouga.webp",
       description:
         msg.description64,
     },
     {
       slug: "zagora",
-      name: "Zagora",
+      name: place("Zagora"),
       image: "/images/zagora.webp",
       description:
         msg.description65,
     },
     {
       slug: "ait-ben-haddou",
-      name: "Ait Ben Haddou",
+      name: place("Ait Ben Haddou"),
       image: "/images/ait-benhaddou.webp",
       description:
         msg.description66,
     },
     {
       slug: "dades-valle",
-      name: "Valle del Dades",
+      name: place("Valle del Dades"),
       image: "/images/dades-valley.webp",
       description:
         msg.description67,
     },
     {
       slug: "todra-gorges",
-      name: "Gargantas del Todra",
+      name: place("Gargantas del Todra"),
       image: "/images/todra-gorges.webp",
       description:
         msg.description68,
     },
     {
       slug: "tangier",
-      name: "Tánger",
+      name: place("Tánger"),
       image: "/tourpic/tangier.webp",
       description:
         msg.description69,
     },
     {
       slug: "essaouira",
-      name: "Essaouira",
+      name: place("Essaouira"),
       image: "/excursion/essaouira/essaouira.webp",
       description:
         msg.description70,
     },
     {
       slug: "taghazout",
-      name: "Taghazout",
+      name: place("Taghazout"),
       image: "/images/taghazout.webp",
       description:
         msg.description71,
     },
     {
       slug: "rabat",
-      name: "Rabat",
+      name: place("Rabat"),
       image: "/images/rabatt.webp",
       description:
         msg.description72,
     },
     {
       slug: "casablanca",
-      name: "Casablanca",
+      name: place("Casablanca"),
       image: "/images/casablanca2.webp",
       description:
         msg.description73,
     },
     {
       slug: "ifrane",
-      name: "Ifrane",
+      name: place("Ifrane"),
       image: "/images/ifrane.webp",
       description:
         msg.description74,
     },
     {
       slug: "meknes",
-      name: "Meknes",
+      name: place("Meknes"),
       image: "/excursion/meknes/meknes.webp",
       description:
         msg.description75,
     },
     {
       slug: "ouarzazate",
-      name: "Ouarzazate",
+      name: place("Ouarzazate"),
       image: "/images/ouarzazate.webp",
       description:
         msg.description76,
     },
     {
       slug: "chefchaouen",
-      name: "Chefchaouen",
+      name: place("Chefchaouen"),
       image: "/excursion/chefchaouen/chefchaouen.webp",
       description:
         msg.description77,
     },
     {
       slug: "dakhla",
-      name: "Dakhla",
+      name: place("Dakhla"),
       image: "/images/dakhla.webp",
       description:
         msg.description78,
     },
     {
       slug: "agadir",
-      name: "Agadir",
+      name: place("Agadir"),
       image: "/images/agadir.webp",
       description:
         msg.description79,
@@ -1128,7 +1132,7 @@ function buildContent(msg: Messages) {
   return { tours, destinos }
 }
 type Content = ReturnType<typeof buildContent>
-const CONTENT: Record<Locale, Content> = { es: buildContent(MESSAGES.es), en: buildContent(MESSAGES.en) }
+const CONTENT: Record<Locale, Content> = { es: buildContent(MESSAGES.es, "es"), en: buildContent(MESSAGES.en, "en") }
 
 /** Datos traducidos para un idioma concreto. */
 export function getLocalizedContent(locale: Locale): Content {

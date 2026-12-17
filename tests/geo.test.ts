@@ -71,10 +71,10 @@ test("las rutas de los tours están numeradas en orden y sin saltos imposibles",
 })
 
 test("cada ruta corresponde a una página de tour existente", () => {
-  const pages = new Set(readdirSync(new URL("../app/tours/", import.meta.url)))
+  const pages = new Set(readdirSync(new URL("../app/(es)/tours/", import.meta.url)))
   for (const slug of Object.keys(TOUR_ROUTES)) {
-    assert.ok(pages.has(slug), `no existe app/tours/${slug}`)
-    assert.ok(existsSync(new URL(`../app/tours/${slug}/page.tsx`, import.meta.url)))
+    assert.ok(pages.has(slug), `no existe app/(es)/tours/${slug}`)
+    assert.ok(existsSync(new URL(`../app/(es)/tours/${slug}/page.tsx`, import.meta.url)))
   }
 })
 

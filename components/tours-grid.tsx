@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import Link from "next/link"
+import Link from "@/components/localized-link"
 import Image from "next/image"
 import { useTourData } from "@/lib/use-tour-data"
 import { MapPin, Clock, Tag } from "lucide-react"

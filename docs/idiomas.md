@@ -2,6 +2,31 @@
 
 El sitio se muestra en **español** o en **inglés**.
 
+## Direcciones por idioma
+
+Cada página existe dos veces, con su propia dirección indexable:
+
+| Español (original) | Inglés |
+| --- | --- |
+| `/` | `/en/` |
+| `/tours/…` | `/en/tours/…` |
+| `/excursions/…` | `/en/excursions/…` |
+| `/destinos/` | `/en/destinations/` |
+| `/actividades/` | `/en/activities/` |
+| `/sobre/` | `/en/about/` |
+| `/contacto/` | `/en/contact/` |
+
+Las direcciones en español no cambian. Los nombres de tours y excursiones
+(`/tours/<slug>/`) se mantienen en los dos idiomas para no romper enlaces.
+La tabla de equivalencias está en `lib/i18n/routes.ts` (`localizePath`).
+
+- `app/(es)/layout.tsx` y `app/(en)/layout.tsx` son los dos layouts raíz: cada
+  uno genera `<html lang="es">` o `<html lang="en">`.
+- Las páginas en inglés (`app/(en)/en/…/page.tsx`) reutilizan el mismo
+  componente que la española (`app/(es)/…/content.tsx`): el diseño es idéntico.
+- Todos los enlaces internos usan `@/components/localized-link`, que añade
+  `/en/` cuando la página está en inglés.
+
 ## Cómo se elige el idioma
 
 1. Si el visitante eligió un idioma con el selector **ES / EN** del menú, se usa
@@ -11,19 +36,21 @@ El sitio se muestra en **español** o en **inglés**.
    (`navigator.languages[0]`): español (`es`, `es-ES`, `es-MX`…) → español;
    **cualquier otro idioma** (inglés, francés, árabe…) → inglés.
 
-El inglés es el idioma de reserva. La lógica está en `lib/i18n/detect.ts` y la
-cubren los tests de `tests/i18n.test.ts`.
+Si la página abierta no está en ese idioma, un script que se ejecuta antes de
+pintar (`lib/i18n/boot-script.ts`) lleva al visitante a la misma página en su
+idioma. **Los robots no se redirigen nunca** (Googlebot, Bingbot,
+OAI-SearchBot, PerplexityBot, ClaudeBot, Lighthouse…): así los buscadores
+rastrean e indexan las dos versiones por separado. Lo cubre
+`tests/locale-redirect.test.ts`.
+
+El selector ES / EN es un enlace normal (`<a hreflang>`) a la otra versión, así
+que también funciona sin JavaScript.
 
 ## Cómo funciona
 
-- El HTML estático (`output: "export"`) se genera en español, el contenido
-  original del sitio, así que los buscadores siguen viendo la versión en español.
-- En el navegador, `LocaleProvider` (`lib/i18n/provider.tsx`) aplica el idioma
-  al cargar. Un pequeño script en `app/layout.tsx` oculta la página un instante
-  cuando el idioma no es el español, para que no se vea el texto español antes
-  de cambiar (como máximo 2,5 s).
-- El título y la descripción de la pestaña se traducen con
-  `lib/i18n/document-metadata.tsx`.
+- El HTML estático (`output: "export"`) se genera en los dos idiomas (`out/` y
+  `out/en/`), con título, descripción, `canonical` y `hreflang` propios
+  (ver `docs/seo.md`).
 - Fechas, números y precios usan `Intl` con `es-ES` o `en-GB`
   (`lib/i18n/format.ts`).
 
