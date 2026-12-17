@@ -24,20 +24,14 @@ import {
 import { BookingForm } from "@/components/booking-form"
 import { TourFaq } from "@/components/tour-faq"
 import { Tour } from "@/lib/tours-data"
-import { TourMap } from "@/components/tour-map"
+import { RouteMap } from "@/components/route-map"
 import { buildRouteFromNames } from "@/lib/geo/route"
 
-/* ══ Mapa real de la ruta: coordenadas de lib/geo/places.ts ══ */
-function RouteMap({ stops, title }: { stops: { name: string }[]; title: string }) {
-  const route = useMemo(() => buildRouteFromNames(stops.map((s) => s.name)), [stops])
-  return (
-    <TourMap
-      stops={route}
-      theme="emerald"
-      title={title}
-      className="mx-auto aspect-square max-w-[540px] rounded-xl"
-    />
-  )
+/* ══ Mapa real de la ruta: la misma tarjeta que el resto de tours ══ */
+function TourRouteMap({ tour }: { tour: Tour }) {
+  const route = useMemo(() => buildRouteFromNames((tour.stops ?? []).map((s) => s.name)), [tour.stops])
+  if (route.length === 0) return null
+  return <RouteMap stops={route} subtitle={tour.duration} mapFullUrl={tour.mapUrl.replace("&output=embed", "")} />
 }
 
 function Head({
@@ -403,7 +397,7 @@ export default function TourPageClient({ tour }: { tour: Tour }) {
               </div>
 
               <div className="mt-6 overflow-hidden rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-                <RouteMap stops={tour.stops || []} title={tour.title} />
+                <TourRouteMap tour={tour} />
               </div>
             </section>
 

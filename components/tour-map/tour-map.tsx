@@ -5,14 +5,12 @@ import dynamic from "next/dynamic"
 
 import type { RouteStop } from "@/lib/geo/route"
 import { cn } from "@/lib/utils"
-import { TOUR_MAP_THEMES, type TourMapTheme } from "./map-themes"
+import { TOUR_MAP_STYLE } from "./map-style"
 import { TOUR_MAP_MESSAGES_ES, type TourMapMessages } from "./messages"
 
 export interface TourMapProps {
   /** Paradas en orden de viaje (ver `lib/tour-routes.ts`). */
   stops: readonly RouteStop[]
-  /** Paleta: reproduce los colores de cada familia de páginas. */
-  theme?: TourMapTheme
   /** Nombre de la ruta, para la etiqueta accesible del mapa. */
   title: string
   /**
@@ -64,14 +62,12 @@ class TourMapErrorBoundary extends Component<BoundaryProps, { failed: boolean }>
 
 function StopsFallback({
   stops,
-  theme,
   messages,
 }: {
   stops: readonly RouteStop[]
-  theme: TourMapTheme
   messages: TourMapMessages
 }) {
-  const tokens = TOUR_MAP_THEMES[theme]
+  const tokens = TOUR_MAP_STYLE
   return (
     <div
       className="h-full w-full overflow-auto p-4 text-sm"
@@ -102,7 +98,6 @@ function StopsFallback({
  */
 export function TourMap({
   stops,
-  theme = "emerald",
   title,
   className,
   messages = TOUR_MAP_MESSAGES_ES,
@@ -112,12 +107,12 @@ export function TourMap({
     // pueden quedar por encima del menú fijo ni de los modales del sitio.
     <div
       className={cn("relative isolate z-0 w-full overflow-hidden", className)}
-      style={{ background: TOUR_MAP_THEMES[theme].background, color: TOUR_MAP_THEMES[theme].labelText }}
+      style={{ background: TOUR_MAP_STYLE.background, color: TOUR_MAP_STYLE.labelText }}
     >
       <TourMapErrorBoundary
-        fallback={<StopsFallback stops={stops} theme={theme} messages={messages} />}
+        fallback={<StopsFallback stops={stops} messages={messages} />}
       >
-        <TourMapLeaflet stops={stops} theme={theme} messages={messages} title={title} />
+        <TourMapLeaflet stops={stops} messages={messages} title={title} />
       </TourMapErrorBoundary>
     </div>
   )

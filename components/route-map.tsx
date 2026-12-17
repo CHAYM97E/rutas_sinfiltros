@@ -8,16 +8,21 @@ import type { RouteStop } from "@/lib/geo/route"
 interface RouteMapProps {
   /** Paradas en orden de viaje (ver `lib/tour-routes.ts`). */
   stops: readonly RouteStop[]
-  title: string
+  /** Por defecto, "primera parada → última parada". */
+  title?: string
   subtitle: string
   mapFullUrl: string
 }
 
 /**
- * Tarjeta clara "Ruta Sin Filtros" con el mapa real e interactivo del
- * itinerario. Conserva la cabecera y el pie de la versión ilustrada.
+ * Tarjeta "Ruta Sin Filtros" con el mapa real e interactivo del itinerario.
+ * Es la misma tarjeta en todos los tours: solo cambian las paradas, el
+ * título, el subtítulo y el enlace a Google Maps.
  */
 export function RouteMap({ stops, title, subtitle, mapFullUrl }: RouteMapProps) {
+  const routeTitle =
+    title ?? (stops.length > 0 ? `${stops[0].name} → ${stops[stops.length - 1].name}` : "")
+
   return (
     <div className="relative mx-auto w-full max-w-3xl overflow-hidden rounded-3xl border border-[#eadfce] bg-[#fbf8f2] shadow-[0_15px_45px_rgba(55,40,20,0.10)]">
       {/* Header */}
@@ -33,7 +38,7 @@ export function RouteMap({ stops, title, subtitle, mapFullUrl }: RouteMapProps) 
           </div>
 
           <h3 className="text-lg font-extrabold leading-tight text-[#29251f] sm:text-xl">
-            {title}
+            {routeTitle}
           </h3>
 
           <p className="mt-1 text-xs font-medium text-[#898071] sm:text-sm">
@@ -56,7 +61,7 @@ export function RouteMap({ stops, title, subtitle, mapFullUrl }: RouteMapProps) 
 
       {/* Map */}
       <div className="relative overflow-hidden bg-[#e8f0ef]">
-        <TourMap stops={stops} theme="terracotta" title={title} className="aspect-square" />
+        <TourMap stops={stops} title={routeTitle} className="aspect-square" />
       </div>
 
       {/* Footer */}

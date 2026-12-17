@@ -6,20 +6,17 @@ import "leaflet/dist/leaflet.css"
 import "./tour-map.css"
 
 import type { RouteStop } from "@/lib/geo/route"
-import { labelDirections } from "./label-layout"
+import { buildRoadPath } from "@/lib/geo/road-route"
 import { MAP_MAX_BOUNDS, MAP_TILE_CONFIG } from "./map-config"
-import { TOUR_MAP_THEMES, type TourMapTheme } from "./map-themes"
+import { TOUR_MAP_STYLE } from "./map-style"
 import type { TourMapMessages } from "./messages"
 
 export interface TourMapLeafletProps {
   stops: readonly RouteStop[]
-  theme: TourMapTheme
   messages: TourMapMessages
   title: string
 }
 
-/** Por debajo de este ancho los nombres se muestran al tocar el marcador. */
-const PERMANENT_LABEL_MIN_WIDTH = 520
 /** Errores de teselas, sin ninguna carga correcta, antes de avisar. */
 const TILE_ERRORS_BEFORE_NOTICE = 4
 
@@ -30,7 +27,7 @@ function markerHtml(num: number): HTMLElement {
   return pin
 }
 
-function labelElement(name: string): HTMLElement {
+function tooltipElement(name: string): HTMLElement {
   const label = document.createElement("span")
   label.textContent = name
   return label
@@ -40,10 +37,10 @@ function labelElement(name: string): HTMLElement {
  * Implementación del mapa con Leaflet. Solo se ejecuta en el navegador (la
  * carga `TourMap` con `ssr: false`), porque Leaflet necesita `window`.
  */
-export default function TourMapLeaflet({ stops, theme, messages, title }: TourMapLeafletProps) {
+export default function TourMapLeaflet({ stops, messages, title }: TourMapLeafletProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const [tilesUnavailable, setTilesUnavailable] = useState(false)
-  const tokens = TOUR_MAP_THEMES[theme]
+  const tokens = TOUR_MAP_STYLE
 
   useEffect(() => {
     const container = containerRef.current
@@ -88,30 +85,29 @@ export default function TourMapLeaflet({ stops, theme, messages, title }: TourMa
     tiles.addTo(map)
 
     const latLngs = stops.map((stop) => L.latLng(stop.lat, stop.lng))
+    // Trazado real por carretera (datos estáticos de lib/geo/road-legs.ts);
+    // las etapas sin datos se dibujan en línea recta.
+    const roadPath = buildRoadPath(stops)
 
     if (latLngs.length > 1) {
-      L.polyline(latLngs, {
-        color: tokens.routeCasing,
-        opacity: tokens.routeCasingOpacity,
-        weight: tokens.routeWeight + 4,
+      L.polyline(roadPath, {
+        color: TOUR_MAP_STYLE.routeCasing,
+        opacity: TOUR_MAP_STYLE.routeCasingOpacity,
+        weight: TOUR_MAP_STYLE.routeWeight + 4,
         lineJoin: "round",
         lineCap: "round",
         interactive: false,
       }).addTo(map)
-      L.polyline(latLngs, {
-        color: tokens.routeColor,
-        weight: tokens.routeWeight,
-        dashArray: tokens.routeDash,
+      L.polyline(roadPath, {
+        color: TOUR_MAP_STYLE.routeColor,
+        weight: TOUR_MAP_STYLE.routeWeight,
         lineJoin: "round",
         lineCap: "round",
         interactive: false,
       }).addTo(map)
     }
 
-    const permanentLabels = container.clientWidth >= PERMANENT_LABEL_MIN_WIDTH
-    const directions = labelDirections(stops)
-
-    stops.forEach((stop, index) => {
+    stops.forEach((stop) => {
       const marker = L.marker([stop.lat, stop.lng], {
         icon: L.divIcon({
           className: "rsf-map-marker",
@@ -124,11 +120,10 @@ export default function TourMapLeaflet({ stops, theme, messages, title }: TourMa
         riseOnHover: true,
         keyboard: true,
       })
-      const direction = directions[index]
-      marker.bindTooltip(labelElement(stop.name), {
-        permanent: permanentLabels,
-        direction,
-        offset: [direction === "left" ? -14 : 14, 0],
+      // El nombre aparece al pasar el ratón, al tocar o al enfocar con teclado.
+      marker.bindTooltip(tooltipElement(stop.name), {
+        direction: "top",
+        offset: [0, -14],
         className: "rsf-map-label",
         opacity: 1,
       })
@@ -139,8 +134,8 @@ export default function TourMapLeaflet({ stops, theme, messages, title }: TourMa
       if (latLngs.length === 1) {
         map.setView(latLngs[0], 9)
       } else {
-        map.fitBounds(L.latLngBounds(latLngs), {
-          padding: permanentLabels ? [56, 56] : [32, 32],
+        map.fitBounds(L.latLngBounds(roadPath), {
+          padding: [32, 32],
           maxZoom: 9,
         })
       }
@@ -157,7 +152,7 @@ export default function TourMapLeaflet({ stops, theme, messages, title }: TourMa
       map.off()
       map.remove()
     }
-  }, [stops, tokens])
+  }, [stops])
 
   const style = {
     "--rsf-map-bg": tokens.background,

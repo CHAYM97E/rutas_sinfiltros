@@ -40,7 +40,7 @@ import {
 } from "lucide-react"
 import { BookingForm } from "@/components/booking-form"
 import { TourFaq } from "@/components/tour-faq"
-import { TourMapFrame } from "@/components/tour-map"
+import { RouteMap } from "@/components/route-map"
 import { TOUR_ROUTES } from "@/lib/tour-routes"
 
 const MAP_STOPS = TOUR_ROUTES["15-day-maroc-tour"]
@@ -619,22 +619,7 @@ export default function Maroc15DayTourClient() {
                     <span className="text-xs text-gray-400">Interactivo</span>
                   </div>
                   <div className="flex-1 bg-white p-6">
-                    <TourMapFrame
-                      variant="amber"
-                      stops={MAP_STOPS}
-                      eyebrow="Morocco · Grand Route"
-                      title="The Ultimate Moroccan Journey"
-                      badge={`${MAP_STOPS.length} Destinations`}
-                      legendStops="Route stops"
-                      legendRoute="Journey route"
-                      mapFullUrl={mapFullUrl}
-                      linkLabel={
-                        <>
-                          Open route in Google Maps
-                          <ArrowUpRight className="h-4 w-4" />
-                        </>
-                      }
-                    />
+                    <RouteMap stops={MAP_STOPS} subtitle={tour.subtitle} mapFullUrl={mapFullUrl} />
                   </div>
                   <div className="flex items-center justify-between gap-3 border-t border-gray-100 bg-gray-50 px-5 py-3">
                     <span className="text-xs text-gray-500">¿Quieres navegar la ruta real?</span>

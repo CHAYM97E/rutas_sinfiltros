@@ -10,7 +10,9 @@ import { findPlaceIdByName, normalizePlaceName, PLACES, type GeoPlace } from "..
 import { buildRoute, buildRouteFromNames, haversineKm, isInsideMorocco } from "../lib/geo/route.ts"
 import { TOUR_ROUTES } from "../lib/tour-routes.ts"
 import { tours } from "../lib/tours-data.ts"
-import { labelDirections } from "../components/tour-map/label-layout.ts"
+import { decodePolyline } from "../lib/geo/polyline.ts"
+import { ROAD_LEGS } from "../lib/geo/road-legs.ts"
+import { buildRoadPath, missingRoadLegs, roadLegKey } from "../lib/geo/road-route.ts"
 
 /** Etapa más larga razonable entre dos paradas consecutivas, en línea recta. */
 const MAX_LEG_KM = 450
@@ -111,12 +113,49 @@ test("normalización de nombres y construcción desde nombres", () => {
   assert.throws(() => buildRoute([{ place: "noExiste" as never }]))
 })
 
-test("las etiquetas de paradas muy cercanas van a lados opuestos", () => {
-  const stops = TOUR_ROUTES["marrakech-to-fes-via-merzouga-3-days"]
-  const sides = labelDirections(stops)
-  assert.equal(sides.length, stops.length)
-  const azrou = stops.findIndex((s) => s.placeId === "azrou")
-  const ifrane = stops.findIndex((s) => s.placeId === "ifrane")
-  assert.notEqual(sides[azrou], sides[ifrane])
-  assert.deepEqual(labelDirections([]), [])
+test("decodificador de polylines (ejemplo de la especificación)", () => {
+  assert.deepEqual(decodePolyline("_p~iF~ps|U_ulLnnqC_mqNvxq`@"), [
+    [38.5, -120.2],
+    [40.7, -120.95],
+    [43.252, -126.453],
+  ])
+})
+
+test("todas las etapas de todos los tours tienen trazado por carretera", () => {
+  for (const [slug, stops] of Object.entries(TOUR_ROUTES)) {
+    assert.deepEqual(missingRoadLegs(stops), [], `${slug}: etapas sin carretera`)
+  }
+})
+
+test("cada tramo por carretera empieza y acaba junto a sus paradas", () => {
+  for (const stops of Object.values(TOUR_ROUTES)) {
+    for (let i = 1; i < stops.length; i++) {
+      const from = stops[i - 1]
+      const to = stops[i]
+      const leg = decodePolyline(ROAD_LEGS[roadLegKey(from, to)])
+      const [startLat, startLng] = leg[0]
+      const [endLat, endLng] = leg[leg.length - 1]
+      const startKm = haversineKm(from, { lat: startLat, lng: startLng })
+      const endKm = haversineKm(to, { lat: endLat, lng: endLng })
+      assert.ok(startKm < 2, `${from.name} → ${to.name}: empieza a ${startKm.toFixed(2)} km`)
+      assert.ok(endKm < 2, `${from.name} → ${to.name}: acaba a ${endKm.toFixed(2)} km`)
+      for (const [lat, lng] of leg) {
+        assert.ok(isInsideMorocco(lat, lng), `${from.name} → ${to.name}: punto fuera de Marruecos`)
+      }
+    }
+  }
+})
+
+test("la ruta por carretera es más larga que la línea recta, pero razonable", () => {
+  const length = (path: [number, number][]) =>
+    path.slice(1).reduce((km, [lat, lng], i) => km + haversineKm({ lat: path[i][0], lng: path[i][1] }, { lat, lng }), 0)
+  for (const [slug, stops] of Object.entries(TOUR_ROUTES)) {
+    const road = length(buildRoadPath(stops))
+    const straight = length(stops.map((s) => [s.lat, s.lng] as [number, number]))
+    assert.ok(road >= straight, `${slug}: carretera más corta que la recta`)
+    assert.ok(road < straight * 2, `${slug}: carretera sospechosamente larga (${road.toFixed(0)} km)`)
+    const path = buildRoadPath(stops)
+    assert.deepEqual(path[0], [stops[0].lat, stops[0].lng])
+    assert.deepEqual(path[path.length - 1], [stops[stops.length - 1].lat, stops[stops.length - 1].lng])
+  }
 })

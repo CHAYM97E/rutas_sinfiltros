@@ -33,7 +33,7 @@ import {
 } from "lucide-react"
 import { BookingForm } from "@/components/booking-form"
 import { TourFaq } from "@/components/tour-faq"
-import { TourMap } from "@/components/tour-map"
+import { RouteMap } from "@/components/route-map"
 import { TOUR_ROUTES } from "@/lib/tour-routes"
 
 /* ══ Mapa real de la ruta (paradas en lib/tour-routes.ts) ══ */
@@ -605,7 +605,7 @@ export default function OuarzazateMerzougaFesChefchaouenRabatCasablancaClient() 
                       </p>
                       <span className="text-xs text-gray-400">Pasa el cursor por los puntos</span>
                     </div>
-                    <div className="flex-1 bg-white p-6"><TourMap stops={MAP_STOPS} theme="emerald" title="Ouarzazate → Casablanca" className="mx-auto aspect-square max-w-[540px] rounded-xl" /></div>
+                    <div className="flex-1 bg-white p-6"><RouteMap stops={MAP_STOPS} subtitle={tour.subtitle} mapFullUrl={mapFullUrl} /></div>
                     <div className="flex items-center justify-between gap-3 border-t border-gray-100 bg-gray-50 px-5 py-3">
                       <span className="text-xs text-gray-500">¿Ver en Google Maps?</span>
                       <a href={mapFullUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-xs font-bold text-emerald-600 transition hover:text-emerald-700">

@@ -37,7 +37,7 @@ import {
 } from "lucide-react"
 import { BookingForm } from "@/components/booking-form"
 import { TourFaq } from "@/components/tour-faq"
-import { TourMapFrame } from "@/components/tour-map"
+import { RouteMap } from "@/components/route-map"
 import { TOUR_ROUTES } from "@/lib/tour-routes"
 
 /* ══ Mapa real de la ruta (paradas en lib/tour-routes.ts) ══ */
@@ -516,17 +516,7 @@ export default function FesDesiertoDadesMarrakechClient() {
                     <span className="text-xs text-gray-400">Pasa el cursor por los números</span>
                   </div>
                   <div className="flex-1 bg-white p-6">
-                    <TourMapFrame
-                      variant="forest"
-                      stops={MAP_STOPS}
-                      eyebrow="Morocco · Private Journey"
-                      title="Fez to Marrakech"
-                      badge="12 Stops"
-                      legendStops="Route stops"
-                      legendRoute="Journey route"
-                      mapFullUrl={mapFullUrl}
-                      linkLabel="Open route in Google Maps ↗"
-                    />
+                    <RouteMap stops={MAP_STOPS} subtitle={tour.subtitle} mapFullUrl={mapFullUrl} />
                   </div>
                   <div className="flex items-center justify-between gap-3 border-t border-gray-100 bg-gray-50 px-5 py-3">
                     <span className="text-xs text-gray-500">¿Quieres navegar la ruta real?</span>
