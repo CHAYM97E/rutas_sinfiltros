@@ -1,0 +1,32 @@
+// English texts: pages/marrakech. Keys must match locales/es/pages/marrakech.ts.
+import type { es } from "../../es/pages/marrakech"
+
+export const en: typeof es = {
+  services1: "Private multi-day desert tours",
+  services2: "Guided tours of the imperial cities",
+  services3: "Excursions and day trips",
+  services4: "Transfers to and from the airport",
+  services5: "Personalised itineraries",
+  services6: "Tours for groups and families",
+  services7: "Luxury desert camps",
+  services8: "Cultural immersion experiences",
+  p1: "MARRAKECH",
+  h11: "ABOUT RUTA SIN FILTROS",
+  p2: "A local Amazigh team sharing the magic of Morocco with travellers from all over the world since 2012",
+  p3: "Who We Are",
+  h21: "Born in the Heart of the Sahara",
+  p4: "Ruta sin filtros was created by a local Amazigh team from Merzouga, a small village at the gateway to the impressive Erg Chebbi dunes. Growing up in the Sahara desert taught us the art of desert life, traditional Amazigh hospitality and the deep cultural richness that makes Morocco a unique destination.",
+  p5: "What began as a passion for sharing our land with travellers from all over the world has become a project dedicated to offering authentic experiences and personalised trips throughout Morocco. From the blue streets of Chefchaouen to the ancient medinas of Fez and Marrakech, we show the country from a local and authentic perspective.",
+  p6: "Today, our team of local guides and drivers carries on the tradition of Amazigh hospitality, making sure every traveller discovers the beauty, culture and warmth that make Morocco an unforgettable place.",
+  alt1: "Erg Chebbi sand dunes in Merzouga, Morocco",
+  p7: "Our Mission",
+  h22: "Connecting Travellers with the Magic of Morocco",
+  p8: "At Ruta sin filtros, our mission is to make every trip an authentic and unforgettable experience. We want you to discover Morocco like a local, enjoying its culture, traditions and landscapes in a respectful and enriching way. Every tour we design supports local communities, preserves cultural heritage and creates moments that genuinely connect travellers and locals. With us, your adventure will not just be a trip… it will be a memory that lasts a lifetime.",
+  alt2: "Traditional Moroccan architecture in Marrakech",
+  p9: "What We Offer",
+  h23: "Our Services",
+  link1: "Explore Our Tours",
+  h24: "Why Travel With Us?",
+  p10: "We are not just a travel agency. We are your local friends in Morocco. Our team lives and breathes this culture every day, and we are passionate about sharing it with you. When you travel with Ruta sin filtros, you will enjoy exclusive access to authentic experiences, personalised service and memories that last a lifetime.",
+  link2: "Start planning your trip today",
+}

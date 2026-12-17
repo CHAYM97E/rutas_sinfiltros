@@ -7,46 +7,15 @@ import Image from "next/image"
 import "swiper/css"
 import "swiper/css/navigation"
 import "swiper/css/pagination"
-const testimonials = [
-  {
-    name: "Sergio",
-    country: "Madrid, España",
-    image: "/images/reviewssergio.webp",
-    text: "Una experiencia inolvidable por el desierto de Merzouga. Todo estuvo perfectamente organizado y el paseo en camello al atardecer fue simplemente mágico.",
-  },
-  {
-    name: "Álvaro",
-    country: "Barcelona, España",
-    image: "/images/reviewsalvaro.webp",
-    text: "El mejor tour que hemos hecho en Marruecos. Los paisajes del Sahara y la noche en el campamento fueron increíbles.",
-  },
-  {
-    name: "Lucía",
-    country: "Sevilla, España",
-    image: "/images/reviewslucia.webp",
-    text: "Nos encantó cada momento del viaje. Los guías fueron muy atentos y el recorrido estuvo muy bien organizado.",
-  },
-  {
-    name: "Alejandro",
-    country: "Valencia, España",
-    image: "/images/reviewsalejandro.avif",
-    text: "Una experiencia auténtica y muy recomendable. El paseo en dromedario y la puesta de sol en Merzouga fueron impresionantes.",
-  },
-  {
-    name: "Marta",
-    country: "Málaga, España",
-    image: "/images/reviewsmarta.webp",
-    text: "Todo fue perfecto desde el inicio hasta el final. Hoteles cómodos, excelente atención y paisajes espectaculares.",
-  },
-  {
-    name: "David",
-    country: "Bilbao, España",
-    image: "/images/reviewsdavid.webp",
-    text: "Viaje increíble por Marruecos. Las Gargantas del Todra, el Valle del Dades y el desierto fueron lo mejor del recorrido.",
-  },
-]
+import { useLocale, type Locale } from "@/lib/i18n"
+import { es as messagesEs } from "@/locales/es/components/testimonials-carousel"
+import { en as messagesEn } from "@/locales/en/components/testimonials-carousel"
 
 export default function Testimonials() {
+  const __locale = useLocale()
+  const msg = MESSAGES[__locale]
+  const { testimonials } = CONTENT[__locale]
+
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-white via-[#fafafa] to-[#f5f5f5] py-28">
       <div className="mx-auto max-w-7xl px-6">
@@ -55,17 +24,13 @@ export default function Testimonials() {
 <div className="mb-16 text-center">
 
   <span className="inline-flex rounded-full bg-primary/10 px-5 py-2 text-sm font-semibold uppercase tracking-[0.2em] text-primary">
-    Opiniones verificadas
-  </span>
+    {msg.span1}</span>
 
   <h2 className="mt-5 text-4xl font-bold text-gray-900 lg:text-5xl">
-    Miles de viajeros confían en nosotros
-  </h2>
+    {msg.h21}</h2>
 
   <p className="mx-auto mt-5 max-w-2xl text-lg text-gray-600">
-    Descubre por qué Ruta Sin Filtros es una de las agencias mejor valoradas
-    para viajar por Marruecos.
-  </p>
+    {msg.p1}</p>
 
   <div className="mt-10 flex flex-wrap items-center justify-center gap-8">
 
@@ -73,14 +38,13 @@ export default function Testimonials() {
     <div className="flex items-center gap-3 rounded-2xl border bg-white px-6 py-4 shadow-sm">
       <img
         src="/images/google.svg"
-        alt="Google"
+        alt={msg.alt1}
         className="h-8 w-8 object-contain"
       />
       <div className="text-left">
-        <p className="font-semibold">Google</p>
+        <p className="font-semibold">{msg.alt1}</p>
         <p className="text-sm text-gray-500">
-          ⭐ 4.9/5 • +150 opiniones
-        </p>
+          {msg.p2}</p>
       </div>
     </div>
 
@@ -88,14 +52,13 @@ export default function Testimonials() {
     <div className="flex items-center gap-3 rounded-2xl border bg-white px-6 py-4 shadow-sm">
       <img
         src="/images/tripadvisor.webp"
-        alt="TripAdvisor"
+        alt={msg.alt2}
         className="h-8 w-8 object-contain"
       />
       <div className="text-left">
-        <p className="font-semibold">Tripadvisor</p>
+        <p className="font-semibold">{msg.p3}</p>
         <p className="text-sm text-gray-500">
-          Travelers&apos; Choice
-        </p>
+          {msg.p4}</p>
       </div>
     </div>
 
@@ -103,14 +66,13 @@ export default function Testimonials() {
     <div className="flex items-center gap-3 rounded-2xl border bg-white px-6 py-4 shadow-sm">
  <img
   src="/images/whatsapp.webp"
-  alt="WhatsApp"
+  alt={msg.alt3}
   className="h-8 w-8 object-contain animate-pulse"
 />
       <div className="text-left">
-        <p className="font-semibold">Atención 24/7</p>
+        <p className="font-semibold">{msg.p5}</p>
         <p className="text-sm text-gray-500">
-          Respuesta rápida
-        </p>
+          {msg.p6}</p>
       </div>
     </div>
 
@@ -161,8 +123,7 @@ export default function Testimonials() {
                   </div>
 
                   <span className="rounded-full border border-emerald-100 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
-                    Verificado
-                  </span>
+                    {msg.span2}</span>
                 </div>
 
                 {/* Stars */}
@@ -181,14 +142,12 @@ export default function Testimonials() {
                 {/* Footer */}
                 <div className="mt-8 flex items-center justify-between border-t border-gray-100 pt-5">
                   <span className="text-sm text-gray-500">
-                    Junio 2026
-                  </span>
+                    {msg.span3}</span>
 
                   <div className="flex items-center gap-2">
                     <span className="h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
                     <span className="text-sm font-medium text-emerald-700">
-                      Opinión verificada
-                    </span>
+                      {msg.span4}</span>
                   </div>
                 </div>
 
@@ -201,3 +160,52 @@ export default function Testimonials() {
     </section>
   )
 }
+
+// ===== Textos por idioma (locales/*/components/testimonials-carousel.ts) =====
+type Messages = typeof messagesEs
+const MESSAGES: Record<Locale, Messages> = { es: messagesEs, en: messagesEn }
+
+function buildContent(msg: Messages) {
+  const testimonials = [
+    {
+      name: "Sergio",
+      country: msg.country1,
+      image: "/images/reviewssergio.webp",
+      text: msg.text1,
+    },
+    {
+      name: "Álvaro",
+      country: msg.country2,
+      image: "/images/reviewsalvaro.webp",
+      text: msg.text2,
+    },
+    {
+      name: "Lucía",
+      country: msg.country3,
+      image: "/images/reviewslucia.webp",
+      text: msg.text3,
+    },
+    {
+      name: "Alejandro",
+      country: msg.country4,
+      image: "/images/reviewsalejandro.avif",
+      text: msg.text4,
+    },
+    {
+      name: "Marta",
+      country: msg.country5,
+      image: "/images/reviewsmarta.webp",
+      text: msg.text5,
+    },
+    {
+      name: "David",
+      country: msg.country6,
+      image: "/images/reviewsdavid.webp",
+      text: msg.text6,
+    },
+  ]
+
+  return { testimonials }
+}
+type Content = ReturnType<typeof buildContent>
+const CONTENT: Record<Locale, Content> = { es: buildContent(MESSAGES.es), en: buildContent(MESSAGES.en) }

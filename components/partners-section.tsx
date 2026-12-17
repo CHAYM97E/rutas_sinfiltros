@@ -1,8 +1,14 @@
 "use client"
 
 import { useState, useEffect } from "react"
+import { useLocale, type Locale } from "@/lib/i18n"
+import { es as messagesEs } from "@/locales/es/components/partners-section"
+import { en as messagesEn } from "@/locales/en/components/partners-section"
 
 export default function PartnersSection() {
+  const __locale = useLocale()
+  const msg = MESSAGES[__locale]
+
   const [visibleLogos, setVisibleLogos] = useState<number[]>([])
   const [activeFilter, setActiveFilter] = useState<string>("all")
 
@@ -10,42 +16,42 @@ export default function PartnersSection() {
     {
       name: "TripAdvisor",
       logo: "/logos/trip.webp",
-      category: "Travel",
+      category: msg.category1,
       color: "from-green-400 to-emerald-500",
     },
     {
       name: "RutasSinFiltros",
       logo: "/logos/rutas.webp",
-      category: "Partner",
+      category: msg.category2,
       color: "from-amber-400 to-orange-500",
     },
     {
       name: "Visa",
       logo: "/logos/vissa.webp",
-      category: "Payment",
+      category: msg.category3,
       color: "from-blue-400 to-indigo-500",
     },
     {
       name: "Mastercard",
       logo: "/logos/Master.webp",
-      category: "Payment",
+      category: msg.category3,
       color: "from-red-400 to-rose-500",
     },
     {
       name: "PayPal",
       logo: "/logos/pay.webp",
-      category: "Payment",
+      category: msg.category3,
       color: "from-blue-500 to-cyan-500",
     },
     {
       name: "American Express",
       logo: "/logos/American Express.webp",
-      category: "Payment",
+      category: msg.category3,
       color: "from-blue-600 to-blue-700",
     },
   ]
 
-  const filters = ["all", "Travel", "Payment", "Partner"]
+  const filters = ["all", msg.category1, msg.category3, msg.category2]
 
   const filteredPartners = activeFilter === "all" 
     ? partners 
@@ -85,34 +91,27 @@ export default function PartnersSection() {
               <div className="absolute inset-0 h-2 w-2 rounded-full bg-primary animate-ping" />
             </div>
             <p className="text-sm font-semibold uppercase tracking-[0.3em] text-primary">
-              Socios y Pagos
-            </p>
+              {msg.p1}</p>
           </div>
           
           <h2 className="mb-6 text-4xl font-bold text-foreground lg:text-6xl tracking-tight animate-fade-in-up">
-            Nuestros{" "}
+            {msg.h21}{" "}
             <span className="relative inline-block">
               <span className="bg-gradient-to-r from-primary via-primary/80 to-primary bg-clip-text text-transparent">
-                socios
-              </span>
+                {msg.span1}</span>
               <span className="absolute -bottom-2 left-0 h-1 w-full bg-gradient-to-r from-primary to-transparent rounded-full" />
             </span>
-            {" "}de viaje y
-            <br />
-            métodos de{" "}
+            {" "}{msg.h22}<br />
+            {msg.h23}{" "}
             <span className="relative inline-block">
               <span className="bg-gradient-to-r from-primary via-primary/80 to-primary bg-clip-text text-transparent">
-                pago
-              </span>
+                {msg.span2}</span>
               <span className="absolute -bottom-2 left-0 h-1 w-full bg-gradient-to-r from-primary to-transparent rounded-full" />
             </span>
           </h2>
           
           <p className="mx-auto max-w-3xl text-lg text-muted-foreground leading-relaxed animate-fade-in-up-delay">
-            Muchas empresas de viajes colaboran con nosotros, incluyendo
-            aerolíneas, hoteles, agencias de viajes y compañías de alquiler de
-            coches.
-          </p>
+            {msg.p2}</p>
         </div>
 
         {/* Filter buttons */}
@@ -130,7 +129,7 @@ export default function PartnersSection() {
               {activeFilter === filter && (
                 <div className="absolute inset-0 rounded-full bg-gradient-to-r from-primary to-primary/80 animate-pulse-slow" />
               )}
-              <span className="relative z-10 capitalize">{filter === "all" ? "Todos" : filter}</span>
+              <span className="relative z-10 capitalize">{filter === "all" ? msg.text1 : filter}</span>
             </button>
           ))}
         </div>
@@ -187,10 +186,10 @@ export default function PartnersSection() {
         {/* Stats section */}
         <div className="mt-20 grid grid-cols-2 gap-6 md:grid-cols-4">
           {[
-            { value: "50+", label: "Partners", icon: "🤝" },
-            { value: "100%", label: "Verificados", icon: "✓" },
-            { value: "24/7", label: "Soporte", icon: "⚡" },
-            { value: "5★", label: "Calificación", icon: "⭐" },
+            { value: "50+", label: msg.label1, icon: "🤝" },
+            { value: "100%", label: msg.label2, icon: "✓" },
+            { value: "24/7", label: msg.label3, icon: "⚡" },
+            { value: "5★", label: msg.label4, icon: "⭐" },
           ].map((stat, index) => (
             <div
               key={stat.label}
@@ -211,13 +210,12 @@ export default function PartnersSection() {
             <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-primary/20 via-transparent to-primary/20 animate-border-flow" />
             
             <p className="relative z-10 text-sm text-muted-foreground">
-              ¿Interesado en colaborar con nosotros?
-            </p>
+              {msg.p3}</p>
             <a 
               href="/contacto" 
               className="group relative z-10 inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-all hover:shadow-lg hover:shadow-primary/25 hover:scale-105 overflow-hidden"
             >
-              <span className="relative z-10">Contáctanos</span>
+              <span className="relative z-10">{msg.span3}</span>
               <svg 
                 className="relative z-10 h-4 w-4 transition-transform group-hover:translate-x-1" 
                 fill="none" 
@@ -234,10 +232,10 @@ export default function PartnersSection() {
         {/* Trust indicators */}
         <div className="mt-16 flex flex-wrap items-center justify-center gap-8 text-xs text-muted-foreground/60">
           {[
-            { icon: "✓", text: "Verificados" },
-            { icon: "🔒", text: "Seguros" },
-            { icon: "⭐", text: "Confiables" },
-            { icon: "🌍", text: "Globales" },
+            { icon: "✓", text: msg.label2 },
+            { icon: "🔒", text: msg.text2 },
+            { icon: "⭐", text: msg.text3 },
+            { icon: "🌍", text: msg.text4 },
           ].map((item, index) => (
             <div key={index} className="flex items-center gap-2 group hover:text-primary transition-colors">
               <span className="text-lg group-hover:scale-125 transition-transform">{item.icon}</span>
@@ -300,3 +298,7 @@ export default function PartnersSection() {
     </section>
   )
 }
+
+// ===== Textos por idioma (locales/*/components/partners-section.ts) =====
+type Messages = typeof messagesEs
+const MESSAGES: Record<Locale, Messages> = { es: messagesEs, en: messagesEn }

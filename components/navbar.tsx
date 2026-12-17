@@ -3,67 +3,27 @@
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import Image from "next/image"
+import { LanguageSwitcher } from "@/components/language-switcher"
 import { Menu, X, Phone, ChevronDown, ChevronRight } from "lucide-react"
-
-const tourOrigins = [
-  { label: "Desde Marrakech", href: "/tours/marrakech-to-fes-via-merzouga-3-days/" },
-  { label: "Desde Fez", href: "/tours/fes-to-marrakech-via-sahara-3-days/" },
-  { label: "Desde Casablanca", href: "/tours/casablanca-a-desierto-4-dias/" },
-  { label: "Desde Tánger", href: "/tours/tanger-a-marrakech-via-merzouga-5-dias/" },
-  { label: "Desde Errachidia", href: "/tours/fes-desierto-dades-marrakech-5-days/" },
-  { label: "Desde Ouarzazate", href: "/tours/ouarzazate-merzouga-fez-chefchaouen-rabat-casablanca//" },
-    { label: "Desde zagora", href: "/tours/marrakech-zagora-merzouga-nomadic-5-days/" },
-
-]
-
-const excursionOrigins = {
-  Marrakech: [
-    { label: "Essaouira", href: "/excursions/essaouira" },
-    {
-      label: "Kasbah de Ait Ben Haddou & Ouarzazate",
-      href: "/excursions/ait-ben-haddou/",
-    },
-    { label: "Valle de Ourika", href: "/excursions/ourika" },
-    { label: "Cascadas de Ouzoud", href: "/excursions/ouzoud" },
-    { label: "Desierto de Agafay", href: "/excursions/agafay" },
-    { label: "Imlil & Montañas del Atlas", href: "/excursions/imlil" },
-  ],
-  Fez: [
-    { label: "Chefchaouen", href: "/excursions/chefchaouen" },
-    { label: "Meknes & Volubilis", href: "/excursions/meknes" },
-    { label: "Azrou & Ifrane", href: "/excursions/azrou" },
-  ],
-}
-
-const destinationOrigins = {
-  Marrakech: [
-    { label: "Desierto de Merzouga", href: "/excursions/merzouga/" },
-    { label: "Ait Ben Haddou", href: "/excursions/ait-ben-haddou" },
-    { label: "Ouarzazate", href: "/excursions/ouarzazate" },
-  ],
-  Fez: [
-    { label: "Chefchaouen", href: "/excursions/chefchaouen" },
-    { label: "Meknes", href: "/excursions/meknes" },
-  ],
-}
-
-const navLinks = [
-  { href: "/", label: "Inicio" },
-  { href: "/actividades", label: "Actividades" },
-  { href: "/sobre", label: "Sobre" },
-]
+import { useLocale, type Locale } from "@/lib/i18n"
+import { es as messagesEs } from "@/locales/es/components/navbar"
+import { en as messagesEn } from "@/locales/en/components/navbar"
 
 export function Navbar() {
+  const __locale = useLocale()
+  const msg = MESSAGES[__locale]
+  const { excursionOrigins, destinationOrigins, tourOrigins, navLinks } = CONTENT[__locale]
+
   const [isOpen, setIsOpen] = useState(false)
   const [toursOpen, setToursOpen] = useState(false)
   const [excursionsOpen, setExcursionsOpen] = useState(false)
   const [destinationsOpen, setDestinationsOpen] = useState(false)
 
   const [activeExcursionOrigin, setActiveExcursionOrigin] =
-    useState<keyof typeof excursionOrigins>("Marrakech")
+    useState<keyof Content["excursionOrigins"]>("Marrakech")
 
   const [activeDestinationOrigin, setActiveDestinationOrigin] =
-    useState<keyof typeof destinationOrigins>("Marrakech")
+    useState<keyof Content["destinationOrigins"]>("Marrakech")
 
   const [scrolled, setScrolled] = useState(false)
 
@@ -100,7 +60,7 @@ export function Navbar() {
         <Link href="/" className="flex items-center">
           <Image
             src="/images/logo.webp"
-            alt="Ruta Sin Filtros"
+            alt={msg.alt1}
             width={150}
             height={50}
             className="object-contain"
@@ -123,9 +83,7 @@ export function Navbar() {
                 scrolled ? "text-gray-900" : "text-white"
               } hover:text-orange-500`}
             >
-              Tours
-
-              <ChevronDown
+              {msg.link1}<ChevronDown
                 className={`h-4 w-4 transition-transform duration-300 ${
                   toursOpen ? "rotate-180" : ""
                 }`}
@@ -144,12 +102,10 @@ export function Navbar() {
 
                 <div className="border-b border-gray-100 px-6 py-4">
                   <p className="text-xs font-semibold uppercase tracking-[0.2em] text-orange-500">
-                    Nuestros Tours
-                  </p>
+                    {msg.p1}</p>
 
                   <p className="mt-1 text-sm text-gray-500">
-                    Descubre Marruecos a tu manera
-                  </p>
+                    {msg.p2}</p>
                 </div>
 
                 <div className="p-2">
@@ -171,8 +127,7 @@ export function Navbar() {
                     href="/tours"
                     className="flex items-center justify-center rounded-xl bg-orange-500 px-4 py-3 text-sm font-semibold text-white transition-all hover:bg-orange-600"
                   >
-                    Ver todos los tours
-                  </Link>
+                    {msg.link2}</Link>
                 </div>
 
               </div>
@@ -204,9 +159,7 @@ export function Navbar() {
                 scrolled ? "text-gray-900" : "text-white"
               } hover:text-orange-500`}
             >
-              Destinos
-
-              <ChevronDown
+              {msg.link3}<ChevronDown
                 className={`h-4 w-4 transition-transform duration-300 ${
                   destinationsOpen ? "rotate-180" : ""
                 }`}
@@ -228,12 +181,11 @@ export function Navbar() {
 
                   <div className="mb-3 px-3">
                     <p className="text-xs font-semibold uppercase tracking-[0.2em] text-orange-500">
-                      Destinos
-                    </p>
+                      {msg.link3}</p>
                   </div>
 
                   {(Object.keys(destinationOrigins) as Array<
-                    keyof typeof destinationOrigins
+                    keyof Content["destinationOrigins"]
                   >).map((origin) => (
                     <button
                       key={origin}
@@ -247,7 +199,7 @@ export function Navbar() {
                           : "text-gray-800 hover:bg-orange-50 hover:text-orange-600"
                       }`}
                     >
-                      <span>Desde {origin}</span>
+                      <span>{msg.span1}{" "}{origin}</span>
 
                       <ChevronRight
                         className={`h-4 w-4 transition-transform duration-200 ${
@@ -265,12 +217,11 @@ export function Navbar() {
 
                   <div className="mb-4 border-b border-gray-100 pb-3">
                     <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange-500">
-                      Desde {activeDestinationOrigin}
+                      {msg.span1}{" "}{activeDestinationOrigin}
                     </p>
 
                     <p className="mt-1 text-sm text-gray-500">
-                      Descubre los destinos más increíbles de Marruecos
-                    </p>
+                      {msg.p3}</p>
                   </div>
 
                   <div className="grid grid-cols-1 gap-1">
@@ -294,8 +245,7 @@ export function Navbar() {
                       href="/destinos"
                       className="flex items-center justify-center rounded-xl bg-orange-500 px-4 py-3 text-sm font-semibold text-white transition-all hover:bg-orange-600"
                     >
-                      Ver todos los destinos
-                    </Link>
+                      {msg.link4}</Link>
                   </div>
 
                 </div>
@@ -315,9 +265,7 @@ export function Navbar() {
                 scrolled ? "text-gray-900" : "text-white"
               } hover:text-orange-500`}
             >
-              Excursiones
-
-              <ChevronDown
+              {msg.link5}<ChevronDown
                 className={`h-4 w-4 transition-transform duration-300 ${
                   excursionsOpen ? "rotate-180" : ""
                 }`}
@@ -339,12 +287,11 @@ export function Navbar() {
 
                   <div className="mb-3 px-3">
                     <p className="text-xs font-semibold uppercase tracking-[0.2em] text-orange-500">
-                      Excursiones
-                    </p>
+                      {msg.link5}</p>
                   </div>
 
                   {(Object.keys(excursionOrigins) as Array<
-                    keyof typeof excursionOrigins
+                    keyof Content["excursionOrigins"]
                   >).map((origin) => (
                     <button
                       key={origin}
@@ -358,7 +305,7 @@ export function Navbar() {
                           : "text-gray-800 hover:bg-orange-50 hover:text-orange-600"
                       }`}
                     >
-                      <span>Desde {origin}</span>
+                      <span>{msg.span1}{" "}{origin}</span>
 
                       <ChevronRight
                         className={`h-4 w-4 transition-transform duration-200 ${
@@ -376,12 +323,11 @@ export function Navbar() {
 
                   <div className="mb-4 border-b border-gray-100 pb-3">
                     <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange-500">
-                      Desde {activeExcursionOrigin}
+                      {msg.span1}{" "}{activeExcursionOrigin}
                     </p>
 
                     <p className="mt-1 text-sm text-gray-500">
-                      Excursiones privadas y experiencias únicas
-                    </p>
+                      {msg.p4}</p>
                   </div>
 
                   <div className="grid grid-cols-1 gap-1">
@@ -405,8 +351,7 @@ export function Navbar() {
                       href="/excursions"
                       className="flex items-center justify-center rounded-xl bg-orange-500 px-4 py-3 text-sm font-semibold text-white transition-all hover:bg-orange-600"
                     >
-                      Ver todas las excursiones
-                    </Link>
+                      {msg.link6}</Link>
                   </div>
 
                 </div>
@@ -414,14 +359,16 @@ export function Navbar() {
             </div>
           </div>
 
+          {/* Idioma */}
+          <LanguageSwitcher tone={scrolled ? "dark" : "light"} />
+
           {/* CTA */}
           <Link
             href="/contacto"
             className="flex items-center gap-2 rounded-full bg-orange-500 px-5 py-2 text-sm font-semibold text-white shadow-md transition-all hover:bg-orange-600 hover:shadow-lg"
           >
             <Phone className="h-4 w-4" />
-            Viaja Ya
-          </Link>
+            {msg.link7}</Link>
         </div>
 
         {/* Mobile Button */}
@@ -430,7 +377,7 @@ export function Navbar() {
           className={`lg:hidden ${
             scrolled ? "text-black" : "text-white"
           }`}
-          aria-label="Menu"
+          aria-label={msg.ariaLabel1}
         >
           {isOpen ? <X size={28} /> : <Menu size={28} />}
         </button>
@@ -447,17 +394,14 @@ export function Navbar() {
               onClick={() => setIsOpen(false)}
               className="border-b border-gray-100 py-4 text-lg font-semibold text-gray-900"
             >
-              Inicio
-            </Link>
+              {msg.label21}</Link>
 
             {/* Mobile Tours */}
             <button
               onClick={() => setToursOpen(!toursOpen)}
               className="flex w-full items-center justify-between border-b border-gray-100 py-4 text-left text-lg font-semibold text-gray-900"
             >
-              Tours
-
-              <ChevronDown
+              {msg.link1}<ChevronDown
                 className={`h-5 w-5 transition-transform ${
                   toursOpen ? "rotate-180" : ""
                 }`}
@@ -500,9 +444,7 @@ export function Navbar() {
               }
               className="flex w-full items-center justify-between border-b border-gray-100 py-4 text-left text-lg font-semibold text-gray-900"
             >
-              Destinos
-
-              <ChevronDown
+              {msg.link3}<ChevronDown
                 className={`h-5 w-5 transition-transform ${
                   destinationsOpen ? "rotate-180" : ""
                 }`}
@@ -514,7 +456,7 @@ export function Navbar() {
 
                 {(
                   Object.keys(destinationOrigins) as Array<
-                    keyof typeof destinationOrigins
+                    keyof Content["destinationOrigins"]
                   >
                 ).map((origin) => (
                   <div
@@ -522,7 +464,7 @@ export function Navbar() {
                     className="border-b border-gray-200 last:border-0"
                   >
                     <div className="py-3 text-sm font-semibold text-orange-600">
-                      Desde {origin}
+                      {msg.span1}{" "}{origin}
                     </div>
 
                     {destinationOrigins[origin].map(
@@ -547,8 +489,7 @@ export function Navbar() {
                   onClick={() => setIsOpen(false)}
                   className="mt-3 flex items-center justify-center rounded-xl bg-orange-500 px-4 py-3 text-sm font-semibold text-white"
                 >
-                  Ver todos los destinos
-                </Link>
+                  {msg.link4}</Link>
               </div>
             )}
 
@@ -558,8 +499,10 @@ export function Navbar() {
               onClick={() => setIsOpen(false)}
               className="border-b border-gray-100 py-4 text-lg font-semibold text-gray-900"
             >
-              Excursiones
-            </Link>
+              {msg.link5}</Link>
+
+            {/* Idioma */}
+            <LanguageSwitcher tone="dark" className="mt-5 self-start" />
 
             {/* Mobile CTA */}
             <Link
@@ -568,11 +511,72 @@ export function Navbar() {
               className="mt-5 flex items-center justify-center gap-2 rounded-full bg-orange-500 py-4 font-semibold text-white"
             >
               <Phone className="h-4 w-4" />
-              Reserva Tu Tour
-            </Link>
+              {msg.link8}</Link>
           </div>
         </div>
       )}
     </header>
   )
 }
+
+// ===== Textos por idioma (locales/*/components/navbar.ts) =====
+type Messages = typeof messagesEs
+const MESSAGES: Record<Locale, Messages> = { es: messagesEs, en: messagesEn }
+
+function buildContent(msg: Messages) {
+  
+  const tourOrigins = [
+    { label: msg.label1, href: "/tours/marrakech-to-fes-via-merzouga-3-days/" },
+    { label: msg.label2, href: "/tours/fes-to-marrakech-via-sahara-3-days/" },
+    { label: msg.label3, href: "/tours/casablanca-a-desierto-4-dias/" },
+    { label: msg.label4, href: "/tours/tanger-a-marrakech-via-merzouga-5-dias/" },
+    { label: msg.label5, href: "/tours/fes-desierto-dades-marrakech-5-days/" },
+    { label: msg.label6, href: "/tours/ouarzazate-merzouga-fez-chefchaouen-rabat-casablanca//" },
+      { label: msg.label7, href: "/tours/marrakech-zagora-merzouga-nomadic-5-days/" },
+  
+  ]
+  
+  
+  const excursionOrigins = {
+    Marrakech: [
+      { label: msg.label8, href: "/excursions/essaouira" },
+      {
+        label: msg.label9,
+        href: "/excursions/ait-ben-haddou/",
+      },
+      { label: msg.label10, href: "/excursions/ourika" },
+      { label: msg.label11, href: "/excursions/ouzoud" },
+      { label: msg.label12, href: "/excursions/agafay" },
+      { label: msg.label13, href: "/excursions/imlil" },
+    ],
+    Fez: [
+      { label: msg.label14, href: "/excursions/chefchaouen" },
+      { label: msg.label15, href: "/excursions/meknes" },
+      { label: msg.label16, href: "/excursions/azrou" },
+    ],
+  }
+  
+  
+  const destinationOrigins = {
+    Marrakech: [
+      { label: msg.label17, href: "/excursions/merzouga/" },
+      { label: msg.label18, href: "/excursions/ait-ben-haddou" },
+      { label: msg.label19, href: "/excursions/ouarzazate" },
+    ],
+    Fez: [
+      { label: msg.label14, href: "/excursions/chefchaouen" },
+      { label: msg.label20, href: "/excursions/meknes" },
+    ],
+  }
+  
+  
+  const navLinks = [
+    { href: "/", label: msg.label21 },
+    { href: "/actividades", label: msg.label22 },
+    { href: "/sobre", label: msg.label23 },
+  ]
+
+  return { tourOrigins, excursionOrigins, destinationOrigins, navLinks }
+}
+type Content = ReturnType<typeof buildContent>
+const CONTENT: Record<Locale, Content> = { es: buildContent(MESSAGES.es), en: buildContent(MESSAGES.en) }

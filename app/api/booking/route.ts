@@ -9,24 +9,33 @@ import {
   readJsonObject,
   readText,
   singleLine,
+  apiMessages,
+  mailMessages,
+  readLocale,
 } from "@/lib/server/mail";
+import { fmt } from "@/lib/i18n/format";
 
 /** Valores del selector del formulario: "1"…"4" y "5+". */
 const TRAVELERS_PATTERN = /^\d{1,3}\+?$/;
 
 export async function POST(req: Request) {
+  // Idioma de las respuestas: el del formulario; español hasta leerlo.
+  let t = apiMessages(readLocale(undefined));
   try {
     const { apiKey, recipient, from } = getMailConfig("BOOKING_RECIPIENT_EMAIL");
+    const body = await readJsonObject(req);
+    const locale = readLocale(body?.locale);
+    t = apiMessages(locale);
+    const mail = mailMessages();
 
     if (!apiKey) {
       console.error("RESEND_API_KEY is missing");
       return NextResponse.json(
-        { success: false, error: "El servicio de correo no está configurado." },
+        { success: false, error: t.errors.mailNotConfigured },
         { status: 500 }
       );
     }
 
-    const body = await readJsonObject(req);
     const tourTitle = readText(body?.tourTitle, FIELD_LIMITS.short, true);
     const name = readText(body?.name, FIELD_LIMITS.short, true);
     const email = readText(body?.email, FIELD_LIMITS.email, true);
@@ -46,14 +55,14 @@ export async function POST(req: Request) {
       !TRAVELERS_PATTERN.test(travelers)
     ) {
       return NextResponse.json(
-        { success: false, error: "Faltan campos obligatorios." },
+        { success: false, error: t.errors.missingFields },
         { status: 400 }
       );
     }
 
     if (!isValidEmail(email)) {
       return NextResponse.json(
-        { success: false, error: "Formato de correo electrónico no válido." },
+        { success: false, error: t.errors.invalidEmail },
         { status: 400 }
       );
     }
@@ -64,17 +73,18 @@ export async function POST(req: Request) {
       from,
       to: [recipient],
       replyTo: email,
-      subject: `Nueva reserva: ${singleLine(tourTitle)}`,
+      subject: fmt(mail.booking.subject, singleLine(tourTitle)),
       html: `
         <div style="font-family:Arial,sans-serif;padding:20px;color:#333;">
-          <h2>Nueva solicitud de reserva</h2>
-          <p><strong>Tour:</strong> ${escapeHtml(tourTitle)}</p>
-          <p><strong>Nombre:</strong> ${escapeHtml(name)}</p>
-          <p><strong>Email:</strong> ${escapeHtml(email)}</p>
-          <p><strong>Teléfono:</strong> ${escapeHtml(phone)}</p>
-          <p><strong>Fecha del viaje:</strong> ${escapeHtml(travelDate)}</p>
-          <p><strong>Número de viajeros:</strong> ${escapeHtml(travelers)}</p>
-          <p><strong>Solicitudes especiales:</strong> ${escapeHtml(specialRequests)}</p>
+          <h2>${mail.booking.heading}</h2>
+          <p><strong>${mail.booking.tour}:</strong> ${escapeHtml(tourTitle)}</p>
+          <p><strong>${mail.booking.name}:</strong> ${escapeHtml(name)}</p>
+          <p><strong>${mail.booking.email}:</strong> ${escapeHtml(email)}</p>
+          <p><strong>${mail.booking.phone}:</strong> ${escapeHtml(phone)}</p>
+          <p><strong>${mail.booking.travelDate}:</strong> ${escapeHtml(travelDate)}</p>
+          <p><strong>${mail.booking.travelers}:</strong> ${escapeHtml(travelers)}</p>
+          <p><strong>${mail.booking.specialRequests}:</strong> ${escapeHtml(specialRequests)}</p>
+          <p><strong>${mail.customerLanguage}:</strong> ${mail.languageNames[locale]}</p>
         </div>
       `,
     });
@@ -82,7 +92,7 @@ export async function POST(req: Request) {
     if (error) {
       console.error("Resend Booking Error:", error);
       return NextResponse.json(
-        { success: false, error: "No se pudo enviar la reserva." },
+        { success: false, error: t.errors.bookingNotSent },
         { status: 500 }
       );
     }
@@ -91,7 +101,7 @@ export async function POST(req: Request) {
   } catch (error) {
     console.error("Booking API Error:", error);
     return NextResponse.json(
-      { success: false, error: "Ocurrió un error inesperado." },
+      { success: false, error: t.errors.unexpected },
       { status: 500 }
     );
   }

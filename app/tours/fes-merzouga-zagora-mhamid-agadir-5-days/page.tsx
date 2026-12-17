@@ -40,17 +40,15 @@ import {
 // import { TourFaq } from "@/components/tour-faq"
 import { RouteMap } from "@/components/route-map"
 import { TOUR_ROUTES } from "@/lib/tour-routes"
+import { localizeStopName } from "@/components/tour-map/messages"
+import { useLocale, fmt, type Locale } from "@/lib/i18n"
+import { es as messagesEs } from "@/locales/es/pages/tours/fes-merzouga-zagora-mhamid-agadir-5-days"
+import { en as messagesEn } from "@/locales/en/pages/tours/fes-merzouga-zagora-mhamid-agadir-5-days"
 
 /* ══ Mapa real de la ruta (paradas en lib/tour-routes.ts) ══ */
 const MAP_STOPS = TOUR_ROUTES["fes-merzouga-zagora-mhamid-agadir-5-days"]
 
 const ALL_STOPS = MAP_STOPS.map((s) => s.name)
-
-const mapFullUrl = `https://www.google.com/maps/dir/${[
-  "Fez", "Ifrane", "Azrou", "Midelt", "Valle del Ziz",
-  "Merzouga", "Zagora", "M'hamid El Ghizlane",
-  "Ouarzazate", "Ait Ben Haddou", "Taroudant", "Agadir",
-].map((s) => encodeURIComponent(s)).join("/")}`
 
 function InfoCell({ icon, label, value }: { icon: ReactNode; label: string; value: string }) {
   return (
@@ -63,217 +61,6 @@ function InfoCell({ icon, label, value }: { icon: ReactNode; label: string; valu
     </div>
   )
 }
-
-const tour = {
-  title: "De Fez a Agadir vía el Gran Sur",
-  subtitle: "5 días de montañas, desierto salvaje y costa atlántica",
-  departure: "Fez",
-  arrival: "Agadir",
-  duration: "5 Días",
-  type: "Privado",
-  heroImage: "/tourpic/agadir.webp",
-  shortDescription:
-    "Un viaje épico que cruza Marruecos de norte a sur: desde la medina imperial de Fez, atravesando el Sahara por Merzouga y el salvaje M'hamid El Ghizlane, hasta terminar relajándote en las soleadas costas de Agadir.",
-  overview:
-    "Este viaje comienza en la histórica ciudad de Fez y te lleva hacia el sur atravesando los bosques de cedros del Medio Atlas hasta las dunas doradas de Erg Chebbi. Desde allí, explorarás el valle del Draa hasta M'hamid El Ghizlane, la puerta del desierto salvaje de Erg Chigaga. La ruta continúa hacia Ouarzazate, Ait Ben Haddou y las montañas del Alto Atlas, para finalizar con un merecido descanso en la ciudad costera de Agadir. Todos nuestros tours son totalmente personalizables.",
-
-  stats: [
-    { value: "1.215 km", label: "De ruta" },
-    { value: "12", label: "Destinos únicos" },
-    { value: "4", label: "Noches selectas" },
-    { value: "4.9★", label: "Valoración media" },
-  ],
-
-  facts: [
-    { icon: <CalendarDays className="h-4 w-4" />, label: "Disponibilidad", value: "Todo el año" },
-    { icon: <Users className="h-4 w-4" />, label: "Grupo", value: "1 – 16 personas" },
-    { icon: <Languages className="h-4 w-4" />, label: "Idiomas", value: "ES · EN · FR" },
-    { icon: <Car className="h-4 w-4" />, label: "Vehículo", value: "4x4 o minibús con A/C" },
-    { icon: <BedDouble className="h-4 w-4" />, label: "Alojamiento", value: "Riad + campamentos de lujo" },
-    { icon: <Utensils className="h-4 w-4" />, label: "Comidas", value: "4 desayunos + 2 cenas desierto" },
-    { icon: <Route className="h-4 w-4" />, label: "Distancia", value: "± 1.215 km" },
-    { icon: <Compass className="h-4 w-4" />, label: "Ritmo", value: "Moderado a intenso" },
-  ],
-
-  regions: [
-    {
-      icon: <Mountain className="h-4 w-4" />, title: "Medio Atlas y Ruta al Desierto", days: "Día 1",
-      content: [
-        {
-          day: 1, title: "Fez → Desierto de Merzouga",
-          description: [
-            "Salida temprana desde Fez rumbo al sur, cruzando las montañas del Medio Atlas. La carretera asciende entre encinas y almendros hasta Ifrane, la «Suiza de Marruecos», con sus tejados alpinos. Parada breve para fotos en esta ciudad universitaria.",
-            "Continuamos hasta el bosque de cedros de Azrou, donde es muy fácil ver monos de Berbería en libertad. Cruzamos Midelt, la «ciudad de las manzanas», y seguimos el valle del Ziz: un río de palmerales que serpentea entre gargantas, con paradas en el mirador de los Legionarios.",
-            "Al llegar a Merzouga, te esperan los dromedarios: cabalgada de 1,5 horas al atardecer por las dunas de Erg Chebbi. Llegada al campamento de lujo: cena bereber con tajín, tambores alrededor del fuego y un cielo estrellado inolvidable.",
-          ],
-          stay: "Campamento de lujo en Erg Chebbi", km: "470 km", drive: "7-8 h", meals: "Desayuno + cena",
-          activities: ["Ifrane, la Suiza marroquí", "Monos de Berbería en Azrou", "Dromedario al atardecer", "Noche bereber en el desierto"],
-        },
-      ],
-    },
-    {
-      icon: <Tent className="h-4 w-4" />, title: "Valle del Draa y Zagora", days: "Día 2",
-      content: [
-        {
-          day: 2, title: "Merzouga → Zagora",
-          description: [
-            "Hoy el despertador es el amanecer: sube a la duna más alta y contempla cómo el sol tiñe de oro las crestas de Erg Chebbi. Desayuno tranquilo en el campamento y regreso en 4x4 a Merzouga para ducha y check-out.",
-            "Rumbo a Rissani, primera capital de la dinastía alauí. Su souk auténtico es fascinante, con el famoso «aparcamiento de burros» y el plato estrella: la medfouna, la «pizza bereber».",
-            "Continuamos hacia el espectacular valle del Draa, el río más largo de Marruecos, bordeado de kasbahs de adobe y palmerales infinitos. Llegada a Zagora al atardecer, famosa por su letrero que indica «Tombouctou 52 días».",
-          ],
-          stay: "Hotel/Riad en Zagora", km: "230 km", drive: "4 h", meals: "Desayuno + cena",
-          activities: ["Amanecer en las dunas", "Souk de Rissani y medfouna", "Paisajes del valle del Draa", "Letrero de Zagora"],
-        },
-      ],
-    },
-    {
-      icon: <Compass className="h-4 w-4" />, title: "M'hamid El Ghizlane y Erg Chigaga", days: "Día 3",
-      content: [
-        {
-          day: 3, title: "Zagora → Tamegroute → M'hamid El Ghizlane",
-          description: [
-            "Salida hacia el sur profundo. Primera parada en Tamegroute para visitar su histórica alfarería (famosa por su cerámica verde) y la antigua biblioteca de la Zaouia.",
-            "Llegada a M'hamid El Ghizlane, conocido como la «Puerta del Desierto», donde termina el asfalto y comienza el Sahara auténtico.",
-            "Por la tarde, excursión en 4x4 hacia las dunas vírgenes de Erg Chigaga. Mucho más salvaje, remoto y auténtico que Merzouga, este es el verdadero corazón del desierto. Cena y noche bajo las estrellas en un campamento nómada o en un guesthouse en M'hamid.",
-          ],
-          stay: "Campamento en Erg Chigaga o M'hamid", km: "90 km + 4x4", drive: "1.5 h + excursión", meals: "Desayuno + cena",
-          activities: ["Alfarería de Tamegroute", "Puerta del Desierto (M'hamid)", "Excursión 4x4 a Erg Chigaga", "Desierto salvaje y silencioso"],
-        },
-      ],
-    },
-    {
-      icon: <Building2 className="h-4 w-4" />, title: "Ruta de las Kasbahs y Taroudant", days: "Día 4",
-      content: [
-        {
-          day: 4, title: "M'hamid → Ouarzazate → Ait Ben Haddou → Taroudant",
-          description: [
-            "Regreso hacia el norte pasando por Ouarzazate, la «Hollywood de Ãfrica». Visita a la joya del día: la Kasbah de Ait Ben Haddou, Patrimonio de la UNESCO desde 1987 y escenario de Juego de Tronos, Gladiator y El Reino de los Cielos.",
-            "Cruzamos el Alto Atlas por el puerto de Tizi n'Tichka, a 2.260 m de altitud: una de las carreteras más espectaculares del país, con curvas vertiginosas y vistas al Atlas.",
-            "En lugar de hacer 8 horas seguidas hasta Agadir, hacemos una parada estratégica en Taroudant. Conocida como la «Pequeña Marrakech», está rodeada de murallas ocre intactas y ofrece zocos artesanales auténticos, lejos de las multitudes turísticas.",
-          ],
-          stay: "Riad en Taroudant", km: "350 km", drive: "6-7 h", meals: "Desayuno + cena",
-          activities: ["Ouarzazate (Hollywood de Ãfrica)", "Ait Ben Haddou (UNESCO)", "Tizi n'Tichka (2.260 m)", "Murallas y zocos de Taroudant"],
-        },
-      ],
-    },
-    {
-      icon: <Waves className="h-4 w-4" />, title: "La Costa Atlántica", days: "Día 5",
-      content: [
-        {
-          day: 5, title: "Taroudant → Agadir",
-          description: [
-            "Mañana tranquila explorando los zocos artesanales de Taroudant (famosos por cuero, alfombras y metalwork) o caminando por sus murallas históricas.",
-            "Breve y relajante conducción de una hora hacia la costa atlántica.",
-            "Llegada a Agadir para disfrutar de su paseo marítimo, playas de arena dorada, su moderna marina y clima soleado. Fin de nuestros servicios y traslado a tu hotel o al aeropuerto.",
-          ],
-          stay: "Fin del viaje (Agadir)", km: "75 km", drive: "1 h", meals: "Desayuno",
-          activities: ["Zocos artesanales de Taroudant", "Conducción escénica hacia la costa", "Paseo marítimo de Agadir", "Fin del viaje"],
-        },
-      ],
-    },
-  ],
-
-  experiences: [
-    { title: "Noche en el Sahara", tag: "Experiencia estrella", description: "Campamento de lujo, tambores bereberes y Vía Láctea en Erg Chebbi y Erg Chigaga.", image: "/tours/agadir/8.webp" },
-    { title: "M'hamid El Ghizlane", tag: "Desierto salvaje", description: "La última frontera antes de las dunas vírgenes y remotas de Erg Chigaga.", image: "/tours/agadir/7.webp" },
-    { title: "Ait Ben Haddou", tag: "Patrimonio UNESCO", description: "Kasbah de adobe, escenario de Juego de Tronos y Gladiator.", image: "/tours/agadir/ait ben.webp" },
-    { title: "Taroudant", tag: "Autenticidad", description: "La 'Pequeña Marrakech', con murallas ocre y zocos sin trampas para turistas.", image: "/tours/agadir/tarodante.webp" },
-  ],
-
-  gallery: [
-    { src: "/tours/agadir/erg.webp", alt: "Dunas de Erg Chebbi" },
-    { src: "/tours/agadir/mhamid.webp", alt: "M'hamid El Ghizlane" },
-    { src: "/tours/agadir/ait ben.webp", alt: "Ait Ben Haddou" },
-    { src: "/tours/agadir/tarodante.webp", alt: "Murallas de Taroudant" },
-    { src: "/tours/agadir/costa.webp", alt: "Costa de Agadir" },
-    { src: "/tours/agadir/draa.webp", alt: "Valle del Draa" },
-  ],
-
-  included: [
-    "Vehículo privado 4x4 o minibús con A/C",
-    "Recogida en Fez y traslado final en Agadir",
-    "Conductor-guía de habla inglesa/española",
-    "4 noches de alojamiento (riad + campamentos de lujo)",
-    "Paseo en camello al atardecer en Erg Chebbi",
-    "Excursión 4x4 a las dunas de Erg Chigaga",
-    "4 desayunos + 2 cenas especiales en el desierto",
-    "Agua mineral a bordo cada día y asistencia 24/7",
-  ],
-  notIncluded: [
-    "Vuelos internacionales",
-    "Almuerzos y bebidas",
-    "Entradas a monumentos no especificados",
-    "Propinas (opcionales)",
-    "Seguro de viaje (recomendado)",
-    "Gastos personales",
-  ],
-
-  seasons: [
-    { name: "Primavera", months: "Mar – May", note: "Clima ideal, valles verdes", stars: 5 },
-    { name: "Verano", months: "Jun – Ago", note: "Calor intenso en el desierto (45°C)", stars: 3 },
-    { name: "Otoño", months: "Sep – Nov", note: "Perfecto para desierto y montañas", stars: 5 },
-    { name: "Invierno", months: "Dic – Feb", note: "Días soleados, noches frías en dunas", stars: 4 },
-  ],
-
-  packing: [
-    "Ropa ligera y transpirable para el día",
-    "Chaqueta ligera para las noches frías del desierto",
-    "Calzado cómodo para caminar en medinas y gargantas",
-    "Protector solar, gafas y sombrero",
-    "Ropa de baño para el final del viaje en Agadir",
-    "Cámara y batería externa",
-    "Efectivo en dirhams para compras pequeñas",
-  ],
-
-  tips: [
-    { title: "Moneda", text: "Dirham marroquí (MAD). Cambia en oficinas oficiales; tarjetas aceptadas en hoteles." },
-    { title: "Vestimenta", text: "Ligera pero respetuosa en medinas y zonas rurales." },
-    { title: "Regateo", text: "Parte de la cultura en los zocos: con sonrisa y paciencia." },
-    { title: "Conducción", text: "Los días 1 y 4 tienen más horas de carretera. Por eso paramos en Taroudant para dividir el trayecto." },
-    { title: "Monos de Azrou", text: "No lleves comida en la mano ni objetos brillantes." },
-  ],
-
-  reviews: [
-    { name: "Carlos y Ana", country: "España", trip: "Pareja", date: "Octubre 2026", rating: 5, text: "5 días perfectos. La combinación de Merzouga y M'hamid fue increíble, y terminar en Agadir fue el broche de oro para descansar. El conductor fue un 10." },
-    { name: "Sophie & Marc", country: "Francia", trip: "Amigos", date: "Septiembre 2026", rating: 5, text: "Itinerario muy bien pensado. La parada en Taroudant en lugar de ir directo a Agadir nos salvó de un día agotador. ¡Muy recomendable!" },
-    { name: "Familia Müller", country: "Alemania", trip: "Familia", date: "Abril 2026", rating: 5, text: "Nuestros hijos no paran de hablar de los monos de Azrou y del paseo en camello. Todo perfecto, hoteles muy cuidados." },
-    { name: "Lucía Fernández", country: "Argentina", trip: "Soltera", date: "Marzo 2026", rating: 5, text: "El guía conocía cada rincón y la historia de cada kasbah. Marruecos me enamoró en solo 5 días." },
-  ],
-
-  faq: [
-    { question: "¿Es muy larga la conducción en este tour?", answer: "Los días 1 y 4 son los más largos (7-8h y 6-7h respectivamente). Por eso diseñamos la ruta para pernoctar en Taroudant el día 4, evitando una conducción agotadora de 8 horas seguidas hasta Agadir." },
-    { question: "¿Qué tipo de vehículo se utiliza?", answer: "Utilizamos vehículos 4x4 cómodos o minibuses según el tamaño del grupo, todos con aire acondicionado y conductor profesional." },
-    { question: "¿Se puede terminar en Marrakech en lugar de Agadir?", answer: "Sí, es una modificación muy común. El día 5 sería Taroudant → Marrakech (aprox. 3 horas de conducción)." },
-    { question: "¿Es seguro viajar al desierto?", answer: "Totalmente. Marruecos es uno de los países más seguros del norte de Ãfrica y nuestro conductor te acompaña 24/7 en cada etapa." },
-    { question: "¿Qué pasa si tengo restricciones alimentarias?", answer: "Avísanos al reservar: vegetariano, vegano, sin gluten, halal... La cocina marroquí es muy flexible y se adapta fácilmente." },
-  ],
-}
-
-const whatsappUrl = `https://wa.me/212682986510?text=${encodeURIComponent(
-  `Hola, me interesa el "${tour.title} · ${tour.duration}". ¿Me enviáis presupuesto y disponibilidad?`
-)}`
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "TouristTrip",
-  name: `${tour.title} · ${tour.duration}`,
-  description: tour.shortDescription,
-  image: tour.heroImage,
-  touristType: "Tour privado",
-  aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", reviewCount: "52" },
-}
-
-const navLinks = [
-  { href: "#resumen", label: "Resumen" },
-  { href: "#ruta", label: "Ruta" },
-  { href: "#itinerario", label: "Itinerario" },
-  { href: "#experiencias", label: "Experiencias" },
-  { href: "#galeria", label: "Galería" },
-  { href: "#incluido", label: "Incluido" },
-  { href: "#info", label: "Info" },
-  { href: "#opiniones", label: "Opiniones" },
-  { href: "#faq", label: "FAQ" },
-]
 
 function Head({ num, title, sub }: { num: string; title: string; sub?: string }) {
   return (
@@ -288,6 +75,10 @@ function Head({ num, title, sub }: { num: string; title: string; sub?: string })
 }
 
 export default function FezToAgadirViaSaharaClient() {
+  const __locale = useLocale()
+  const msg = MESSAGES[__locale]
+  const { navLinks, jsonLd, tour, whatsappUrl, mapFullUrl } = CONTENT[__locale]
+
   const [activeSection, setActiveSection] = useState("")
   const [scrollProgress, setScrollProgress] = useState(0)
   const navRef = useRef<HTMLElement>(null)
@@ -321,7 +112,7 @@ export default function FezToAgadirViaSaharaClient() {
       observer.disconnect()
       window.removeEventListener("scroll", handleScroll)
     }
-  }, [])
+  }, [navLinks])
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault()
@@ -380,8 +171,7 @@ export default function FezToAgadirViaSaharaClient() {
         <div className="grid items-center gap-14 lg:grid-cols-2">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-emerald-100 bg-emerald-50 px-4 py-1.5 text-xs font-bold text-emerald-700">
-              <Sparkles className="h-3.5 w-3.5" /> Tour privado · 5 días
-            </span>
+              <Sparkles className="h-3.5 w-3.5" /> {" "}{msg.span1}</span>
             <h1 className="mt-6 text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
               {tour.title}
               <span className="mt-2 block text-emerald-600">{tour.subtitle}</span>
@@ -391,9 +181,9 @@ export default function FezToAgadirViaSaharaClient() {
             <div className="mt-8 flex flex-wrap gap-3">
               {[
                 { icon: <CalendarDays className="h-4 w-4" />, label: tour.duration },
-                { icon: <Users className="h-4 w-4" />, label: "Privado · 1-16 pax" },
+                { icon: <Users className="h-4 w-4" />, label: msg.label21 },
                 { icon: <MapPin className="h-4 w-4" />, label: `${tour.departure} → ${tour.arrival}` },
-                { icon: <Route className="h-4 w-4" />, label: "± 1.215 km" },
+                { icon: <Route className="h-4 w-4" />, label: msg.value8 },
               ].map((c) => (
                 <span key={c.label} className="flex items-center gap-2 rounded-full border border-gray-200 bg-gray-50 px-4 py-2 text-sm font-semibold text-gray-700">
                   <span className="text-emerald-600">{c.icon}</span> {c.label}
@@ -403,12 +193,10 @@ export default function FezToAgadirViaSaharaClient() {
 
             <div className="mt-9 flex flex-wrap gap-4">
               <a href="#reservar" className="group inline-flex items-center gap-2 rounded-full bg-emerald-600 px-8 py-4 text-sm font-bold text-white shadow-lg shadow-emerald-600/20 transition hover:bg-emerald-700 hover:shadow-xl hover:shadow-emerald-600/30">
-                Solicitar presupuesto
-                <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+                {msg.a1}<ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
               </a>
               <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-8 py-4 text-sm font-bold text-gray-800 transition hover:border-emerald-300 hover:text-emerald-700 hover:shadow-lg">
-                <MessageCircle className="h-4 w-4 text-emerald-500" /> WhatsApp
-              </a>
+                <MessageCircle className="h-4 w-4 text-emerald-500" /> {" "}{msg.a2}</a>
             </div>
 
             <div className="mt-9 flex items-center gap-4">
@@ -420,8 +208,7 @@ export default function FezToAgadirViaSaharaClient() {
                 ))}
               </div>
               <p className="text-sm text-gray-500">
-                <span className="font-bold text-gray-900">4.9★</span> · 52 reseñas verificadas
-              </p>
+                <span className="font-bold text-gray-900">4.9★</span> {" "}{msg.p1}</p>
             </div>
           </div>
 
@@ -436,15 +223,15 @@ export default function FezToAgadirViaSaharaClient() {
                 ))}
               </div>
               <p className="mt-1.5 text-xl font-extrabold">4.9</p>
-              <p className="text-xs text-gray-500">52 reseñas verificadas</p>
+              <p className="text-xs text-gray-500">{msg.p2}</p>
             </div>
             <div className="absolute -bottom-8 right-6 flex items-center gap-3 rounded-2xl border border-gray-100 bg-white p-4 shadow-xl">
               <span className="flex h-11 w-11 items-center justify-center rounded-full bg-amber-100 text-amber-600">
                 <Tent className="h-5 w-5" />
               </span>
               <div>
-                <p className="text-sm font-bold">2 Noches en el Sahara</p>
-                <p className="text-xs text-gray-500">Erg Chebbi + Erg Chigaga</p>
+                <p className="text-sm font-bold">{msg.p3}</p>
+                <p className="text-xs text-gray-500">{msg.p4}</p>
               </div>
             </div>
           </div>
@@ -467,10 +254,10 @@ export default function FezToAgadirViaSaharaClient() {
       <section className="mx-auto max-w-7xl px-6 py-14">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { icon: <Award className="h-5 w-5" />, title: "Expertos locales", text: "Más de 10 años diseñando viajes por Marruecos." },
-            { icon: <Hotel className="h-5 w-5" />, title: "Alojamientos selectos", text: "Hoteles y campamentos probados por nuestro equipo." },
-            { icon: <ShieldCheck className="h-5 w-5" />, title: "Viaja tranquilo", text: "Asistencia 24/7 en español y cancelación flexible." },
-            { icon: <Heart className="h-5 w-5" />, title: "Turismo responsable", text: "Apoyamos cooperativas y familias locales." },
+            { icon: <Award className="h-5 w-5" />, title: msg.title18, text: msg.text23 },
+            { icon: <Hotel className="h-5 w-5" />, title: msg.title19, text: msg.text24 },
+            { icon: <ShieldCheck className="h-5 w-5" />, title: msg.title20, text: msg.text25 },
+            { icon: <Heart className="h-5 w-5" />, title: msg.title21, text: msg.text26 },
           ].map((w) => (
             <div key={w.title} className="group flex gap-4 rounded-xl p-4 transition hover:bg-gray-50">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 transition group-hover:scale-110">
@@ -490,7 +277,7 @@ export default function FezToAgadirViaSaharaClient() {
         <div className="grid gap-16 lg:grid-cols-3">
           <div className="space-y-24 lg:col-span-2">
             <section id="resumen" className="scroll-mt-32">
-              <Head num="01 · Resumen" title="Un viaje épico por el corazón de Marruecos" sub={tour.overview} />
+              <Head num={msg.num1} title={msg.title22} sub={tour.overview} />
               <dl className="mt-10 grid gap-x-10 sm:grid-cols-2">
                 {tour.facts.map((f) => (
                   <div key={f.label} className="flex items-center justify-between gap-4 border-b border-gray-100 py-4">
@@ -504,41 +291,39 @@ export default function FezToAgadirViaSaharaClient() {
             </section>
 
             <section id="ruta" className="scroll-mt-32">
-              <Head num="02 · Ruta" title="1.215 km trazados" sub="Mapa ilustrado con las 12 paradas en orden. Toca cualquier parada del panel para verla en Google Maps." />
+              <Head num={msg.num2} title={msg.title23} sub={msg.sub1} />
               <div className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-2 rounded-2xl border border-gray-200 bg-gray-50 p-4">
-                {["Fez", "Ifrane", "Merzouga", "Zagora", "M'hamid", "Ouarzazate", "Ait Ben Haddou", "Taroudant", "Agadir"].map((stop, i, arr) => (
+                {[msg.text1, msg.text2, msg.text6, msg.text7, msg.text27, msg.text9, msg.text10, msg.text11, msg.text12].map((stop, i, arr) => (
                   <Fragment key={stop}>
                     <span className="text-sm font-bold text-gray-800">{stop}</span>
                     {i < arr.length - 1 && <ArrowRight className="h-3.5 w-3.5 shrink-0 text-emerald-500" />}
                   </Fragment>
                 ))}
                 <span className="ml-auto rounded-full bg-emerald-100 px-3 py-1 text-[11px] font-bold text-emerald-700">
-                  +3 paradas intermedias
-                </span>
+                  {msg.span2}</span>
               </div>
               <div className="mt-6 grid gap-6 lg:grid-cols-5">
                 <div className="flex flex-col overflow-hidden rounded-2xl border border-gray-200 shadow-sm lg:col-span-3">
                   <div className="flex items-center justify-between border-b border-gray-100 px-5 py-3">
                     <p className="flex items-center gap-2 text-sm font-bold">
-                      <MapPin className="h-4 w-4 text-emerald-600" /> Mapa de la ruta
-                    </p>
-                    <span className="text-xs text-gray-400">Pasa el cursor por los números</span>
+                      <MapPin className="h-4 w-4 text-emerald-600" /> {" "}{msg.p5}</p>
+                    <span className="text-xs text-gray-400">{msg.span3}</span>
                   </div>
                   <div className="flex-1 bg-white p-6">
                     <RouteMap stops={MAP_STOPS} subtitle={tour.subtitle} mapFullUrl={mapFullUrl} />
                   </div>
                   <div className="flex items-center justify-between gap-3 border-t border-gray-100 bg-gray-50 px-5 py-3">
-                    <span className="text-xs text-gray-500">¿Quieres navegar la ruta real?</span>
+                    <span className="text-xs text-gray-500">{msg.span4}</span>
                     <a href={mapFullUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-xs font-bold text-emerald-600 transition hover:text-emerald-700">
-                      Abrir en Google Maps <ExternalLink className="h-3 w-3" />
+                      {msg.a3}{" "}<ExternalLink className="h-3 w-3" />
                     </a>
                   </div>
                 </div>
                 <div className="flex flex-col rounded-2xl border border-gray-200 bg-white shadow-sm lg:col-span-2">
                   <div className="flex items-center justify-between border-b border-gray-100 p-5">
                     <div>
-                      <h3 className="font-bold">12 paradas</h3>
-                      <p className="text-xs text-gray-500">Orden real de la ruta</p>
+                      <h3 className="font-bold">{msg.h31}</h3>
+                      <p className="text-xs text-gray-500">{msg.p6}</p>
                     </div>
                     <span className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
                       <Route className="h-4 w-4" />
@@ -551,7 +336,7 @@ export default function FezToAgadirViaSaharaClient() {
                           <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-xs font-bold text-emerald-700 transition group-hover:bg-emerald-100">
                             {i + 1}
                           </span>
-                          <span className="flex-1 text-sm font-semibold text-gray-700">{stop}</span>
+                          <span className="flex-1 text-sm font-semibold text-gray-700">{localizeStopName(stop, __locale)}</span>
                           <ArrowUpRight className="h-3.5 w-3.5 text-gray-300 transition group-hover:text-emerald-600" />
                         </a>
                       </li>
@@ -559,15 +344,14 @@ export default function FezToAgadirViaSaharaClient() {
                   </ol>
                   <div className="border-t border-gray-100 p-4">
                     <a href={mapFullUrl} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-5 py-3 text-xs font-bold uppercase tracking-wider text-emerald-700 transition hover:bg-emerald-600 hover:text-white">
-                      <ExternalLink className="h-3.5 w-3.5" /> Abrir ruta completa
-                    </a>
+                      <ExternalLink className="h-3.5 w-3.5" /> {" "}{msg.a4}</a>
                   </div>
                 </div>
               </div>
             </section>
 
             <section id="itinerario" className="scroll-mt-32">
-              <Head num="03 · Itinerario" title="La crónica completa del viaje" sub="Cada jornada contada al detalle: qué verás, qué harás, dónde comerás y dónde dormirás." />
+              <Head num={msg.num3} title={msg.title24} sub={msg.sub2} />
               <div className="mt-10 space-y-12">
                 {tour.regions.map((region) => (
                   <div key={region.title}>
@@ -583,7 +367,7 @@ export default function FezToAgadirViaSaharaClient() {
                         <div key={day.day} className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:border-emerald-200 hover:shadow-lg">
                           <div className="flex gap-5 p-6 pb-5">
                             <div className="flex flex-col items-center gap-1">
-                              <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400">Día</span>
+                              <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400">{msg.span5}</span>
                               <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-emerald-600 to-teal-600 text-base font-extrabold text-white shadow-lg shadow-emerald-600/20">
                                 {day.day}
                               </span>
@@ -598,18 +382,18 @@ export default function FezToAgadirViaSaharaClient() {
                             </div>
                           </div>
                           <div className="grid grid-cols-2 border-t border-gray-100 bg-gray-50 sm:grid-cols-4 sm:divide-x sm:divide-gray-100">
-                            <InfoCell icon={<Car className="h-4 w-4" />} label="Distancia" value={day.km ?? "Día libre"} />
-                            <InfoCell icon={<Clock className="h-4 w-4" />} label="Conducción" value={day.drive ?? "â€”"} />
-                            <InfoCell icon={<BedDouble className="h-4 w-4" />} label="Noche" value={day.stay} />
-                            <InfoCell icon={<Utensils className="h-4 w-4" />} label="Comidas" value={day.meals} />
+                            <InfoCell icon={<Car className="h-4 w-4" />} label={msg.label11} value={day.km ?? msg.value10} />
+                            <InfoCell icon={<Clock className="h-4 w-4" />} label={msg.title16} value={day.drive ?? "â€”"} />
+                            <InfoCell icon={<BedDouble className="h-4 w-4" />} label={msg.label22} value={day.stay} />
+                            <InfoCell icon={<Utensils className="h-4 w-4" />} label={msg.label10} value={day.meals} />
                           </div>
                           {day.activities && (
                             <div className="border-t border-gray-100 px-6 py-4">
-                              <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">Hoy vivirás</p>
+                              <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">{msg.p7}</p>
                               <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-1.5">
                                 {day.activities.map((a) => (
                                   <li key={a} className="flex items-center gap-2 text-sm text-gray-600">
-                                    <span className="text-emerald-600">âœ¦</span> {a}
+                                    <span className="text-emerald-600">{msg.span6}</span> {a}
                                   </li>
                                 ))}
                               </ul>
@@ -624,7 +408,7 @@ export default function FezToAgadirViaSaharaClient() {
             </section>
 
             <section id="experiencias" className="scroll-mt-32">
-              <Head num="04 · Experiencias" title="Momentos que no olvidarás" />
+              <Head num={msg.num4} title={msg.title25} />
               <div className="mt-10 grid gap-6 sm:grid-cols-2">
                 {tour.experiences.map((e) => (
                   <article key={e.title} className="group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:shadow-xl hover:-translate-y-1 duration-300">
@@ -644,7 +428,7 @@ export default function FezToAgadirViaSaharaClient() {
             </section>
 
             <section id="galeria" className="scroll-mt-32">
-              <Head num="05 · Galería" title="Un adelanto de tu viaje" />
+              <Head num={msg.num5} title={msg.title26} />
               <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3">
                 {tour.gallery.map((g) => (
                   <div key={g.src} className="group relative aspect-[4/3] overflow-hidden rounded-2xl">
@@ -657,15 +441,14 @@ export default function FezToAgadirViaSaharaClient() {
             </section>
 
             <section id="incluido" className="scroll-mt-32">
-              <Head num="06 · Incluido" title="Qué incluye tu viaje" />
+              <Head num={msg.num6} title={msg.title27} />
               <div className="mt-10 grid gap-6 md:grid-cols-5">
                 <div className="rounded-2xl border-2 border-emerald-200 bg-gradient-to-br from-emerald-50 to-teal-50 p-8 md:col-span-3 shadow-lg shadow-emerald-600/5">
                   <h3 className="flex items-center gap-2 text-lg font-bold">
                     <span className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-600 text-white shadow-lg shadow-emerald-600/20">
                       <Check className="h-4 w-4" />
                     </span>
-                    Incluido
-                  </h3>
+                    {msg.label18}</h3>
                   <ul className="mt-6 space-y-3">
                     {tour.included.map((i) => (
                       <li key={i} className="flex items-start gap-3 text-sm text-gray-700">
@@ -679,8 +462,7 @@ export default function FezToAgadirViaSaharaClient() {
                     <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gray-300 text-gray-700">
                       <X className="h-4 w-4" />
                     </span>
-                    No incluido
-                  </h3>
+                    {msg.h32}</h3>
                   <ul className="mt-6 space-y-3">
                     {tour.notIncluded.map((i) => (
                       <li key={i} className="flex items-start gap-3 text-sm text-gray-500">
@@ -693,13 +475,13 @@ export default function FezToAgadirViaSaharaClient() {
             </section>
 
             <section id="info" className="scroll-mt-32">
-              <Head num="07 · Info práctica" title="Todo lo que necesitas saber" />
+              <Head num={msg.num7} title={msg.title28} />
               <div className="mt-10 grid gap-6 lg:grid-cols-3">
                 <div className="rounded-2xl border border-gray-200 bg-white p-7 shadow-sm transition hover:shadow-lg">
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-500">
                     <Sun className="h-5 w-5" />
                   </span>
-                  <h3 className="mt-4 font-bold">Mejor época</h3>
+                  <h3 className="mt-4 font-bold">{msg.h33}</h3>
                   <ul className="mt-4 divide-y divide-gray-100">
                     {tour.seasons.map((s) => (
                       <li key={s.name} className="py-3">
@@ -720,7 +502,7 @@ export default function FezToAgadirViaSaharaClient() {
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
                     <Backpack className="h-5 w-5" />
                   </span>
-                  <h3 className="mt-4 font-bold">Qué llevar</h3>
+                  <h3 className="mt-4 font-bold">{msg.h34}</h3>
                   <ul className="mt-4 space-y-2.5">
                     {tour.packing.map((p) => (
                       <li key={p} className="flex items-start gap-2.5 text-sm text-gray-500">
@@ -733,7 +515,7 @@ export default function FezToAgadirViaSaharaClient() {
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-50 text-sky-600">
                     <Wallet className="h-5 w-5" />
                   </span>
-                  <h3 className="mt-4 font-bold">Bueno saber</h3>
+                  <h3 className="mt-4 font-bold">{msg.h35}</h3>
                   <ul className="mt-4 space-y-3">
                     {tour.tips.map((t) => (
                       <li key={t.title} className="text-sm text-gray-500">
@@ -746,7 +528,7 @@ export default function FezToAgadirViaSaharaClient() {
             </section>
 
             <section id="opiniones" className="scroll-mt-32">
-              <Head num="08 · Opiniones" title="Historias de nuestros viajeros" />
+              <Head num={msg.num8} title={msg.title29} />
               <div className="mt-10 grid gap-6 md:grid-cols-2">
                 {tour.reviews.map((r) => (
                   <figure key={r.name} className="rounded-2xl border border-gray-200 bg-white p-7 shadow-sm transition hover:shadow-lg hover:-translate-y-1 duration-300">
@@ -776,7 +558,7 @@ export default function FezToAgadirViaSaharaClient() {
             </section>
 
             <section id="faq" className="scroll-mt-32">
-              <Head num="09 · FAQ" title="Preguntas frecuentes" />
+              <Head num={msg.num9} title={msg.title30} />
               <div className="mt-10">
                 {/* <TourFaq faq={tour.faq} /> */}
                 <div className="space-y-4">
@@ -799,17 +581,17 @@ export default function FezToAgadirViaSaharaClient() {
           <aside className="lg:col-span-1">
             <div id="reservar" className="sticky top-28 scroll-mt-32 overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-xl shadow-gray-200/50">
               <div className="bg-gradient-to-br from-emerald-600 to-teal-600 px-7 py-6 text-center text-white">
-                <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-white/80">Reserva tu viaje</p>
-                <p className="mt-1.5 text-2xl font-extrabold">Presupuesto a medida</p>
-                <p className="mt-1 text-xs text-white/80">Respuesta en &lt; 24 h · Sin compromiso</p>
+                <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-white/80">{msg.p8}</p>
+                <p className="mt-1.5 text-2xl font-extrabold">{msg.p9}</p>
+                <p className="mt-1 text-xs text-white/80">{msg.p10}</p>
               </div>
               <div className="space-y-5 p-7">
                 <div className="space-y-3 rounded-2xl bg-gray-50 p-4">
                   {[
-                    { icon: <Clock className="h-4 w-4" />, label: "Duración", value: tour.duration },
-                    { icon: <MapPin className="h-4 w-4" />, label: "Ruta", value: `${tour.departure} → ${tour.arrival}` },
-                    { icon: <Users className="h-4 w-4" />, label: "Modalidad", value: "Privado · 1-16" },
-                    { icon: <Sparkles className="h-4 w-4" />, label: "Estilo", value: "100% a medida" },
+                    { icon: <Clock className="h-4 w-4" />, label: msg.label23, value: tour.duration },
+                    { icon: <MapPin className="h-4 w-4" />, label: msg.label14, value: `${tour.departure} → ${tour.arrival}` },
+                    { icon: <Users className="h-4 w-4" />, label: msg.label24, value: msg.value11 },
+                    { icon: <Sparkles className="h-4 w-4" />, label: msg.label25, value: msg.value12 },
                   ].map((f) => (
                     <div key={f.label} className="flex items-center justify-between text-sm">
                       <span className="flex items-center gap-2 text-gray-500">
@@ -822,22 +604,20 @@ export default function FezToAgadirViaSaharaClient() {
 
                 {/* <BookingForm tourTitle={`${tour.title} · ${tour.duration}`} /> */}
                 <div className="space-y-3">
-                  <input type="text" placeholder="Tu nombre" className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20" />
-                  <input type="email" placeholder="Tu email" className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20" />
-                  <textarea placeholder="Mensaje o fechas preferidas" rows={3} className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20" />
+                  <input type="text" placeholder={msg.placeholder1} className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20" />
+                  <input type="email" placeholder={msg.placeholder2} className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20" />
+                  <textarea placeholder={msg.placeholder3} rows={3} className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20" />
                   <button className="w-full rounded-full bg-emerald-600 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-emerald-700 hover:shadow-lg hover:shadow-emerald-600/20">
-                    Enviar solicitud
-                  </button>
+                    {msg.button1}</button>
                 </div>
 
                 <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-full bg-emerald-600 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-emerald-700 hover:shadow-lg hover:shadow-emerald-600/20">
-                  <MessageCircle className="h-4 w-4" /> Consultar por WhatsApp
-                </a>
+                  <MessageCircle className="h-4 w-4" /> {" "}{msg.a5}</a>
 
                 <div className="space-y-2.5 border-t border-gray-100 pt-5 text-xs text-gray-500">
-                  <p className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-emerald-600" /> Cancelación gratis hasta 7 días antes</p>
-                  <p className="flex items-center gap-2"><BadgeCheck className="h-4 w-4 text-emerald-600" /> Operador local certificado</p>
-                  <p className="flex items-center gap-2"><Heart className="h-4 w-4 text-emerald-600" /> Turismo responsable y seguro</p>
+                  <p className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-emerald-600" /> {" "}{msg.p11}</p>
+                  <p className="flex items-center gap-2"><BadgeCheck className="h-4 w-4 text-emerald-600" /> {" "}{msg.p12}</p>
+                  <p className="flex items-center gap-2"><Heart className="h-4 w-4 text-emerald-600" /> {" "}{msg.p13}</p>
                 </div>
 
                 <div className="flex items-center justify-between border-t border-gray-100 pt-4 text-xs font-semibold text-gray-500">
@@ -845,8 +625,7 @@ export default function FezToAgadirViaSaharaClient() {
                     <Phone className="h-3.5 w-3.5" /> +212 682 986 510
                   </a>
                   <a href="mailto:hola@atlasysahara.com" className="flex items-center gap-1.5 transition hover:text-emerald-600">
-                    <Mail className="h-3.5 w-3.5" /> Email
-                  </a>
+                    <Mail className="h-3.5 w-3.5" /> {" "}{msg.a6}</a>
                 </div>
               </div>
             </div>
@@ -857,29 +636,257 @@ export default function FezToAgadirViaSaharaClient() {
       {/* â•â•â•â•â•â•â•â•â• CTA FINAL â•â•â•â•â•â•â•â•â• */}
       <section className="bg-gradient-to-br from-emerald-600 via-teal-600 to-emerald-700">
         <div className="mx-auto max-w-4xl px-6 py-24 text-center lg:py-32">
-          <p className="text-xs font-bold uppercase tracking-[0.4em] text-white/70">âœ¦ Tu aventura empieza aquí âœ¦</p>
+          <p className="text-xs font-bold uppercase tracking-[0.4em] text-white/70">{msg.p14}</p>
           <h2 className="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
-            Marruecos te está esperando.
-          </h2>
+            {msg.h21}</h2>
           <p className="mx-auto mt-6 max-w-xl text-lg text-white/80">
-            Cuéntanos cómo sueñas tu viaje y recibe una propuesta personalizada en menos de 24 horas.
-          </p>
+            {msg.p15}</p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <a href="#reservar" className="group inline-flex items-center gap-2 rounded-full bg-white px-9 py-4 text-sm font-bold text-emerald-700 shadow-xl transition hover:bg-emerald-50 hover:shadow-2xl hover:-translate-y-0.5 duration-300">
-              Diseñar mi viaje
-              <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+              {msg.a7}<ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
             </a>
             <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border-2 border-white/40 px-9 py-4 text-sm font-bold text-white transition hover:bg-white/10 hover:border-white/60 hover:-translate-y-0.5 duration-300">
-              <MessageCircle className="h-4 w-4" /> WhatsApp
-            </a>
+              <MessageCircle className="h-4 w-4" /> {" "}{msg.a2}</a>
           </div>
           <div className="mt-14 flex flex-wrap items-center justify-center gap-8 text-sm text-white/70">
-            <span className="flex items-center gap-2"><Award className="h-4 w-4" /> Operador local certificado</span>
-            <span className="flex items-center gap-2"><Star className="h-4 w-4 fill-amber-300 text-amber-300" /> 4.9/5 · 52 reseñas</span>
-            <span className="flex items-center gap-2"><ShieldCheck className="h-4 w-4" /> Garantía de satisfacción</span>
+            <span className="flex items-center gap-2"><Award className="h-4 w-4" /> {" "}{msg.p12}</span>
+            <span className="flex items-center gap-2"><Star className="h-4 w-4 fill-amber-300 text-amber-300" /> {" "}{msg.span7}</span>
+            <span className="flex items-center gap-2"><ShieldCheck className="h-4 w-4" /> {" "}{msg.span8}</span>
           </div>
         </div>
       </section>
     </div>
   )
 }
+
+// ===== Textos por idioma (locales/*/pages/tours/fes-merzouga-zagora-mhamid-agadir-5-days.ts) =====
+type Messages = typeof messagesEs
+const MESSAGES: Record<Locale, Messages> = { es: messagesEs, en: messagesEn }
+
+function buildContent(msg: Messages) {
+  
+  const mapFullUrl = `https://www.google.com/maps/dir/${[
+    msg.text1, msg.text2, msg.text3, msg.text4, msg.text5,
+    msg.text6, msg.text7, msg.text8,
+    msg.text9, msg.text10, msg.text11, msg.text12,
+  ].map((s) => encodeURIComponent(s)).join("/")}`
+  
+  
+  const tour = {
+    title: msg.title1,
+    subtitle: msg.subtitle1,
+    departure: msg.text1,
+    arrival: msg.text12,
+    duration: msg.duration1,
+    type: msg.type1,
+    heroImage: "/tourpic/agadir.webp",
+    shortDescription:
+      msg.shortDescription1,
+    overview:
+      msg.overview1,
+  
+    stats: [
+      { value: msg.value1, label: msg.label1 },
+      { value: "12", label: msg.label2 },
+      { value: "4", label: msg.label3 },
+      { value: "4.9★", label: msg.label4 },
+    ],
+  
+    facts: [
+      { icon: <CalendarDays className="h-4 w-4" />, label: msg.label5, value: msg.value2 },
+      { icon: <Users className="h-4 w-4" />, label: msg.label6, value: msg.value3 },
+      { icon: <Languages className="h-4 w-4" />, label: msg.label7, value: msg.value4 },
+      { icon: <Car className="h-4 w-4" />, label: msg.label8, value: msg.value5 },
+      { icon: <BedDouble className="h-4 w-4" />, label: msg.label9, value: msg.value6 },
+      { icon: <Utensils className="h-4 w-4" />, label: msg.label10, value: msg.value7 },
+      { icon: <Route className="h-4 w-4" />, label: msg.label11, value: msg.value8 },
+      { icon: <Compass className="h-4 w-4" />, label: msg.label12, value: msg.value9 },
+    ],
+  
+    regions: [
+      {
+        icon: <Mountain className="h-4 w-4" />, title: msg.title2, days: msg.days1,
+        content: [
+          {
+            day: 1, title: msg.title3,
+            description: [
+              msg.description1,
+              msg.description2,
+              msg.description3,
+            ],
+            stay: msg.stay1, km: msg.km1, drive: "7-8 h", meals: msg.meals1,
+            activities: [msg.activities1, msg.activities2, msg.activities3, msg.activities4],
+          },
+        ],
+      },
+      {
+        icon: <Tent className="h-4 w-4" />, title: msg.title4, days: msg.days2,
+        content: [
+          {
+            day: 2, title: msg.title5,
+            description: [
+              msg.description4,
+              msg.description5,
+              msg.description6,
+            ],
+            stay: msg.stay2, km: msg.km2, drive: "4 h", meals: msg.meals1,
+            activities: [msg.activities5, msg.activities6, msg.activities7, msg.activities8],
+          },
+        ],
+      },
+      {
+        icon: <Compass className="h-4 w-4" />, title: msg.title6, days: msg.days3,
+        content: [
+          {
+            day: 3, title: msg.title7,
+            description: [
+              msg.description7,
+              msg.description8,
+              msg.description9,
+            ],
+            stay: msg.stay3, km: msg.km3, drive: msg.drive1, meals: msg.meals1,
+            activities: [msg.activities9, msg.activities10, msg.activities11, msg.activities12],
+          },
+        ],
+      },
+      {
+        icon: <Building2 className="h-4 w-4" />, title: msg.title8, days: msg.days4,
+        content: [
+          {
+            day: 4, title: msg.title9,
+            description: [
+              msg.description10,
+              msg.description11,
+              msg.description12,
+            ],
+            stay: msg.stay4, km: msg.km4, drive: "6-7 h", meals: msg.meals1,
+            activities: [msg.activities13, msg.activities14, msg.activities15, msg.activities16],
+          },
+        ],
+      },
+      {
+        icon: <Waves className="h-4 w-4" />, title: msg.title10, days: msg.days5,
+        content: [
+          {
+            day: 5, title: msg.title11,
+            description: [
+              msg.description13,
+              msg.description14,
+              msg.description15,
+            ],
+            stay: msg.stay5, km: msg.km5, drive: "1 h", meals: msg.meals2,
+            activities: [msg.activities17, msg.activities18, msg.activities19, msg.activities20],
+          },
+        ],
+      },
+    ],
+  
+    experiences: [
+      { title: msg.title12, tag: msg.tag1, description: msg.description16, image: "/tours/agadir/8.webp" },
+      { title: msg.text8, tag: msg.tag2, description: msg.description17, image: "/tours/agadir/7.webp" },
+      { title: msg.text10, tag: msg.tag3, description: msg.description18, image: "/tours/agadir/ait ben.webp" },
+      { title: msg.text11, tag: msg.tag4, description: msg.description19, image: "/tours/agadir/tarodante.webp" },
+    ],
+  
+    gallery: [
+      { src: "/tours/agadir/erg.webp", alt: msg.alt1 },
+      { src: "/tours/agadir/mhamid.webp", alt: msg.text8 },
+      { src: "/tours/agadir/ait ben.webp", alt: msg.text10 },
+      { src: "/tours/agadir/tarodante.webp", alt: msg.alt2 },
+      { src: "/tours/agadir/costa.webp", alt: msg.alt3 },
+      { src: "/tours/agadir/draa.webp", alt: msg.alt4 },
+    ],
+  
+    included: [
+      msg.included1,
+      msg.included2,
+      msg.included3,
+      msg.included4,
+      msg.included5,
+      msg.included6,
+      msg.included7,
+      msg.included8,
+    ],
+    notIncluded: [
+      msg.notIncluded1,
+      msg.notIncluded2,
+      msg.notIncluded3,
+      msg.notIncluded4,
+      msg.notIncluded5,
+      msg.notIncluded6,
+    ],
+  
+    seasons: [
+      { name: msg.litName1, months: msg.months1, note: msg.note1, stars: 5 },
+      { name: msg.litName2, months: msg.months2, note: msg.note2, stars: 3 },
+      { name: msg.litName3, months: msg.months3, note: msg.note3, stars: 5 },
+      { name: msg.litName4, months: msg.months4, note: msg.note4, stars: 4 },
+    ],
+  
+    packing: [
+      msg.packing1,
+      msg.packing2,
+      msg.packing3,
+      msg.packing4,
+      msg.packing5,
+      msg.packing6,
+      msg.packing7,
+    ],
+  
+    tips: [
+      { title: msg.title13, text: msg.text13 },
+      { title: msg.title14, text: msg.text14 },
+      { title: msg.title15, text: msg.text15 },
+      { title: msg.title16, text: msg.text16 },
+      { title: msg.title17, text: msg.text17 },
+    ],
+  
+    reviews: [
+      { name: msg.litName5, country: msg.country1, trip: msg.trip1, date: msg.date1, rating: 5, text: msg.text18 },
+      { name: "Sophie & Marc", country: msg.country2, trip: msg.trip2, date: msg.date2, rating: 5, text: msg.text19 },
+      { name: msg.litName6, country: msg.country3, trip: msg.trip3, date: msg.date3, rating: 5, text: msg.text20 },
+      { name: "Lucía Fernández", country: msg.country4, trip: msg.trip4, date: msg.date4, rating: 5, text: msg.text21 },
+    ],
+  
+    faq: [
+      { question: msg.question1, answer: msg.answer1 },
+      { question: msg.question2, answer: msg.answer2 },
+      { question: msg.question3, answer: msg.answer3 },
+      { question: msg.question4, answer: msg.answer4 },
+      { question: msg.question5, answer: msg.answer5 },
+    ],
+  }
+  
+  
+  const whatsappUrl = `https://wa.me/212682986510?text=${encodeURIComponent(
+    fmt(msg.text22, tour.title, tour.duration)
+  )}`
+  
+  
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "TouristTrip",
+    name: `${tour.title} · ${tour.duration}`,
+    description: tour.shortDescription,
+    image: tour.heroImage,
+    touristType: msg.touristType1,
+    aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", reviewCount: "52" },
+  }
+  
+  
+  const navLinks = [
+    { href: "#resumen", label: msg.label13 },
+    { href: "#ruta", label: msg.label14 },
+    { href: "#itinerario", label: msg.label15 },
+    { href: "#experiencias", label: msg.label16 },
+    { href: "#galeria", label: msg.label17 },
+    { href: "#incluido", label: msg.label18 },
+    { href: "#info", label: msg.label19 },
+    { href: "#opiniones", label: msg.label20 },
+    { href: "#faq", label: "FAQ" },
+  ]
+
+  return { mapFullUrl, tour, whatsappUrl, jsonLd, navLinks }
+}
+type Content = ReturnType<typeof buildContent>
+const CONTENT: Record<Locale, Content> = { es: buildContent(MESSAGES.es), en: buildContent(MESSAGES.en) }

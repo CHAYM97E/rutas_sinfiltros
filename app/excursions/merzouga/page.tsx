@@ -2,6 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useLocale, fmt, type Locale } from "@/lib/i18n"
+import { es as messagesEs } from "@/locales/es/pages/excursions/merzouga"
+import { en as messagesEn } from "@/locales/en/pages/excursions/merzouga"
 
 // ===== ICONOS SVG =====
 const Icon = {
@@ -167,6 +170,9 @@ const Icon = {
 };
 
 export default function MerzougaPage() {
+  const __locale = useLocale()
+  const msg = MESSAGES[__locale]
+
   return (
     <main className="bg-white text-gray-900 antialiased">
 
@@ -174,7 +180,7 @@ export default function MerzougaPage() {
       <section className="relative h-screen overflow-hidden">
         <Image
           src="/excursion/merzouga/merzouga.webp"
-          alt="Merzouga - Erg Chebbi"
+          alt={msg.alt1}
           fill
           priority
           className="object-cover"
@@ -187,34 +193,28 @@ export default function MerzougaPage() {
 
             <span className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 px-4 py-2 text-sm font-medium text-white">
               <Icon.Tent className="w-4 h-4 text-orange-400" />
-              Desierto del Sahara · Dunas de Erg Chebbi
-            </span>
+              {msg.span1}</span>
 
             <h1 className="mt-6 text-5xl md:text-7xl font-extrabold text-white tracking-tight leading-[1.05]">
-              Merzouga - <span className="bg-gradient-to-r from-orange-400 to-amber-300 bg-clip-text text-transparent">Erg Chebbi</span>
+              {msg.h11}{" "}<span className="bg-gradient-to-r from-orange-400 to-amber-300 bg-clip-text text-transparent">{msg.span2}</span>
             </h1>
 
             <p className="mt-6 max-w-2xl text-lg md:text-xl text-gray-200 leading-relaxed">
-              Vive la experiencia mágica del Sahara con dunas doradas de hasta 150 metros,
-              paseos en camello al atardecer, noches bajo las estrellas en campamentos bereberes
-              y amaneceres inolvidables sobre el desierto.
-            </p>
+              {msg.p1}</p>
 
             <div className="mt-10 flex gap-4 flex-wrap">
               <Link
                 href="/contacto"
                 className="group inline-flex items-center gap-2 rounded-full bg-orange-500 px-8 py-4 font-semibold text-white shadow-lg shadow-orange-500/30 hover:bg-orange-600 hover:shadow-orange-500/50 transition"
               >
-                Reservar Ahora
-                <Icon.ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
+                {msg.link1}<Icon.ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
               </Link>
 
               <Link
                 href="/excursions"
                 className="rounded-full border border-white/40 backdrop-blur-sm px-8 py-4 font-semibold text-white hover:bg-white hover:text-black transition"
               >
-                Ver excursiones
-              </Link>
+                {msg.link2}</Link>
             </div>
 
           </div>
@@ -226,10 +226,10 @@ export default function MerzougaPage() {
         <div className="mx-auto max-w-7xl px-6 grid grid-cols-2 md:grid-cols-4 gap-6">
 
           {[
-            { t: "3 Días", s: "Duración", icon: Icon.Clock },
-            { t: "07:00", s: "Salida", icon: Icon.Sun },
-            { t: "560km", s: "Desde Marrakech", icon: Icon.MapPin },
-            { t: "5.0", s: "Valoración", icon: Icon.Award },
+            { t: msg.t1, s: msg.s1, icon: Icon.Clock },
+            { t: "07:00", s: msg.s2, icon: Icon.Sun },
+            { t: "560km", s: msg.s3, icon: Icon.MapPin },
+            { t: "5.0", s: msg.s4, icon: Icon.Award },
           ].map((i) => (
             <div key={i.t} className="group relative rounded-2xl bg-white border border-gray-100 p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
               <div className="w-12 h-12 rounded-xl bg-orange-50 flex items-center justify-center mb-4 group-hover:bg-orange-500 transition">
@@ -248,30 +248,22 @@ export default function MerzougaPage() {
         <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-2 gap-14 items-center">
 
           <div>
-            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">Sobre el destino</span>
+            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">{msg.span3}</span>
             <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">
-              Descubre Erg Chebbi
-            </h2>
+              {msg.h21}</h2>
 
             <p className="mt-6 text-lg text-gray-600 leading-8">
-              Merzouga es la puerta de entrada al Erg Chebbi, uno de los dos grandes ergs (mares de dunas)
-              de Marruecos. Sus dunas de arena dorada se extienden hasta el horizonte, alcanzando hasta
-              150 metros de altura y creando un paisaje lunar de belleza sobrecogedora.
-            </p>
+              {msg.p2}</p>
 
             <p className="mt-4 text-lg text-gray-600 leading-8">
-              Esta experiencia de 3 días te llevará a través del Alto Atlas, valles de rosales,
-              kasbahs milenarias y el desierto del Sahara. Dormir bajo las estrellas en un campamento
-              bereber tradicional y contemplar el amanecer desde la cima de una duna son momentos
-              que cambiarán tu perspectiva para siempre.
-            </p>
+              {msg.p3}</p>
 
             <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
               {[
-                "Transporte 4x4 con conductor",
-                "Campamento en el desierto",
-                "Paseo en camello al atardecer",
-                "Cena y desayuno bereber",
+                msg.text1,
+                msg.text2,
+                msg.text3,
+                msg.text4,
               ].map((t) => (
                 <div key={t} className="flex items-center gap-3 bg-white p-3 rounded-xl border border-gray-100">
                   <div className="w-8 h-8 rounded-lg bg-green-50 flex items-center justify-center flex-shrink-0">
@@ -286,7 +278,7 @@ export default function MerzougaPage() {
           <div className="relative h-[500px] rounded-3xl overflow-hidden shadow-2xl">
             <Image
               src="/excursion/merzouga/merzouga3.webp"
-              alt="Merzouga desert dunes"
+              alt={msg.alt2}
               fill
               className="object-cover"
             />
@@ -300,31 +292,28 @@ export default function MerzougaPage() {
       <section className="py-24">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center max-w-3xl mx-auto">
-            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">Aventura única</span>
-            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">La Magia del Sahara</h2>
+            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">{msg.span4}</span>
+            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">{msg.h22}</h2>
             <p className="mt-6 text-lg text-gray-600 leading-8">
-              El Sahara no es solo un destino, es una experiencia transformadora.
-              El silencio absoluto, la inmensidad del paisaje, la belleza de las dunas
-              cambiantes y la calidez de la hospitalidad bereber crean recuerdos imborrables.
-            </p>
+              {msg.p4}</p>
           </div>
 
           <div className="mt-16 grid md:grid-cols-3 gap-8">
             {[
               {
                 icon: Icon.Camel,
-                title: "Paseo en Camello",
-                text: "Recorre las dunas a lomos del 'barco del desierto' al atardecer. Una experiencia tranquila y mágica mientras el sol tiñe la arena de tonos dorados y rojizos. Es la forma tradicional de explorar el Sahara.",
+                title: msg.title1,
+                text: msg.text5,
               },
               {
                 icon: Icon.Tent,
-                title: "Campamento Bereber",
-                text: "Duerme en jaimas tradicionales equipadas con camas cómodas y mantas cálidas. El campamento está ubicado en medio de las dunas, lejos de la contaminación lumínica, ofreciendo vistas espectaculares del cielo estrellado.",
+                title: msg.title2,
+                text: msg.text6,
               },
               {
                 icon: Icon.Music,
-                title: "Música y Cultura Gnawa",
-                text: "Disfruta de música tradicional bereber y Gnawa alrededor de la hoguera. Los ritmos ancestrales, las historias compartidas y el té de menta bajo las estrellas crean una atmósfera única de conexión cultural.",
+                title: msg.title3,
+                text: msg.text7,
               },
             ].map((item) => (
               <div key={item.title} className="group relative bg-white border border-gray-100 p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300">
@@ -346,37 +335,28 @@ export default function MerzougaPage() {
           <div className="relative h-[600px] rounded-3xl overflow-hidden shadow-2xl order-2 lg:order-1">
             <Image
               src="/excursion/merzouga/merzouga.webp"
-              alt="Ruta hacia Merzouga"
+              alt={msg.alt3}
               fill
               className="object-cover"
             />
           </div>
 
           <div className="order-1 lg:order-2">
-            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">El Viaje</span>
+            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">{msg.span5}</span>
             <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">
-              Un Viaje Épico
-            </h2>
+              {msg.h23}</h2>
 
             <p className="mt-6 text-lg text-gray-600 leading-8">
-  El trayecto desde Marrakech hasta Merzouga es una aventura en sí mismo.
-  Cruzarás el Alto Atlas por el puerto de Tizi n&apos;Tichka (2.260m), recorrerás
-  valles de rosales, visitarás kasbahs históricas como Ait Ben Haddou,
-  atravesarás el valle del Dades con sus gargantas espectaculares y el valle
-  del Todra con sus acantilados de 300 metros.
-            </p>
+  {msg.p5}</p>
             <p className="mt-4 text-lg text-gray-600 leading-8">
-              Cada kilómetro revela paisajes diferentes: montañas nevadas, oasis de palmeras,
-              pueblos de adobe y finalmente, el mar de dunas doradas del Erg Chebbi.
-              Es uno de los road trips más espectaculares de África del Norte.
-            </p>
+              {msg.p6}</p>
 
             <div className="mt-8 grid grid-cols-2 gap-4">
               {[
-                { v: "9-10h", l: "Duración del viaje" },
-                { v: "560km", l: "Distancia total" },
-                { v: "2.260m", l: "Altitud máxima" },
-                { v: "Todo año", l: "Disponible" },
+                { v: "9-10h", l: msg.l1 },
+                { v: "560km", l: msg.l2 },
+                { v: msg.litV1, l: msg.l3 },
+                { v: msg.v1, l: msg.l4 },
               ].map((s) => (
                 <div key={s.l} className="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition">
                   <p className="text-2xl font-bold text-orange-500">{s.v}</p>
@@ -400,14 +380,11 @@ export default function MerzougaPage() {
           <div className="text-center mb-24">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-600 font-semibold uppercase tracking-wider text-xs backdrop-blur-sm">
               <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
-              Paso a paso
-            </span>
+              {msg.span6}</span>
             <h2 className="mt-6 text-4xl md:text-6xl font-bold tracking-tight bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-600 bg-clip-text text-transparent">
-              Itinerario de 3 Días
-            </h2>
+              {msg.h24}</h2>
             <p className="mt-5 text-lg text-neutral-500 max-w-2xl mx-auto leading-relaxed">
-              Una aventura inolvidable desde Marrakech hasta el corazón del Sahara
-            </p>
+              {msg.p7}</p>
           </div>
 
           <div className="relative">
@@ -417,52 +394,52 @@ export default function MerzougaPage() {
             <div className="space-y-10">
               {[
                 {
-                  hora: "Día 1 · 07:00",
-                  titulo: "Salida de Marrakech - Cruzando el Alto Atlas",
-                  desc: "Salimos temprano hacia el este. Cruzamos el puerto de Tizi n'Tichka (2.260m) con vistas espectaculares de las montañas nevadas. Paramos en Ait Ben Haddou (Patrimonio UNESCO) para explorar el ksar milenario.",
-                  duration: "8h de viaje",
+                  hora: msg.hora1,
+                  titulo: msg.titulo1,
+                  desc: msg.desc1,
+                  duration: msg.duration1,
                   icon: <Icon.Bus className="w-10 h-10" />
                 },
                 {
-                  hora: "Día 1 · 15:00",
-                  titulo: "Valle del Dades y Gargantas",
-                  desc: "Continuamos por el valle de las rosas (en primavera está en flor) y llegamos a las gargantas del Dades. Tiempo para caminar entre los acantilados y disfrutar del paisaje dramático. Noche en hotel.",
-                  duration: "2h de visita",
+                  hora: msg.hora2,
+                  titulo: msg.titulo2,
+                  desc: msg.desc2,
+                  duration: msg.duration2,
                   icon: <Icon.Mountain className="w-10 h-10" />
                 },
                 {
-                  hora: "Día 2 · 09:00",
-                  titulo: "Gargantas del Todra",
-                  desc: "Visitamos las espectaculares gargantas del Todra con acantilados de 300 metros de altura. Tiempo para caminar y fotografiar este oasis natural impresionante antes de continuar hacia Merzouga.",
-                  duration: "2h de visita",
+                  hora: msg.hora3,
+                  titulo: msg.titulo3,
+                  desc: msg.desc3,
+                  duration: msg.duration2,
                   icon: <Icon.Eye className="w-10 h-10" />
                 },
                 {
-                  hora: "Día 2 · 16:30",
-                  titulo: "Llegada a Merzouga y paseo en camello",
-                  desc: "Llegamos a Merzouga y dejamos el equipaje en el hotel. Montamos en camellos y nos adentramos en las dunas de Erg Chebbi. El sol se pone tiñendo la arena de tonos dorados, naranjas y rosas.",
-                  duration: "1h de paseo",
+                  hora: msg.hora4,
+                  titulo: msg.titulo4,
+                  desc: msg.desc4,
+                  duration: msg.duration3,
                   icon: <Icon.Camel className="w-10 h-10" />
                 },
                 {
-                  hora: "Día 2 · 19:30",
-                  titulo: "Cena y noche en el campamento",
-                  desc: "Llegamos al campamento en medio del desierto. Cena tradicional bereber (tajine, cuscús) bajo las estrellas. Música Gnawa alrededor de la hoguera. Noche en jaimas tradicionales.",
-                  duration: "Noche en el desierto",
+                  hora: msg.hora5,
+                  titulo: msg.titulo5,
+                  desc: msg.desc5,
+                  duration: msg.duration4,
                   icon: <Icon.Moon className="w-10 h-10" />
                 },
                 {
-                  hora: "Día 3 · 06:00",
-                  titulo: "Amanecer en las dunas",
-                  desc: "Despertamos antes del amanecer para subir a la cima de una duna alta. Contemplar el sol saliendo sobre el mar de dunas es una de las experiencias más espectaculares del viaje. Desayuno bereber.",
-                  duration: "Amanecer mágico",
+                  hora: msg.hora6,
+                  titulo: msg.titulo6,
+                  desc: msg.desc6,
+                  duration: msg.duration5,
                   icon: <Icon.Sun className="w-10 h-10" />
                 },
                 {
-                  hora: "Día 3 · 09:00",
-                  titulo: "Regreso a Marrakech",
-                  desc: "Regresamos en camello o 4x4 a Merzouga. Iniciamos el viaje de vuelta pasando por los paisajes lunares de Alnif, el palmeral de Tazarine y Ouarzazate. Llegada aproximada a Marrakech sobre las 20:00-21:00.",
-                  duration: "10-11h de regreso",
+                  hora: msg.hora7,
+                  titulo: msg.titulo7,
+                  desc: msg.desc7,
+                  duration: msg.litDuration1,
                   icon: <Icon.Bus className="w-10 h-10" />
                 },
               ].map((item, index) => (
@@ -500,7 +477,7 @@ export default function MerzougaPage() {
                       <div className="hidden md:flex items-start justify-between gap-4 mb-4">
                         <div>
                           <span className="text-xs font-bold text-orange-500 tracking-widest uppercase mb-1 block">
-                            Paso {String(index + 1).padStart(2, '0')}
+                            {msg.span7}{" "}{String(index + 1).padStart(2, '0')}
                           </span>
                           <h3 className="text-2xl font-bold text-neutral-900 leading-tight group-hover:text-neutral-800 transition-colors">
                             {item.titulo}
@@ -518,7 +495,7 @@ export default function MerzougaPage() {
                       {index < 6 && (
                         <div className="mt-6 flex items-center gap-2 text-orange-500 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-500">
                           <div className="h-px w-8 bg-orange-300" />
-                          <span className="text-xs font-bold uppercase tracking-wider">Continuar aventura</span>
+                          <span className="text-xs font-bold uppercase tracking-wider">{msg.span8}</span>
                           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
                           </svg>
@@ -537,8 +514,8 @@ export default function MerzougaPage() {
       <section className="py-24 bg-gray-50">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center mb-16">
-            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">Detalles</span>
-            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">Qué Incluye la Experiencia</h2>
+            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">{msg.span9}</span>
+            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">{msg.h25}</h2>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
@@ -548,18 +525,18 @@ export default function MerzougaPage() {
                 <div className="w-10 h-10 rounded-xl bg-green-50 flex items-center justify-center">
                   <Icon.Check className="w-5 h-5 text-green-600" />
                 </div>
-                <h3 className="text-2xl font-bold">Incluido</h3>
+                <h3 className="text-2xl font-bold">{msg.h31}</h3>
               </div>
               <ul className="space-y-3">
                 {[
-                  "Transporte 4x4 con conductor experto",
-                  "Alojamiento 1 noche en hotel en Gargantas del Dades",
-                  "1 noche en campamento de jaimas bereberes",
-                  "Paseo en camello (atardecer y amanecer)",
-                  "Cena y desayuno bereber tradicional",
-                  "Música Gnawa alrededor de la hoguera",
-                  "Guía local en el desierto",
-                  "Seguro de viaje",
+                  msg.text8,
+                  msg.text9,
+                  msg.text10,
+                  msg.text11,
+                  msg.text12,
+                  msg.text13,
+                  msg.text14,
+                  msg.text15,
                 ].map((t) => (
                   <li key={t} className="flex items-start gap-3">
                     <div className="w-6 h-6 rounded-full bg-green-50 flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -576,16 +553,16 @@ export default function MerzougaPage() {
                 <div className="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center">
                   <Icon.Alert className="w-5 h-5 text-orange-600" />
                 </div>
-                <h3 className="text-2xl font-bold">No incluido</h3>
+                <h3 className="text-2xl font-bold">{msg.h32}</h3>
               </div>
               <ul className="space-y-3">
                 {[
-                  "Almuerzos (días 1 y 2)",
-                  "Propinas (opcionales)",
-                  "Bebidas alcohólicas",
-                  "Compras personales",
-                  "Actividades adicionales (quad, buggy)",
-                  "Entradas a monumentos (opcional)",
+                  msg.text16,
+                  msg.text17,
+                  msg.text18,
+                  msg.text19,
+                  msg.text20,
+                  msg.text21,
                 ].map((t) => (
                   <li key={t} className="flex items-start gap-3">
                     <div className="w-6 h-6 rounded-full bg-orange-50 flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -612,26 +589,23 @@ export default function MerzougaPage() {
           <div className="text-center mb-16">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-500 font-semibold uppercase tracking-wider text-xs">
               <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
-              Preparativos
-            </span>
+              {msg.span10}</span>
             <h2 className="mt-5 text-4xl md:text-6xl font-bold tracking-tight bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-600 bg-clip-text text-transparent">
-              Qué Llevar
-            </h2>
+              {msg.h26}</h2>
             <p className="mt-4 text-neutral-500 max-w-xl mx-auto">
-              Esenciales para tu aventura en el Sahara.
-            </p>
+              {msg.p8}</p>
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
             {[
-              { icon: Icon.Shoe, item: "Calzado cómodo" },
-              { icon: Icon.Jacket, item: "Ropa abrigada (noches frías)" },
-              { icon: Icon.Camera, item: "Cámara fotográfica" },
-              { icon: Icon.Wallet, item: "Efectivo (dirhams)" },
-              { icon: Icon.Sun, item: "Gafas de sol" },
-              { icon: Icon.Compass, item: "Protector solar" },
-              { icon: Icon.Droplet, item: "Botella de agua" },
-              { icon: Icon.Sparkles, item: "Linterna frontal" },
+              { icon: Icon.Shoe, item: msg.item1 },
+              { icon: Icon.Jacket, item: msg.item2 },
+              { icon: Icon.Camera, item: msg.item3 },
+              { icon: Icon.Wallet, item: msg.item4 },
+              { icon: Icon.Sun, item: msg.item5 },
+              { icon: Icon.Compass, item: msg.item6 },
+              { icon: Icon.Droplet, item: msg.item7 },
+              { icon: Icon.Sparkles, item: msg.item8 },
             ].map((item, index) => (
               <div key={index} className="group relative">
                 <div className="absolute -inset-0.5 bg-gradient-to-br from-orange-500/0 via-orange-500/0 to-amber-500/0 rounded-2xl blur opacity-0 group-hover:opacity-100 transition duration-500 group-hover:duration-300" />
@@ -651,7 +625,7 @@ export default function MerzougaPage() {
                   </h3>
 
                   <div className="mt-4 flex items-center gap-2 text-orange-500 opacity-0 group-hover:opacity-100 translate-x-[-8px] group-hover:translate-x-0 transition-all duration-500">
-                    <span className="text-xs font-semibold uppercase tracking-wider">Listo</span>
+                    <span className="text-xs font-semibold uppercase tracking-wider">{msg.span11}</span>
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                     </svg>
@@ -667,8 +641,8 @@ export default function MerzougaPage() {
       <section className="py-24 bg-gray-50">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center mb-16">
-            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">Galería</span>
-            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">Galería de Fotos</h2>
+            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">{msg.span12}</span>
+            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">{msg.h27}</h2>
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -681,7 +655,7 @@ export default function MerzougaPage() {
               <div key={index} className="group relative h-64 rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500">
                 <Image
                   src={src}
-                  alt={`Merzouga ${index + 1}`}
+                  alt={fmt(msg.alt4, index + 1)}
                   fill
                   className="object-cover group-hover:scale-110 transition duration-700"
                 />
@@ -702,32 +676,30 @@ export default function MerzougaPage() {
           <div className="text-center mb-20">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white shadow-md border border-orange-100 mb-6">
               <span className="flex h-2 w-2 rounded-full bg-orange-500 animate-pulse"></span>
-              <span className="text-orange-600 font-semibold uppercase tracking-wider text-xs">Testimonios Verificados</span>
+              <span className="text-orange-600 font-semibold uppercase tracking-wider text-xs">{msg.span13}</span>
             </div>
             <h2 className="text-5xl md:text-6xl font-bold tracking-tight text-gray-900 mb-6">
-              Lo que dicen nuestros{' '}
+              {msg.h28}{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600">
-                viajeros
-              </span>
+                {msg.span14}</span>
             </h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
-              Experiencias reales de personas que han vivido el Sahara con nosotros.
-            </p>
+              {msg.p9}</p>
 
             <div className="mt-10 flex justify-center gap-8 md:gap-16">
               <div className="text-center">
                 <div className="text-4xl font-bold text-gray-900">2,500+</div>
-                <div className="text-sm text-gray-500 mt-1">Viajeros felices</div>
+                <div className="text-sm text-gray-500 mt-1">{msg.div1}</div>
               </div>
               <div className="w-px bg-gray-300"></div>
               <div className="text-center">
                 <div className="text-4xl font-bold text-gray-900">5.0/5</div>
-                <div className="text-sm text-gray-500 mt-1">Valoración media</div>
+                <div className="text-sm text-gray-500 mt-1">{msg.div2}</div>
               </div>
               <div className="w-px bg-gray-300"></div>
               <div className="text-center">
                 <div className="text-4xl font-bold text-gray-900">99%</div>
-                <div className="text-sm text-gray-500 mt-1">Recomendaciones</div>
+                <div className="text-sm text-gray-500 mt-1">{msg.div3}</div>
               </div>
             </div>
           </div>
@@ -735,57 +707,57 @@ export default function MerzougaPage() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
   { 
-    nombre: "Daniel Aguilar", 
-    pais: "España", 
+    nombre: msg.nombre1, 
+    pais: msg.pais1, 
     avatar: "DA",
-    texto: "Ver amanecer desde lo alto de una duna del Erg Chebbi es algo que no se olvida. La noche en el campamento bereber, con las estrellas y la música alrededor del fuego, fue pura magia.", 
+    texto: msg.texto1, 
     rating: 5,
-    fecha: "Hace 2 semanas",
+    fecha: msg.fecha1,
     destacado: true
   },
   { 
-    nombre: "Noelia Beltrán", 
-    pais: "España", 
+    nombre: msg.nombre2, 
+    pais: msg.pais1, 
     avatar: "NB",
-    texto: "El viaje es largo pero merece cada kilómetro. La caravana de camellos al atardecer, las dunas doradas y el silencio del Sahara son una experiencia que recomiendo a todo el mundo.", 
+    texto: msg.texto2, 
     rating: 5,
-    fecha: "Hace 1 mes",
+    fecha: msg.fecha2,
     destacado: false
   },
   { 
-    nombre: "Carlos Cifuentes", 
-    pais: "España", 
+    nombre: msg.nombre3, 
+    pais: msg.pais1, 
     avatar: "CC",
-    texto: "Pasamos una noche increíble en el desierto. El campamento era cómodo, la comida deliciosa y el cielo estrellado, el más bonito que he visto en mi vida. Los guías bereberes, encantadores.", 
+    texto: msg.texto3, 
     rating: 5,
-    fecha: "Hace 3 semanas",
+    fecha: msg.fecha3,
     destacado: true
   },
   { 
-    nombre: "Miriam Durán", 
-    pais: "España", 
+    nombre: msg.nombre4, 
+    pais: msg.pais1, 
     avatar: "MD",
-    texto: "Merzouga superó todas mis expectativas. Hacer sandboard en las dunas, pasear en camello y despertarte con el amanecer en mitad del Erg Chebbi es simplemente espectacular.", 
+    texto: msg.texto4, 
     rating: 5,
-    fecha: "Hace 1 semana",
+    fecha: msg.fecha4,
     destacado: false
   },
   { 
-    nombre: "Jorge Estrada", 
-    pais: "España", 
+    nombre: msg.nombre5, 
+    pais: msg.pais1, 
     avatar: "JE",
-    texto: "Una aventura de principio a fin. El recorrido en 4x4 por el desierto, las vistas infinitas y la hospitalidad bereber hacen que te sientas como en otra época. Volveré seguro.", 
+    texto: msg.texto5, 
     rating: 5,
-    fecha: "Hace 2 meses",
+    fecha: msg.fecha5,
     destacado: true
   },
   { 
-    nombre: "Natalia Franco", 
-    pais: "España", 
+    nombre: msg.nombre6, 
+    pais: msg.pais1, 
     avatar: "NF",
-    texto: "Fuimos en familia y fue el mejor día del viaje. Los niños alucinaron con los camellos y con dormir en una haima. Todo muy bien organizado y con mucha atención al detalle.", 
+    texto: msg.texto6, 
     rating: 5,
-    fecha: "Hace 3 días",
+    fecha: msg.fecha6,
     destacado: false
   }
 ].map((t, index) => (
@@ -803,8 +775,7 @@ export default function MerzougaPage() {
                       <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
                         <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                       </svg>
-                      Recomendado
-                    </span>
+                      {msg.span15}</span>
                   </div>
                 )}
 
@@ -865,10 +836,9 @@ export default function MerzougaPage() {
           </div>
 
           <div className="mt-16 text-center">
-            <p className="text-gray-600 mb-6">¿Listo para vivir tu propia aventura?</p>
+            <p className="text-gray-600 mb-6">{msg.p10}</p>
             <button className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-orange-500 to-amber-500 text-white font-semibold rounded-full shadow-lg shadow-orange-500/30 hover:shadow-xl hover:shadow-orange-500/40 hover:-translate-y-1 transition-all duration-300">
-              Reserva tu experiencia
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              {msg.button1}<svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
             </button>
@@ -880,22 +850,22 @@ export default function MerzougaPage() {
       <section className="py-24 bg-gray-50">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center mb-16">
-            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">Tarifas</span>
-            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">Precios y Opciones</h2>
+            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">{msg.span16}</span>
+            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">{msg.h29}</h2>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
 
             <div className="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl transition">
-              <h3 className="text-2xl font-bold mb-2">Estándar</h3>
-              <p className="text-gray-600 mb-6">2 días / 1 noche</p>
+              <h3 className="text-2xl font-bold mb-2">{msg.h33}</h3>
+              <p className="text-gray-600 mb-6">{msg.p11}</p>
               <div className="flex items-baseline gap-1 mb-2">
                 <p className="text-5xl font-bold text-gray-900">120</p>
                 <p className="text-xl text-gray-500">€</p>
               </div>
-              <p className="text-gray-500 mb-6">por persona</p>
+              <p className="text-gray-500 mb-6">{msg.p12}</p>
               <ul className="space-y-2 text-gray-700 mb-8">
-                {["Grupo compartido", "Campamento estándar", "Todas las comidas incluidas"].map((l) => (
+                {[msg.text22, msg.text23, msg.text24].map((l) => (
                   <li key={l} className="flex items-center gap-2">
                     <Icon.Check className="w-4 h-4 text-green-600" />
                     <span>{l}</span>
@@ -903,23 +873,21 @@ export default function MerzougaPage() {
                 ))}
               </ul>
               <Link href="/contacto" className="block text-center bg-gray-900 text-white py-3 rounded-full font-semibold hover:bg-black transition">
-                Reservar
-              </Link>
+                {msg.link3}</Link>
             </div>
 
             <div className="relative bg-gradient-to-br from-orange-500 to-orange-600 p-8 rounded-3xl shadow-2xl shadow-orange-500/30 md:scale-105">
               <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-white text-orange-600 text-xs font-bold px-4 py-1.5 rounded-full shadow">
-                MÁS POPULAR
-              </div>
-              <h3 className="text-2xl font-bold mb-2 text-white">Premium</h3>
-              <p className="text-orange-100 mb-6">3 días / 2 noches</p>
+                {msg.div4}</div>
+              <h3 className="text-2xl font-bold mb-2 text-white">{msg.h34}</h3>
+              <p className="text-orange-100 mb-6">{msg.p13}</p>
               <div className="flex items-baseline gap-1 mb-2">
                 <p className="text-5xl font-bold text-white">180</p>
                 <p className="text-xl text-orange-100">€</p>
               </div>
-              <p className="text-orange-100 mb-6">por persona</p>
+              <p className="text-orange-100 mb-6">{msg.p12}</p>
               <ul className="space-y-2 text-white mb-8">
-                {["Todo lo del estándar", "Campamento de lujo", "Más tiempo en el desierto", "Actividades adicionales"].map((l) => (
+                {[msg.text25, msg.text26, msg.text27, msg.text28].map((l) => (
                   <li key={l} className="flex items-center gap-2">
                     <Icon.Check className="w-4 h-4 text-white" />
                     <span>{l}</span>
@@ -927,20 +895,19 @@ export default function MerzougaPage() {
                 ))}
               </ul>
               <Link href="/contacto" className="block text-center bg-white text-orange-600 py-3 rounded-full font-bold hover:bg-gray-100 transition">
-                Reservar
-              </Link>
+                {msg.link3}</Link>
             </div>
 
             <div className="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl transition">
-              <h3 className="text-2xl font-bold mb-2">Privado</h3>
-              <p className="text-gray-600 mb-6">Experiencia exclusiva</p>
+              <h3 className="text-2xl font-bold mb-2">{msg.h35}</h3>
+              <p className="text-gray-600 mb-6">{msg.p14}</p>
               <div className="flex items-baseline gap-1 mb-2">
                 <p className="text-5xl font-bold text-gray-900">350</p>
                 <p className="text-xl text-gray-500">€</p>
               </div>
-              <p className="text-gray-500 mb-6">por persona (min 2)</p>
+              <p className="text-gray-500 mb-6">{msg.p15}</p>
               <ul className="space-y-2 text-gray-700 mb-8">
-                {["Vehículo 4x4 privado", "Guía privado", "Itinerario personalizado", "Campamento de lujo"].map((l) => (
+                {[msg.text29, msg.text30, msg.text31, msg.text26].map((l) => (
                   <li key={l} className="flex items-center gap-2">
                     <Icon.Check className="w-4 h-4 text-green-600" />
                     <span>{l}</span>
@@ -948,8 +915,7 @@ export default function MerzougaPage() {
                 ))}
               </ul>
               <Link href="/contacto" className="block text-center bg-gray-900 text-white py-3 rounded-full font-semibold hover:bg-black transition">
-                Reservar
-              </Link>
+                {msg.link3}</Link>
             </div>
 
           </div>
@@ -967,49 +933,46 @@ export default function MerzougaPage() {
           <div className="text-center mb-16">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-500 font-semibold uppercase tracking-wider text-xs backdrop-blur-sm">
               <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
-              Centro de Ayuda
-            </span>
+              {msg.span17}</span>
             <h2 className="mt-6 text-4xl md:text-6xl font-bold tracking-tight bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-600 bg-clip-text text-transparent">
-              Preguntas Frecuentes
-            </h2>
+              {msg.h210}</h2>
             <p className="mt-5 text-lg text-neutral-500 max-w-2xl mx-auto leading-relaxed">
-              Resolvemos todas tus dudas para que solo te preocupes de disfrutar.
-            </p>
+              {msg.p16}</p>
           </div>
 
           <div className="space-y-4">
             {[
               {
-                q: "¿Es seguro viajar al Sahara?",
-                a: "Absolutamente. Merzouga y Erg Chebbi son destinos turísticos muy seguros con años de experiencia recibiendo viajeros. Nuestros guías conocen perfectamente la zona y las condiciones del desierto."
+                q: msg.q1,
+                a: msg.a1
               },
               {
-                q: "¿Hace mucho frío por la noche en el desierto?",
-                a: "Sí, las temperaturas pueden bajar considerablemente por la noche, incluso en verano (puede llegar a 5-10°C). En invierno puede hacer mucho frío (bajo cero). Proporcionamos mantas cálidas, pero recomendamos llevar ropa de abrigo."
+                q: msg.q2,
+                a: msg.a2
               },
               {
-                q: "¿Es difícil montar en camello?",
-                a: "No, es muy fácil. Los camellos están entrenados y son dóciles. Te ayudarán a subir y bajar. El paseo es tranquilo y se hace a paso lento. Es apto para todas las edades y condiciones físicas."
+                q: msg.q3,
+                a: msg.a3
               },
               {
-                q: "¿Hay baños en el campamento del desierto?",
-                a: "Sí, los campamentos tienen baños básicos (letrinas) separados para hombres y mujeres. No son lujosos pero son funcionales. En el hotel/riad de Merzouga hay baños completos."
+                q: msg.q4,
+                a: msg.a4
               },
               {
-                q: "¿Puedo cargar mi teléfono o cámara?",
-                a: "Sí, la mayoría de campamentos tienen puntos de carga solar, pero son limitados. Recomendamos llevar baterías externas (power banks) para asegurar que tengas energía para tus dispositivos."
+                q: msg.q5,
+                a: msg.a5
               },
               {
-                q: "¿El viaje es muy largo y cansado?",
-                a: "Son 9-10 horas de viaje con paradas para descansar, comer y visitar lugares interesantes. Es largo pero el paisaje cambia constantemente y las paradas hacen el viaje ameno. Vale totalmente la pena."
+                q: msg.q6,
+                a: msg.a6
               },
               {
-                q: "¿Puedo ir con niños?",
-                a: "Sí, es una experiencia maravillosa para niños a partir de 5 años. Les encanta montar en camello y dormir bajo las estrellas. Solo ten en cuenta que el viaje en coche es largo."
+                q: msg.q7,
+                a: msg.a7
               },
               {
-                q: "¿Cuál es la mejor época para ir?",
-                a: "Primavera (marzo-mayo) y otoño (septiembre-noviembre) son ideales con temperaturas agradables. El invierno es frío pero soportable. El verano (junio-agosto) puede ser muy caluroso durante el día (40-45°C)."
+                q: msg.q8,
+                a: msg.a8
               },
             ].map((faq, index) => (
               <details
@@ -1044,10 +1007,9 @@ export default function MerzougaPage() {
           </div>
 
           <div className="mt-16 text-center">
-            <p className="text-neutral-500 mb-4">¿Tienes más dudas?</p>
+            <p className="text-neutral-500 mb-4">{msg.p17}</p>
             <button className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-neutral-900 text-white font-semibold hover:bg-orange-500 transition-colors duration-300">
-              Contáctanos
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              {msg.button2}<svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
             </button>
@@ -1059,20 +1021,20 @@ export default function MerzougaPage() {
       <section className="py-24 bg-gray-50">
         <div className="mx-auto max-w-7xl px-6 text-center">
 
-          <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">Esenciales</span>
-          <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">Lo más destacado</h2>
+          <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">{msg.span18}</span>
+          <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">{msg.h211}</h2>
 
           <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4">
 
             {[
-              { icon: Icon.Camel, title: "Paseo en camello" },
-              { icon: Icon.Sunset, title: "Atardecer en dunas" },
-              { icon: Icon.Moon, title: "Noche bajo estrellas" },
-              { icon: Icon.Tent, title: "Campamento bereber" },
-              { icon: Icon.Music, title: "Música Gnawa" },
-              { icon: Icon.MapPin, title: "560km de Marrakech" },
-              { icon: Icon.Sparkles, title: "Dunas de 150m" },
-              { icon: Icon.Camera, title: "Amanecer épico" },
+              { icon: Icon.Camel, title: msg.title4 },
+              { icon: Icon.Sunset, title: msg.title5 },
+              { icon: Icon.Moon, title: msg.title6 },
+              { icon: Icon.Tent, title: msg.title7 },
+              { icon: Icon.Music, title: msg.title8 },
+              { icon: Icon.MapPin, title: msg.title9 },
+              { icon: Icon.Sparkles, title: msg.title10 },
+              { icon: Icon.Camera, title: msg.title11 },
             ].map((item) => (
               <div key={item.title} className="group p-6 bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-lg hover:border-orange-200 hover:-translate-y-1 transition-all duration-300">
                 <div className="w-12 h-12 mx-auto rounded-xl bg-orange-50 flex items-center justify-center mb-3 group-hover:bg-orange-500 transition">
@@ -1100,19 +1062,17 @@ export default function MerzougaPage() {
         <div className="relative text-center text-white max-w-3xl mx-auto px-6">
 
           <h2 className="text-4xl md:text-6xl font-bold tracking-tight">
-            Reserva tu aventura en <span className="bg-gradient-to-r from-orange-400 to-amber-300 bg-clip-text text-transparent">Merzouga</span>
+            {msg.h212}{" "}<span className="bg-gradient-to-r from-orange-400 to-amber-300 bg-clip-text text-transparent">{msg.span19}</span>
           </h2>
 
           <p className="mt-6 text-lg md:text-xl text-gray-200 leading-relaxed">
-            Vive la experiencia mágica del Sahara y crea recuerdos para toda la vida.
-          </p>
+            {msg.p18}</p>
 
           <Link
             href="/contacto"
             className="mt-10 inline-flex items-center gap-2 bg-orange-500 px-10 py-5 rounded-full font-bold shadow-lg shadow-orange-500/40 hover:bg-orange-600 hover:shadow-orange-500/60 transition"
           >
-            Reservar ahora
-            <Icon.ArrowRight className="w-5 h-5" />
+            {msg.link4}<Icon.ArrowRight className="w-5 h-5" />
           </Link>
 
         </div>
@@ -1121,3 +1081,7 @@ export default function MerzougaPage() {
     </main>
   );
 }
+
+// ===== Textos por idioma (locales/*/pages/excursions/merzouga.ts) =====
+type Messages = typeof messagesEs
+const MESSAGES: Record<Locale, Messages> = { es: messagesEs, en: messagesEn }

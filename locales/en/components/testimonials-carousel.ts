@@ -1,0 +1,31 @@
+// English texts: components/testimonials-carousel. Keys must match locales/es/components/testimonials-carousel.ts.
+import type { es } from "../../es/components/testimonials-carousel"
+
+export const en: typeof es = {
+  country1: "Madrid, Spain",
+  text1: "An unforgettable experience in the Merzouga desert. Everything was perfectly organised and the sunset camel ride was simply magical.",
+  country2: "Barcelona, Spain",
+  text2: "The best tour we have done in Morocco. The Sahara landscapes and the night at the camp were incredible.",
+  country3: "Seville, Spain",
+  text3: "We loved every moment of the trip. The guides were very attentive and the route was very well organised.",
+  country4: "Valencia, Spain",
+  text4: "An authentic and highly recommended experience. The dromedary ride and the sunset in Merzouga were stunning.",
+  country5: "Málaga, Spain",
+  text5: "Everything was perfect from start to finish. Comfortable hotels, excellent service and spectacular landscapes.",
+  country6: "Bilbao, Spain",
+  text6: "An incredible trip through Morocco. The Todra Gorges, the Dades Valley and the desert were the highlights of the route.",
+  span1: "Verified reviews",
+  h21: "Thousands of travellers trust us",
+  p1: "Find out why Ruta Sin Filtros is one of the highest-rated agencies for travelling in Morocco.",
+  alt1: "Google",
+  p2: "⭐ 4.9/5 • 150+ reviews",
+  alt2: "TripAdvisor",
+  p3: "Tripadvisor",
+  p4: "Travelers' Choice",
+  alt3: "WhatsApp",
+  p5: "24/7 support",
+  p6: "Fast response",
+  span2: "Verified",
+  span3: "June 2026",
+  span4: "Verified review",
+}

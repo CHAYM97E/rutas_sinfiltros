@@ -2,13 +2,9 @@
 
 import { useEffect, useRef, useState } from "react"
 import { Users, Clock, Star, MapPin } from "lucide-react"
-
-const stats = [
-  { icon: Users, value: 5000, suffix: "+", label: "Happy Travelers" },
-  { icon: Clock, value: 12, suffix: "+", label: "Years Experience" },
-  { icon: Star, value: 2000, suffix: "+", label: "5-Star Reviews" },
-  { icon: MapPin, value: 50, suffix: "+", label: "Tour Itineraries" },
-]
+import { formatNumber, useLocale, type Locale } from "@/lib/i18n"
+import { es as messagesEs } from "@/locales/es/components/stats-counter"
+import { en as messagesEn } from "@/locales/en/components/stats-counter"
 
 function useCountUp(target: number, duration = 2000, shouldStart: boolean) {
   const [count, setCount] = useState(0)
@@ -46,12 +42,13 @@ function StatItem({
   inView: boolean
 }) {
   const count = useCountUp(value, 2000, inView)
+  const locale = useLocale()
 
   return (
     <div className="flex flex-col items-center gap-3 text-center">
       <Icon className="h-8 w-8 text-gold" />
       <div className="text-3xl font-bold text-[#fff] lg:text-4xl">
-        {count.toLocaleString()}
+        {formatNumber(count, locale)}
         {suffix}
       </div>
       <p className="text-sm text-[#fff]/70">{label}</p>
@@ -60,6 +57,9 @@ function StatItem({
 }
 
 export function StatsCounter() {
+  const __locale = useLocale()
+  const { stats } = CONTENT[__locale]
+
   const ref = useRef<HTMLDivElement>(null)
   const [inView, setInView] = useState(false)
 
@@ -85,3 +85,22 @@ export function StatsCounter() {
     </div>
   )
 }
+
+
+// ===== Textos por idioma (locales/*/components/stats-counter.ts) =====
+type Messages = typeof messagesEs
+const MESSAGES: Record<Locale, Messages> = { es: messagesEs, en: messagesEn }
+
+function buildContent(msg: Messages) {
+  
+  const stats = [
+    { icon: Users, value: 5000, suffix: "+", label: msg.label1 },
+    { icon: Clock, value: 12, suffix: "+", label: msg.label2 },
+    { icon: Star, value: 2000, suffix: "+", label: msg.label3 },
+    { icon: MapPin, value: 50, suffix: "+", label: msg.label4 },
+  ]
+
+  return { stats }
+}
+type Content = ReturnType<typeof buildContent>
+const CONTENT: Record<Locale, Content> = { es: buildContent(MESSAGES.es), en: buildContent(MESSAGES.en) }

@@ -26,6 +26,9 @@ import { TourFaq } from "@/components/tour-faq"
 import { Tour } from "@/lib/tours-data"
 import { RouteMap } from "@/components/route-map"
 import { buildRouteFromNames } from "@/lib/geo/route"
+import { useLocale, fmt, type Locale } from "@/lib/i18n"
+import { es as messagesEs } from "@/locales/es/components/tour-page-client"
+import { en as messagesEn } from "@/locales/en/components/tour-page-client"
 
 /* ══ Mapa real de la ruta: la misma tarjeta que el resto de tours ══ */
 function TourRouteMap({ tour }: { tour: Tour }) {
@@ -64,6 +67,9 @@ function Head({
 }
 
 export default function TourPageClient({ tour }: { tour: Tour }) {
+  const __locale = useLocale()
+  const msg = MESSAGES[__locale]
+
   const [activeSection, setActiveSection] = useState("")
   const [scrollProgress, setScrollProgress] = useState(0)
   const navRef = useRef<HTMLElement>(null)
@@ -71,14 +77,14 @@ export default function TourPageClient({ tour }: { tour: Tour }) {
   /* ══ Navigation links ══ */
   const navLinks = useMemo(
     () => [
-      { href: "#resumen", label: "Resumen" },
-      { href: "#ruta", label: "Ruta" },
-      { href: "#itinerario", label: "Itinerario" },
-      { href: "#incluido", label: "Incluido" },
-      { href: "#info", label: "Info" },
+      { href: "#resumen", label: msg.label1 },
+      { href: "#ruta", label: msg.label2 },
+      { href: "#itinerario", label: msg.label3 },
+      { href: "#incluido", label: msg.label4 },
+      { href: "#info", label: msg.label5 },
       { href: "#faq", label: "FAQ" },
     ],
-    []
+    [msg]
   )
 
   /* ══ Scroll / Intersection Observer ══ */
@@ -150,75 +156,75 @@ export default function TourPageClient({ tour }: { tour: Tour }) {
   }
 
   const whatsappUrl = `https://wa.me/212682986510?text=${encodeURIComponent(
-    `Hola, me interesa el "${tour.title} · ${tour.duration}". ¿Me enviáis presupuesto y disponibilidad?`
+    fmt(msg.text1, tour.title, tour.duration)
   )}`
 
   const facts = [
     {
       icon: <CalendarDays className="h-4 w-4" />,
-      label: "Disponibilidad",
-      value: "Todo el año",
+      label: msg.label6,
+      value: msg.value1,
     },
     {
       icon: <Users className="h-4 w-4" />,
-      label: "Grupo",
-      value: "1 – 16 personas",
+      label: msg.label7,
+      value: msg.value2,
     },
     {
       icon: <Languages className="h-4 w-4" />,
-      label: "Idiomas",
-      value: "ES · EN · FR",
+      label: msg.label8,
+      value: msg.value3,
     },
     {
       icon: <Car className="h-4 w-4" />,
-      label: "Vehículo",
-      value: "4x4 o minibús con A/C",
+      label: msg.label9,
+      value: msg.value4,
     },
     {
       icon: <BedDouble className="h-4 w-4" />,
-      label: "Alojamiento",
-      value: "Hoteles 4★ y Riads",
+      label: msg.label10,
+      value: msg.value5,
     },
     {
       icon: <Utensils className="h-4 w-4" />,
-      label: "Comidas",
-      value: "Según itinerario",
+      label: msg.label11,
+      value: msg.value6,
     },
     {
       icon: <Route className="h-4 w-4" />,
-      label: "Tipo",
+      label: msg.label12,
       value: tour.type,
     },
     {
       icon: <Compass className="h-4 w-4" />,
-      label: "Salida",
+      label: msg.label13,
       value: tour.departure,
     },
   ]
 
   const seasons = [
     {
-      name: "Primavera",
-      months: "Mar – May",
-      note: "Clima ideal, valles verdes",
+      name: msg.litName1,
+      months: msg.months1,
+      note: msg.note1,
       stars: 5,
     },
     {
-      name: "Verano",
-      months: "Jun – Ago",
-      note: "Calor en el interior, costa fresca",
+      name: msg.litName2,
+      months: msg.months2,
+      note: msg.note2,
       stars: 3,
     },
     {
-      name: "Otoño",
-      months: "Sep – Nov",
-      note: "Perfecto para desierto y ciudades",
+      name: msg.litName3,
+      months: msg.months3,
+      note: msg.note3,
       stars: 5,
     },
     {
-      name: "Invierno",
-      months: "Dic – Feb",
-      note: "Días soleados, noches frías",
+      name: msg.litName4,
+      months: msg.months4,
+      note: msg.note4,
       stars: 4,
     },
   ]
@@ -267,8 +273,7 @@ export default function TourPageClient({ tour }: { tour: Tour }) {
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-emerald-100 bg-emerald-50 px-4 py-1.5 text-xs font-bold text-emerald-700">
               <Sparkles className="h-3.5 w-3.5" />
-              Tour privado · 100% personalizable
-            </span>
+              {msg.span1}</span>
 
             <h1 className="mt-6 text-4xl font-extrabold uppercase leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
               {tour.title}
@@ -304,9 +309,7 @@ export default function TourPageClient({ tour }: { tour: Tour }) {
                 href="#reservar"
                 className="group inline-flex items-center gap-2 rounded-full bg-emerald-600 px-8 py-4 text-sm font-bold text-white shadow-lg shadow-emerald-600/20 transition hover:bg-emerald-700"
               >
-                Solicitar presupuesto
-
-                <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+                {msg.a1}<ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
               </a>
 
               <a
@@ -316,8 +319,7 @@ export default function TourPageClient({ tour }: { tour: Tour }) {
                 className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-8 py-4 text-sm font-bold text-gray-800 transition hover:border-emerald-300 hover:text-emerald-700"
               >
                 <MessageCircle className="h-4 w-4 text-emerald-500" />
-                WhatsApp
-              </a>
+                {msg.a2}</a>
             </div>
           </div>
 
@@ -345,8 +347,8 @@ export default function TourPageClient({ tour }: { tour: Tour }) {
               className="scroll-mt-32"
             >
               <Head
-                num="01 · Resumen"
-                title="Un viaje a tu medida"
+                num={msg.num1}
+                title={msg.title1}
                 sub={tour.overview}
               />
 
@@ -377,9 +379,9 @@ export default function TourPageClient({ tour }: { tour: Tour }) {
               className="scroll-mt-32"
             >
               <Head
-                num="02 · Ruta"
-                title="Itinerario sugerido"
-                sub="Mapa interactivo con las paradas principales."
+                num={msg.num2}
+                title={msg.title2}
+                sub={msg.sub1}
               />
 
               <div className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-2 rounded-2xl border border-gray-200 bg-gray-50 p-4">
@@ -407,9 +409,9 @@ export default function TourPageClient({ tour }: { tour: Tour }) {
               className="scroll-mt-32"
             >
               <Head
-                num="03 · Itinerario"
-                title="Crónica del viaje"
-                sub="Detalle día a día de tu aventura."
+                num={msg.num3}
+                title={msg.title3}
+                sub={msg.sub2}
               />
 
               <div className="mt-10 space-y-4">
@@ -421,8 +423,7 @@ export default function TourPageClient({ tour }: { tour: Tour }) {
                     <div className="flex gap-5 p-6 pb-5">
                       <div className="flex flex-col items-center gap-1">
                         <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
-                          Día
-                        </span>
+                          {msg.span2}</span>
 
                         <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-emerald-600 to-teal-600 text-base font-extrabold text-white shadow-lg shadow-emerald-600/20">
                           {day.day}
@@ -450,16 +451,15 @@ export default function TourPageClient({ tour }: { tour: Tour }) {
               className="scroll-mt-32"
             >
               <Head
-                num="04 · Incluido"
-                title="Qué incluye tu viaje"
+                num={msg.num4}
+                title={msg.title4}
               />
 
               <div className="mt-10 grid gap-6 md:grid-cols-2">
                 <div className="rounded-2xl border border-emerald-100 bg-emerald-50/50 p-8 shadow-sm">
                   <h3 className="flex items-center gap-2 text-lg font-bold">
                     <Check className="h-5 w-5 text-emerald-600" />
-                    Incluido
-                  </h3>
+                    {msg.label4}</h3>
 
                   <ul className="mt-6 space-y-3">
                     {tour.included.map((i) => (
@@ -477,8 +477,7 @@ export default function TourPageClient({ tour }: { tour: Tour }) {
                 <div className="rounded-2xl border border-gray-200 bg-gray-50 p-8 shadow-sm">
                   <h3 className="flex items-center gap-2 text-lg font-bold text-gray-700">
                     <X className="h-5 w-5 text-gray-400" />
-                    No incluido
-                  </h3>
+                    {msg.h31}</h3>
 
                   <ul className="mt-6 space-y-3">
                     {tour.notIncluded.map((i) => (
@@ -501,8 +500,8 @@ export default function TourPageClient({ tour }: { tour: Tour }) {
               className="scroll-mt-32"
             >
               <Head
-                num="05 · Info práctica"
-                title="Todo lo que necesitas saber"
+                num={msg.num5}
+                title={msg.title5}
               />
 
               <div className="mt-10 grid gap-6 lg:grid-cols-2">
@@ -512,8 +511,7 @@ export default function TourPageClient({ tour }: { tour: Tour }) {
                   </span>
 
                   <h3 className="mt-4 font-bold">
-                    Mejor época
-                  </h3>
+                    {msg.h32}</h3>
 
                   <ul className="mt-4 divide-y divide-gray-100">
                     {seasons.map((s) => (
@@ -554,13 +552,10 @@ export default function TourPageClient({ tour }: { tour: Tour }) {
                   </span>
 
                   <h3 className="mt-4 font-bold">
-                    Garantía Atlas y Sahara
-                  </h3>
+                    {msg.h33}</h3>
 
                   <p className="mt-2 text-sm text-gray-500">
-                    Expertos locales con más de 10 años de experiencia
-                    diseñando sueños en Marruecos.
-                  </p>
+                    {msg.p1}</p>
                 </div>
               </div>
             </section>
@@ -571,8 +566,8 @@ export default function TourPageClient({ tour }: { tour: Tour }) {
               className="scroll-mt-32"
             >
               <Head
-                num="06 · FAQ"
-                title="Preguntas frecuentes"
+                num={msg.num6}
+                title={msg.title6}
               />
 
               <div className="mt-10">
@@ -589,16 +584,13 @@ export default function TourPageClient({ tour }: { tour: Tour }) {
             >
               <div className="bg-gradient-to-br from-emerald-600 to-teal-600 px-7 py-6 text-center text-white">
                 <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-white/80">
-                  Reserva tu viaje
-                </p>
+                  {msg.p2}</p>
 
                 <p className="mt-1.5 text-2xl font-extrabold">
-                  Presupuesto a medida
-                </p>
+                  {msg.p3}</p>
 
                 <p className="mt-1 text-xs text-white/80">
-                  Respuesta en &lt; 24 h · Sin compromiso
-                </p>
+                  {msg.p4}</p>
               </div>
 
               <div className="space-y-5 p-7">
@@ -613,8 +605,7 @@ export default function TourPageClient({ tour }: { tour: Tour }) {
                   className="flex items-center justify-center gap-2 rounded-full bg-emerald-600 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-emerald-700"
                 >
                   <MessageCircle className="h-4 w-4" />
-                  Consultar por WhatsApp
-                </a>
+                  {msg.a3}</a>
               </div>
             </div>
           </aside>
@@ -623,3 +614,7 @@ export default function TourPageClient({ tour }: { tour: Tour }) {
     </div>
   )
 }
+
+// ===== Textos por idioma (locales/*/components/tour-page-client.ts) =====
+type Messages = typeof messagesEs
+const MESSAGES: Record<Locale, Messages> = { es: messagesEs, en: messagesEn }

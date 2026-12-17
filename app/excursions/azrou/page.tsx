@@ -2,6 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useLocale, fmt, type Locale } from "@/lib/i18n"
+import { es as messagesEs } from "@/locales/es/pages/excursions/azrou"
+import { en as messagesEn } from "@/locales/en/pages/excursions/azrou"
 
 // ===== ICONOS SVG =====
 const Icon = {
@@ -163,6 +166,9 @@ const Icon = {
 };
 
 export default function AzroPage() {
+  const __locale = useLocale()
+  const msg = MESSAGES[__locale]
+
   return (
     <main className="bg-white text-gray-900 antialiased">
 
@@ -170,7 +176,7 @@ export default function AzroPage() {
       <section className="relative h-screen overflow-hidden">
         <Image
           src="/excursion/azrou/azrou.webp"
-          alt="Bosque de Azrou"
+          alt={msg.alt1}
           fill
           priority
           className="object-cover"
@@ -183,33 +189,28 @@ export default function AzroPage() {
 
             <span className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 px-4 py-2 text-sm font-medium text-white">
               <Icon.Tree className="w-4 h-4 text-orange-400" />
-              Medio Atlas · Marruecos
-            </span>
+              {msg.span1}</span>
 
             <h1 className="mt-6 text-5xl md:text-7xl font-extrabold text-white tracking-tight leading-[1.05]">
-              Bosque de <span className="bg-gradient-to-r from-orange-400 to-amber-300 bg-clip-text text-transparent">Azrou</span>
+              {msg.h11}{" "}<span className="bg-gradient-to-r from-orange-400 to-amber-300 bg-clip-text text-transparent">{msg.span2}</span>
             </h1>
 
             <p className="mt-6 max-w-2xl text-lg md:text-xl text-gray-200 leading-relaxed">
-              Descubre el famoso bosque de cedros de Azrou,
-              hogar de los monos de Berbería y paisajes naturales únicos en el Medio Atlas.
-            </p>
+              {msg.p1}</p>
 
             <div className="mt-10 flex gap-4 flex-wrap">
               <Link
                 href="/contacto"
                 className="group inline-flex items-center gap-2 rounded-full bg-orange-500 px-8 py-4 font-semibold text-white shadow-lg shadow-orange-500/30 hover:bg-orange-600 hover:shadow-orange-500/50 transition"
               >
-                Reservar Ahora
-                <Icon.ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
+                {msg.link1}<Icon.ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
               </Link>
 
               <Link
                 href="/excursions"
                 className="rounded-full border border-white/40 backdrop-blur-sm px-8 py-4 font-semibold text-white hover:bg-white hover:text-black transition"
               >
-                Ver excursiones
-              </Link>
+                {msg.link2}</Link>
             </div>
 
           </div>
@@ -221,10 +222,10 @@ export default function AzroPage() {
         <div className="mx-auto max-w-7xl px-6 grid grid-cols-2 md:grid-cols-4 gap-6">
 
           {[
-            { t: "1 Día", s: "Duración", icon: Icon.Clock },
-            { t: "8:00", s: "Salida", icon: Icon.Clock },
-            { t: "Ifrane", s: "Cerca de destino", icon: Icon.MapPin },
-            { t: "4.8", s: "Valoración", icon: Icon.Award },
+            { t: msg.t1, s: msg.s1, icon: Icon.Clock },
+            { t: "8:00", s: msg.s2, icon: Icon.Clock },
+            { t: msg.t2, s: msg.s3, icon: Icon.MapPin },
+            { t: "4.8", s: msg.s4, icon: Icon.Award },
           ].map((i) => (
             <div key={i.t} className="group relative rounded-2xl bg-white border border-gray-100 p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
               <div className="w-12 h-12 rounded-xl bg-orange-50 flex items-center justify-center mb-4 group-hover:bg-orange-500 transition">
@@ -243,26 +244,22 @@ export default function AzroPage() {
         <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-2 gap-14 items-center">
 
           <div>
-            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">Sobre el destino</span>
+            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">{msg.span3}</span>
             <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">
-              Descubre el Bosque de Azrou
-            </h2>
+              {msg.h21}</h2>
 
             <p className="mt-6 text-lg text-gray-600 leading-8">
-              Azrou es uno de los lugares naturales más famosos del Medio Atlas,
-              conocido por sus bosques de cedros gigantes y sus monos salvajes.
-            </p>
+              {msg.p2}</p>
 
             <p className="mt-4 text-lg text-gray-600 leading-8">
-              Es un destino perfecto para amantes de la naturaleza, fotografía y aire puro.
-            </p>
+              {msg.p3}</p>
 
             <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
               {[
-                "Transporte ida y vuelta",
-                "Guía local",
-                "Visita al bosque de cedros",
-                "Observación de monos",
+                msg.text1,
+                msg.text2,
+                msg.text3,
+                msg.text4,
               ].map((t) => (
                 <div key={t} className="flex items-center gap-3 bg-white p-3 rounded-xl border border-gray-100">
                   <div className="w-8 h-8 rounded-lg bg-green-50 flex items-center justify-center flex-shrink-0">
@@ -277,7 +274,7 @@ export default function AzroPage() {
           <div className="relative h-[500px] rounded-3xl overflow-hidden shadow-2xl">
             <Image
               src="/excursion/azrou/azrou3.webp"
-              alt="Azrou forest"
+              alt={msg.alt2}
               fill
               className="object-cover"
             />
@@ -291,31 +288,28 @@ export default function AzroPage() {
       <section className="py-24">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center max-w-3xl mx-auto">
-            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">Ecosistema único</span>
-            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">Naturaleza y Vida Salvaje</h2>
+            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">{msg.span4}</span>
+            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">{msg.h22}</h2>
             <p className="mt-6 text-lg text-gray-600 leading-8">
-              El bosque de Azrou alberga uno de los ecosistemas más ricos del Medio Atlas. 
-              Los majestuosos cedros atlánticos, algunos con más de 800 años, conviven con 
-              los famosos monos magots, creando un espectáculo natural único.
-            </p>
+              {msg.p4}</p>
           </div>
 
           <div className="mt-16 grid md:grid-cols-3 gap-8">
             {[
               {
                 icon: Icon.Tree,
-                title: "Cedros Milenarios",
-                text: "Los cedros del Atlas (Cedrus atlantica) son los gigantes del bosque, con ejemplares de más de 800 años y alturas superiores a 40 metros. Son símbolo de resistencia y longevidad.",
+                title: msg.title1,
+                text: msg.text5,
               },
               {
                 icon: Icon.Paw,
-                title: "Monos Magots",
-                text: "Los macacos de berbería son los únicos primates que viven en libertad en África del Norte. En Azrou puedes observarlos de cerca mientras se alimentan y juegan entre los árboles.",
+                title: msg.title2,
+                text: msg.text6,
               },
               {
                 icon: Icon.Leaf,
-                title: "Biodiversidad",
-                text: "Además de cedros y monos, el bosque alberga numerosas especies de aves, mamíferos y plantas endémicas. Un paraíso para los amantes de la naturaleza y la fotografía.",
+                title: msg.title3,
+                text: msg.text7,
               },
             ].map((item) => (
               <div key={item.title} className="group relative bg-white border border-gray-100 p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300">
@@ -337,37 +331,29 @@ export default function AzroPage() {
           <div className="relative h-[600px] rounded-3xl overflow-hidden shadow-2xl order-2 lg:order-1">
             <Image
               src="/excursion/azrou/azrou1.webp"
-              alt="Bosque de cedros de Azrou"
+              alt={msg.alt3}
               fill
               className="object-cover"
             />
           </div>
 
           <div className="order-1 lg:order-2">
-            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">Patrimonio natural</span>
+            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">{msg.span5}</span>
             <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">
-              El Bosque de Cedros
-            </h2>
+              {msg.h23}</h2>
 
             <p className="mt-6 text-lg text-gray-600 leading-8">
-              El bosque de cedros de Azrou se extiende por más de 5.000 hectáreas 
-              en el corazón del Medio Atlas. Es uno de los bosques de cedros más 
-              importantes de Marruecos y del mundo.
-            </p>
+              {msg.p5}</p>
 
             <p className="mt-4 text-lg text-gray-600 leading-8">
-              Los senderos bien marcados te permiten adentrarte en este bosque 
-              milenario, respirar aire puro y disfrutar de la tranquilidad de un 
-              entorno natural preservado. En invierno, el bosque se cubre de nieve, 
-              creando un paisaje mágico.
-            </p>
+              {msg.p6}</p>
 
             <div className="mt-8 grid grid-cols-2 gap-4">
               {[
-                { v: "5.000ha", l: "Superficie" },
-                { v: "800+", l: "Años los cedros" },
-                { v: "1.500m", l: "Altitud" },
-                { v: "Todo año", l: "Accesible" },
+                { v: msg.litV1, l: msg.l1 },
+                { v: "800+", l: msg.l2 },
+                { v: msg.litV2, l: msg.l3 },
+                { v: msg.v1, l: msg.l4 },
               ].map((s) => (
                 <div key={s.l} className="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition">
                   <p className="text-2xl font-bold text-orange-500">{s.v}</p>
@@ -393,14 +379,11 @@ export default function AzroPage() {
     <div className="text-center mb-24">
       <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-600 font-semibold uppercase tracking-wider text-xs backdrop-blur-sm">
         <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
-        Experiencia paso a paso
-      </span>
+        {msg.span6}</span>
       <h2 className="mt-6 text-4xl md:text-6xl font-bold tracking-tight bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-600 bg-clip-text text-transparent">
-        Itinerario del Día
-      </h2>
+        {msg.h24}</h2>
       <p className="mt-5 text-lg text-neutral-500 max-w-2xl mx-auto leading-relaxed">
-        Un viaje cuidadosamente diseñado desde Marrakech hasta el corazón del Medio Atlas.
-      </p>
+        {msg.p7}</p>
     </div>
 
     {/* Timeline Container */}
@@ -413,9 +396,9 @@ export default function AzroPage() {
         {[
           { 
             hora: "08:00", 
-            titulo: "Recogida en Marrakech", 
-            desc: "Salida desde tu hotel o riad en vehículo privado con aire acondicionado. Comenzamos el viaje hacia el Medio Atlas atravesando paisajes espectaculares.",
-            duration: "2.5h de trayecto",
+            titulo: msg.titulo1, 
+            desc: msg.desc1,
+            duration: msg.duration1,
             // Icono: Coche / Transporte
             icon: (
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -428,9 +411,9 @@ export default function AzroPage() {
           },
           { 
             hora: "10:30", 
-            titulo: "Parada en Ifrane", 
-            desc: "Visita a la pintoresca ciudad de Ifrane, conocida como 'la Suiza de Marruecos' por su arquitectura europea, sus jardines y su clima fresco.",
-            duration: "1.5h de visita",
+            titulo: msg.titulo2, 
+            desc: msg.desc2,
+            duration: msg.duration2,
             // Icono: Ciudad / Arquitectura
             icon: (
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -444,9 +427,9 @@ export default function AzroPage() {
           },
           { 
             hora: "12:00", 
-            titulo: "Bosque de Cedros de Azrou", 
-            desc: "Entramos en el famoso bosque milenario. Caminata por senderos naturales para admirar los cedros gigantes y respirar el aire puro de la montaña.",
-            duration: "1h de trekking",
+            titulo: msg.titulo3, 
+            desc: msg.desc3,
+            duration: msg.duration3,
             // Icono: Árbol / Naturaleza
             icon: (
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -458,9 +441,9 @@ export default function AzroPage() {
           },
           { 
             hora: "13:00", 
-            titulo: "Observación de Monos Magots", 
-            desc: "Encuentro con los monos de Berbería en su hábitat natural. Una oportunidad única para observar su comportamiento y fotografiarlos en libertad.",
-            duration: "45 min de observación",
+            titulo: msg.titulo4, 
+            desc: msg.desc4,
+            duration: msg.duration4,
             // Icono: Binoculares / Observación
             icon: (
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -474,9 +457,9 @@ export default function AzroPage() {
           },
           { 
             hora: "14:00", 
-            titulo: "Almuerzo Tradicional Bereber", 
-            desc: "Degustación de un auténtico tajine marroquí en un restaurante local con vistas al bosque. Ingredientes frescos, té de menta y ambiente 100% local.",
-            duration: "1h de almuerzo",
+            titulo: msg.titulo5, 
+            desc: msg.desc5,
+            duration: msg.duration5,
             // Icono: Cubiertos / Gastronomía
             icon: (
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -488,9 +471,9 @@ export default function AzroPage() {
           },
           { 
             hora: "15:00", 
-            titulo: "Tiempo Libre y Artesanía", 
-            desc: "Momento para explorar el bosque por tu cuenta, comprar alfombras y artesanía bereber auténtica, o simplemente relajarte en la naturaleza.",
-            duration: "1h de tiempo libre",
+            titulo: msg.titulo6, 
+            desc: msg.desc6,
+            duration: msg.duration6,
             // Icono: Brújula / Exploración
             icon: (
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -501,9 +484,9 @@ export default function AzroPage() {
           },
           { 
             hora: "16:00", 
-            titulo: "Visita a Pueblo Bereber", 
-            desc: "Inmersión cultural en un pueblo tradicional. Conoce la arquitectura de adobe, la vida cotidiana y las costumbres ancestrales de los habitantes del Atlas.",
-            duration: "1h de inmersión",
+            titulo: msg.titulo7, 
+            desc: msg.desc7,
+            duration: msg.duration7,
             // Icono: Puerta / Cultura
             icon: (
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -516,9 +499,9 @@ export default function AzroPage() {
           },
           { 
             hora: "17:00", 
-            titulo: "Regreso a Marrakech", 
-            desc: "Viaje de vuelta con paradas estratégicas en miradores naturales para las últimas fotos del atardecer. Llegada a Marrakech sobre las 20:00.",
-            duration: "3h de regreso",
+            titulo: msg.titulo8, 
+            desc: msg.desc8,
+            duration: msg.duration8,
             // Icono: Atardecer / Luna
             icon: (
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -574,7 +557,7 @@ export default function AzroPage() {
                 <div className="hidden md:flex items-start justify-between gap-4 mb-4">
                   <div>
                     <span className="text-xs font-bold text-orange-500 tracking-widest uppercase mb-1 block">
-                      Paso {String(index + 1).padStart(2, '0')}
+                      {msg.span7}{" "}{String(index + 1).padStart(2, '0')}
                     </span>
                     <h3 className="text-2xl font-bold text-neutral-900 leading-tight group-hover:text-neutral-800 transition-colors">
                       {item.titulo}
@@ -595,7 +578,7 @@ export default function AzroPage() {
                 {index < 7 && (
                   <div className="mt-6 flex items-center gap-2 text-orange-500 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-500">
                     <div className="h-px w-8 bg-orange-300" />
-                    <span className="text-xs font-bold uppercase tracking-wider">Continuar viaje</span>
+                    <span className="text-xs font-bold uppercase tracking-wider">{msg.span8}</span>
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
                     </svg>
@@ -613,8 +596,8 @@ export default function AzroPage() {
       <section className="py-24 bg-gray-50">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center mb-16">
-            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">Detalles</span>
-            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">Qué Incluye la Excursión</h2>
+            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">{msg.span9}</span>
+            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">{msg.h25}</h2>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
@@ -624,17 +607,17 @@ export default function AzroPage() {
                 <div className="w-10 h-10 rounded-xl bg-green-50 flex items-center justify-center">
                   <Icon.Check className="w-5 h-5 text-green-600" />
                 </div>
-                <h3 className="text-2xl font-bold">Incluido</h3>
+                <h3 className="text-2xl font-bold">{msg.h31}</h3>
               </div>
               <ul className="space-y-3">
                 {[
-                  "Transporte ida y vuelta desde Marrakech",
-                  "Guía local profesional en español",
-                  "Almuerzo tradicional marroquí",
-                  "Visita al bosque de cedros",
-                  "Observación de monos magots",
-                  "Parada en Ifrane",
-                  "Seguro de viaje",
+                  msg.text8,
+                  msg.text9,
+                  msg.text10,
+                  msg.text3,
+                  msg.text11,
+                  msg.titulo2,
+                  msg.text12,
                 ].map((t) => (
                   <li key={t} className="flex items-start gap-3">
                     <div className="w-6 h-6 rounded-full bg-green-50 flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -651,15 +634,15 @@ export default function AzroPage() {
                 <div className="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center">
                   <Icon.Alert className="w-5 h-5 text-orange-600" />
                 </div>
-                <h3 className="text-2xl font-bold">No incluido</h3>
+                <h3 className="text-2xl font-bold">{msg.h32}</h3>
               </div>
               <ul className="space-y-3">
                 {[
-                  "Propinas (opcionales)",
-                  "Compras personales y artesanía",
-                  "Bebidas adicionales",
-                  "Entrada a museos o sitios adicionales",
-                  "Actividades opcionales",
+                  msg.text13,
+                  msg.text14,
+                  msg.text15,
+                  msg.text16,
+                  msg.text17,
                 ].map((t) => (
                   <li key={t} className="flex items-start gap-3">
                     <div className="w-6 h-6 rounded-full bg-orange-50 flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -688,27 +671,24 @@ export default function AzroPage() {
     <div className="text-center mb-20">
       <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-500 font-semibold uppercase tracking-wider text-xs">
         <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
-        Preparativos
-      </span>
+        {msg.span10}</span>
       <h2 className="mt-5 text-4xl md:text-6xl font-bold tracking-tight bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-600 bg-clip-text text-transparent">
-        Qué Llevar
-      </h2>
+        {msg.h26}</h2>
       <p className="mt-4 text-neutral-500 max-w-xl mx-auto">
-        Todo lo que necesitas para disfrutar al máximo de la experiencia.
-      </p>
+        {msg.p8}</p>
     </div>
 
     {/* Grid de items */}
     <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
       {[
-        { icon: Icon.Shoe, item: "Calzado cómodo", desc: "Para caminar sin parar" },
-        { icon: Icon.Jacket, item: "Chaqueta ligera", desc: "Las noches refrescan" },
-        { icon: Icon.Camera, item: "Cámara fotográfica", desc: "Captura cada momento" },
-        { icon: Icon.Wallet, item: "Dinero en efectivo", desc: "Para imprevistos" },
-        { icon: Icon.Sun, item: "Gafas de sol", desc: "Protege tu mirada" },
-        { icon: Icon.Droplet, item: "Botella de agua", desc: "Mantente hidratado" },
-        { icon: Icon.Compass, item: "Protector solar", desc: "Cuida tu piel" },
-        { icon: Icon.Sparkles, item: "Ropa cómoda", desc: "Muévete con libertad" },
+        { icon: Icon.Shoe, item: msg.item1, desc: msg.desc9 },
+        { icon: Icon.Jacket, item: msg.item2, desc: msg.desc10 },
+        { icon: Icon.Camera, item: msg.item3, desc: msg.desc11 },
+        { icon: Icon.Wallet, item: msg.item4, desc: msg.desc12 },
+        { icon: Icon.Sun, item: msg.item5, desc: msg.desc13 },
+        { icon: Icon.Droplet, item: msg.item6, desc: msg.desc14 },
+        { icon: Icon.Compass, item: msg.item7, desc: msg.desc15 },
+        { icon: Icon.Sparkles, item: msg.item8, desc: msg.desc16 },
       ].map((item, index) => (
         <div
           key={index}
@@ -739,7 +719,7 @@ export default function AzroPage() {
 
             {/* Flecha decorativa */}
             <div className="mt-4 flex items-center gap-2 text-orange-500 opacity-0 group-hover:opacity-100 translate-x-[-8px] group-hover:translate-x-0 transition-all duration-500">
-              <span className="text-xs font-semibold uppercase tracking-wider">Listo</span>
+              <span className="text-xs font-semibold uppercase tracking-wider">{msg.span11}</span>
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
               </svg>
@@ -754,8 +734,8 @@ export default function AzroPage() {
       <section className="py-24 bg-gray-50">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center mb-16">
-            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">Galería</span>
-            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">Galería de Fotos</h2>
+            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">{msg.span12}</span>
+            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">{msg.h27}</h2>
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -768,7 +748,7 @@ export default function AzroPage() {
               <div key={index} className="group relative h-64 rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500">
                 <Image
                   src={src}
-                  alt={`Azrou ${index + 1}`}
+                  alt={fmt(msg.alt4, index + 1)}
                   fill
                   className="object-cover group-hover:scale-110 transition duration-700"
                 />
@@ -790,35 +770,33 @@ export default function AzroPage() {
     <div className="text-center mb-20">
       <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 backdrop-blur-sm shadow-lg border border-orange-100 mb-6">
         <span className="flex h-2 w-2 rounded-full bg-orange-500 animate-pulse"></span>
-        <span className="text-orange-600 font-semibold uppercase tracking-wider text-xs">Testimonios Verificados</span>
+        <span className="text-orange-600 font-semibold uppercase tracking-wider text-xs">{msg.span13}</span>
       </div>
       
       <h2 className="text-5xl md:text-6xl font-bold tracking-tight text-gray-900 mb-6">
-        Lo que dicen nuestros{' '}
+        {msg.h28}{' '}
         <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600">
-          viajeros
-        </span>
+          {msg.span14}</span>
       </h2>
       
       <p className="text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed mb-12">
-        Experiencias reales de personas que han vivido la magia del desierto con nosotros
-      </p>
+        {msg.p9}</p>
       
       {/* Stats Premium */}
       <div className="flex justify-center gap-12 md:gap-20">
         <div className="text-center group">
           <div className="text-5xl font-bold bg-gradient-to-r from-orange-500 to-amber-500 bg-clip-text text-transparent group-hover:scale-110 transition-transform duration-300">2,500+</div>
-          <div className="text-sm text-gray-500 mt-2 font-medium">Viajeros felices</div>
+          <div className="text-sm text-gray-500 mt-2 font-medium">{msg.div1}</div>
         </div>
         <div className="w-px bg-gradient-to-b from-transparent via-gray-300 to-transparent"></div>
         <div className="text-center group">
           <div className="text-5xl font-bold bg-gradient-to-r from-orange-500 to-amber-500 bg-clip-text text-transparent group-hover:scale-110 transition-transform duration-300">4.9/5</div>
-          <div className="text-sm text-gray-500 mt-2 font-medium">Valoración media</div>
+          <div className="text-sm text-gray-500 mt-2 font-medium">{msg.div2}</div>
         </div>
         <div className="w-px bg-gradient-to-b from-transparent via-gray-300 to-transparent"></div>
         <div className="text-center group">
           <div className="text-5xl font-bold bg-gradient-to-r from-orange-500 to-amber-500 bg-clip-text text-transparent group-hover:scale-110 transition-transform duration-300">98%</div>
-          <div className="text-sm text-gray-500 mt-2 font-medium">Recomendaciones</div>
+          <div className="text-sm text-gray-500 mt-2 font-medium">{msg.div3}</div>
         </div>
       </div>
     </div>
@@ -826,57 +804,57 @@ export default function AzroPage() {
 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
   {[
   { 
-    nombre: "Héctor Iglesias", 
-    pais: "España", 
+    nombre: msg.nombre1, 
+    pais: msg.pais1, 
     avatar: "HI",
-    texto: "La ruta por el bosque de cedros de Azrou fue preciosa. Los monos en libertad son muy divertidos y el aire puro de la montaña se nota desde el primer momento. Una excursión muy recomendable.", 
+    texto: msg.texto1, 
     rating: 5,
-    fecha: "Hace 2 semanas",
+    fecha: msg.fecha1,
     destacado: true
   },
   { 
-    nombre: "Alba Herrera", 
-    pais: "España", 
+    nombre: msg.nombre2, 
+    pais: msg.pais1, 
     avatar: "AH",
-    texto: "Visitamos Azrou e Ifrane en un día y fue sorprendente. Parecía un paisaje totalmente distinto, con bosques verdes y un ambiente muy tranquilo. El guía fue muy atento en todo momento.", 
+    texto: msg.texto2, 
     rating: 5,
-    fecha: "Hace 1 mes",
+    fecha: msg.fecha2,
     destacado: false
   },
   { 
-    nombre: "Marcos Peña", 
-    pais: "España", 
+    nombre: msg.nombre3, 
+    pais: msg.pais1, 
     avatar: "MP",
-    texto: "Me encantó Azrou. El bosque de cedros es espectacular y la experiencia de ver a los monos tan cerca fue genial. Perfecto para desconectar de la ciudad y disfrutar de la naturaleza.", 
+    texto: msg.texto3, 
     rating: 5,
-    fecha: "Hace 3 semanas",
+    fecha: msg.fecha3,
     destacado: true
   },
   { 
-    nombre: "Julia Serrano", 
-    pais: "España", 
+    nombre: msg.nombre4, 
+    pais: msg.pais1, 
     avatar: "JS",
-    texto: "Una excursión diferente y muy completa. El pueblo de Azrou tiene mucho encanto, la artesanía local es preciosa y el entorno natural invita a caminar sin prisas.", 
+    texto: msg.texto4, 
     rating: 5,
-    fecha: "Hace 1 semana",
+    fecha: msg.fecha4,
     destacado: false
   },
   { 
-    nombre: "Iván Blanco", 
-    pais: "España", 
+    nombre: msg.nombre5, 
+    pais: msg.pais1, 
     avatar: "IB",
-    texto: "El Atlas Medio nos sorprendió muchísimo. Azrou es ideal para los amantes de la naturaleza, con paisajes verdes, monos en libertad y un ambiente de montaña muy agradable.", 
+    texto: msg.texto5, 
     rating: 5,
-    fecha: "Hace 2 meses",
+    fecha: msg.fecha5,
     destacado: true
   },
   { 
-    nombre: "Rocío Márquez", 
-    pais: "España", 
+    nombre: msg.nombre6, 
+    pais: msg.pais1, 
     avatar: "RM",
-    texto: "Fue una jornada perfecta para viajar en familia. Los niños se lo pasaron en grande viendo a los monos y paseando por el bosque. La organización fue muy buena desde el principio.", 
+    texto: msg.texto6, 
     rating: 5,
-    fecha: "Hace 3 días",
+    fecha: msg.fecha6,
     destacado: false
   }
 ].map((t, index) => (
@@ -895,8 +873,7 @@ export default function AzroPage() {
             <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
               <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
             </svg>
-            Recomendado
-          </span>
+            {msg.span15}</span>
         </div>
       )}
 
@@ -963,10 +940,9 @@ export default function AzroPage() {
 
 {/* CTA Final */}
 <div className="mt-16 text-center">
-  <p className="text-gray-600 mb-6">¿Listo para descubrir Azrou y sus bosques de cedros?</p>
+  <p className="text-gray-600 mb-6">{msg.p10}</p>
   <button className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-green-600 to-emerald-600 text-white font-semibold rounded-full shadow-lg shadow-green-600/30 hover:shadow-xl hover:shadow-green-600/40 hover:-translate-y-1 transition-all duration-300">
-    Reserva tu excursión
-    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    {msg.button1}<svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
     </svg>
   </button>
@@ -978,22 +954,22 @@ export default function AzroPage() {
       <section className="py-24 bg-gray-50">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center mb-16">
-            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">Tarifas</span>
-            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">Precios y Opciones</h2>
+            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">{msg.span16}</span>
+            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">{msg.h29}</h2>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
 
             <div className="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl transition">
-              <h3 className="text-2xl font-bold mb-2">Individual</h3>
-              <p className="text-gray-600 mb-6">Para viajeros solos</p>
+              <h3 className="text-2xl font-bold mb-2">{msg.h33}</h3>
+              <p className="text-gray-600 mb-6">{msg.p11}</p>
               <div className="flex items-baseline gap-1 mb-2">
                 <p className="text-5xl font-bold text-gray-900">50</p>
                 <p className="text-xl text-gray-500">€</p>
               </div>
-              <p className="text-gray-500 mb-6">por persona</p>
+              <p className="text-gray-500 mb-6">{msg.p12}</p>
               <ul className="space-y-2 text-gray-700 mb-8">
-                {["Grupo compartido", "Guía en español", "Almuerzo incluido"].map((l) => (
+                {[msg.text18, msg.text19, msg.text20].map((l) => (
                   <li key={l} className="flex items-center gap-2">
                     <Icon.Check className="w-4 h-4 text-green-600" />
                     <span>{l}</span>
@@ -1001,23 +977,21 @@ export default function AzroPage() {
                 ))}
               </ul>
               <Link href="/contacto" className="block text-center bg-gray-900 text-white py-3 rounded-full font-semibold hover:bg-black transition">
-                Reservar
-              </Link>
+                {msg.link3}</Link>
             </div>
 
             <div className="relative bg-gradient-to-br from-orange-500 to-orange-600 p-8 rounded-3xl shadow-2xl shadow-orange-500/30 md:scale-105">
               <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-white text-orange-600 text-xs font-bold px-4 py-1.5 rounded-full shadow">
-                MÁS POPULAR
-              </div>
-              <h3 className="text-2xl font-bold mb-2 text-white">Pareja</h3>
-              <p className="text-orange-100 mb-6">Para 2 personas</p>
+                {msg.div4}</div>
+              <h3 className="text-2xl font-bold mb-2 text-white">{msg.h34}</h3>
+              <p className="text-orange-100 mb-6">{msg.p13}</p>
               <div className="flex items-baseline gap-1 mb-2">
                 <p className="text-5xl font-bold text-white">90</p>
                 <p className="text-xl text-orange-100">€</p>
               </div>
-              <p className="text-orange-100 mb-6">por pareja</p>
+              <p className="text-orange-100 mb-6">{msg.p14}</p>
               <ul className="space-y-2 text-white mb-8">
-                {["Todo lo del individual", "Ahorra 10€", "Atención personalizada"].map((l) => (
+                {[msg.text21, msg.text22, msg.text23].map((l) => (
                   <li key={l} className="flex items-center gap-2">
                     <Icon.Check className="w-4 h-4 text-white" />
                     <span>{l}</span>
@@ -1025,20 +999,19 @@ export default function AzroPage() {
                 ))}
               </ul>
               <Link href="/contacto" className="block text-center bg-white text-orange-600 py-3 rounded-full font-bold hover:bg-gray-100 transition">
-                Reservar
-              </Link>
+                {msg.link3}</Link>
             </div>
 
             <div className="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl transition">
-              <h3 className="text-2xl font-bold mb-2">Privado</h3>
-              <p className="text-gray-600 mb-6">Tour exclusivo</p>
+              <h3 className="text-2xl font-bold mb-2">{msg.h35}</h3>
+              <p className="text-gray-600 mb-6">{msg.p15}</p>
               <div className="flex items-baseline gap-1 mb-2">
                 <p className="text-5xl font-bold text-gray-900">170</p>
                 <p className="text-xl text-gray-500">€</p>
               </div>
-              <p className="text-gray-500 mb-6">hasta 6 personas</p>
+              <p className="text-gray-500 mb-6">{msg.p16}</p>
               <ul className="space-y-2 text-gray-700 mb-8">
-                {["Vehículo privado", "Horario flexible", "Itinerario personalizable"].map((l) => (
+                {[msg.text24, msg.text25, msg.text26].map((l) => (
                   <li key={l} className="flex items-center gap-2">
                     <Icon.Check className="w-4 h-4 text-green-600" />
                     <span>{l}</span>
@@ -1046,8 +1019,7 @@ export default function AzroPage() {
                 ))}
               </ul>
               <Link href="/contacto" className="block text-center bg-gray-900 text-white py-3 rounded-full font-semibold hover:bg-black transition">
-                Reservar
-              </Link>
+                {msg.link3}</Link>
             </div>
 
           </div>
@@ -1067,27 +1039,24 @@ export default function AzroPage() {
     <div className="text-center mb-20">
       <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-500 font-semibold uppercase tracking-wider text-xs backdrop-blur-sm">
         <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
-        Dudas
-      </span>
+        {msg.span17}</span>
       <h2 className="mt-6 text-4xl md:text-6xl font-bold tracking-tight bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-600 bg-clip-text text-transparent">
-        Preguntas Frecuentes
-      </h2>
+        {msg.h210}</h2>
       <p className="mt-5 text-lg text-neutral-500 max-w-2xl mx-auto leading-relaxed">
-        Resolvemos todas tus dudas para que disfrutes de la experiencia sin preocupaciones.
-      </p>
+        {msg.p17}</p>
     </div>
 
     {/* Lista de FAQs */}
     <div className="space-y-4">
       {[
-        { q: "¿Es difícil la caminata en el bosque?", a: "La caminata es de dificultad fácil a moderada. Los senderos están bien marcados y son accesibles para la mayoría de las personas. Se recomienda calzado cómodo." },
-        { q: "¿Los monos son peligrosos?", a: "Los monos magots son salvajes pero están acostumbrados a los turistas. No son agresivos, pero se recomienda no acercarse demasiado, no tocarlos y no mostrar comida. Disfruta observándolos desde una distancia respetuosa." },
-        { q: "¿Hace frío en Azrou?", a: "Azrou está a 1.500m de altitud, por lo que las temperaturas son más frescas que en Marrakech. En verano es agradable (20-25°C), pero en invierno puede hacer frío (0-10°C). Recomendamos llevar chaqueta." },
-        { q: "¿Puedo ir con niños?", a: "Sí, la excursión es apta para niños. Es una experiencia educativa y divertida para toda la familia. Los niños suelen disfrutar mucho viendo los monos en libertad." },
-        { q: "¿Qué pasa si llueve?", a: "La excursión se realiza incluso con lluvia ligera. El bosque tiene un encanto especial con la lluvia. En caso de condiciones extremas, ofrecemos cambio de fecha o reembolso." },
-        { q: "¿Hay vegetariano en el almuerzo?", a: "Sí, ofrecemos opciones vegetarianas y veganas. Por favor, indícanos tus preferencias alimentarias al reservar." },
-        { q: "¿Cuál es la política de cancelación?", a: "Cancelación gratuita hasta 24 horas antes. Cancelaciones posteriores tienen un cargo del 50%." },
-        { q: "¿Merece la pena visitar Ifrane?", a: "Absolutamente. Ifrane es conocida como 'la Suiza de Marruecos' por su arquitectura europea, sus jardines y su ambiente único. Es una parada muy fotogénica y diferente al resto de Marruecos." },
+        { q: msg.q1, a: msg.a1 },
+        { q: msg.q2, a: msg.a2 },
+        { q: msg.q3, a: msg.a3 },
+        { q: msg.q4, a: msg.a4 },
+        { q: msg.q5, a: msg.a5 },
+        { q: msg.q6, a: msg.a6 },
+        { q: msg.q7, a: msg.a7 },
+        { q: msg.q8, a: msg.a8 },
       ].map((faq, index) => (
         <details
           key={index}
@@ -1140,20 +1109,20 @@ export default function AzroPage() {
       <section className="py-24 bg-gray-50">
         <div className="mx-auto max-w-7xl px-6 text-center">
 
-          <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">Esenciales</span>
-          <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">Lo más destacado</h2>
+          <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">{msg.span18}</span>
+          <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">{msg.h211}</h2>
 
           <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4">
 
             {[
-              { icon: Icon.Tree, title: "Bosque de cedros" },
-              { icon: Icon.Paw, title: "Monos salvajes" },
-              { icon: Icon.Leaf, title: "Naturaleza pura" },
-              { icon: Icon.Wind, title: "Aire fresco" },
-              { icon: Icon.Mountain, title: "Montañas del Atlas" },
-              { icon: Icon.Camera, title: "Fotografía" },
-              { icon: Icon.Eye, title: "Paisajes verdes" },
-              { icon: Icon.Sparkles, title: "Experiencia tranquila" },
+              { icon: Icon.Tree, title: msg.title4 },
+              { icon: Icon.Paw, title: msg.title5 },
+              { icon: Icon.Leaf, title: msg.title6 },
+              { icon: Icon.Wind, title: msg.title7 },
+              { icon: Icon.Mountain, title: msg.title8 },
+              { icon: Icon.Camera, title: msg.title9 },
+              { icon: Icon.Eye, title: msg.title10 },
+              { icon: Icon.Sparkles, title: msg.title11 },
             ].map((item) => (
               <div key={item.title} className="group p-6 bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-lg hover:border-orange-200 hover:-translate-y-1 transition-all duration-300">
                 <div className="w-12 h-12 mx-auto rounded-xl bg-orange-50 flex items-center justify-center mb-3 group-hover:bg-orange-500 transition">
@@ -1181,19 +1150,17 @@ export default function AzroPage() {
         <div className="relative text-center text-white max-w-3xl mx-auto px-6">
 
           <h2 className="text-4xl md:text-6xl font-bold tracking-tight">
-            Reserva tu excursión a <span className="bg-gradient-to-r from-orange-400 to-amber-300 bg-clip-text text-transparent">Azrou</span>
+            {msg.h212}{" "}<span className="bg-gradient-to-r from-orange-400 to-amber-300 bg-clip-text text-transparent">{msg.span2}</span>
           </h2>
 
           <p className="mt-6 text-lg md:text-xl text-gray-200 leading-relaxed">
-            Vive la naturaleza del Medio Atlas como nunca antes.
-          </p>
+            {msg.p18}</p>
 
           <Link
             href="/contacto"
             className="mt-10 inline-flex items-center gap-2 bg-orange-500 px-10 py-5 rounded-full font-bold shadow-lg shadow-orange-500/40 hover:bg-orange-600 hover:shadow-orange-500/60 transition"
           >
-            Reservar ahora
-            <Icon.ArrowRight className="w-5 h-5" />
+            {msg.link4}<Icon.ArrowRight className="w-5 h-5" />
           </Link>
 
         </div>
@@ -1202,3 +1169,7 @@ export default function AzroPage() {
     </main>
   );
 }
+
+// ===== Textos por idioma (locales/*/pages/excursions/azrou.ts) =====
+type Messages = typeof messagesEs
+const MESSAGES: Record<Locale, Messages> = { es: messagesEs, en: messagesEn }

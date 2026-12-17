@@ -1,4 +1,6 @@
-﻿
+"use client"
+
+
 import Link from "next/link"
 import Image from "next/image"
 import {
@@ -11,12 +13,19 @@ import {
   Clock,
 } from "lucide-react"
 
-import { tours, destinos } from "@/lib/tours-data"
+import { useTourData } from "@/lib/use-tour-data"
 import Testimonials from "@/components/testimonials-carousel"
 import { StatsCounter } from "@/components/stats-counter"
 import { HeroSection } from "@/components/hero-section"
+import { useLocale, fmt, type Locale } from "@/lib/i18n"
+import { es as messagesEs } from "@/locales/es/pages/home"
+import { en as messagesEn } from "@/locales/en/pages/home"
 
 export default function HomePage() {
+  const __locale = useLocale()
+  const msg = MESSAGES[__locale]
+
+  const { tours, destinos } = useTourData()
   // Mostrar solo 4 tours y 6 destinos destacados
   const popularTours = tours.slice(0, 4)
   const featuredDestinos = destinos.slice(0, 6)
@@ -32,19 +41,19 @@ export default function HomePage() {
           <div className="flex flex-wrap items-center justify-center gap-6 text-sm font-medium text-muted-foreground md:gap-8">
             <div className="flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 text-[#FF7A00]" />
-              <span>Tours Privados</span>
+              <span>{msg.span1}</span>
             </div>
             <div className="flex items-center gap-2">
               <Shield className="h-4 w-4 text-[#FF7A00]" />
-              <span>Reserva Segura</span>
+              <span>{msg.span2}</span>
             </div>
             <div className="flex items-center gap-2">
               <Star className="h-4 w-4 text-[#FF7A00]" />
-              <span>5 Estrellas</span>
+              <span>{msg.span3}</span>
             </div>
             <div className="flex items-center gap-2">
               <Users className="h-4 w-4 text-[#FF7A00]" />
-              <span>Guías Locales</span>
+              <span>{msg.span4}</span>
             </div>
           </div>
         </div>
@@ -55,29 +64,18 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-7xl items-center gap-16 px-6 lg:grid-cols-2">
           <div>
             <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#FF7A00]">
-              BIENVENIDO A RUTA SIN FILTROS
-            </p>
+              {msg.p1}</p>
             <h2 className="mb-6 text-4xl font-bold leading-tight text-foreground lg:text-5xl">
-              Descubre el alma auténtica de Marruecos
-            </h2>
+              {msg.h21}</h2>
             <p className="mb-6 text-lg leading-relaxed text-muted-foreground">
-              Somos un equipo local amazigh nacido en el corazón del Sahara,
-              apasionado por compartir la verdadera esencia de nuestro país.
-              Creamos experiencias privadas y personalizadas para que vivas
-              Marruecos de una forma única, cómoda y auténtica.
-            </p>
+              {msg.p2}</p>
             <p className="mb-8 text-muted-foreground">
-              Desde las dunas doradas de Merzouga hasta las ciudades imperiales,
-              los pueblos de montaña y la costa atlántica, cada viaje está
-              diseñado para acercarte a la cultura, las tradiciones y los
-              paisajes que hacen de Marruecos un destino inolvidable.
-            </p>
+              {msg.p3}</p>
             <Link
               href="/sobre"
               className="inline-flex items-center gap-2 rounded-full bg-[#FF7A00] px-7 py-3 text-sm font-semibold text-white transition-all duration-300 hover:scale-105 hover:bg-[#E66A00]"
             >
-              Conoce más
-              <ArrowRight className="h-4 w-4" />
+              {msg.link1}<ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
@@ -85,7 +83,7 @@ export default function HomePage() {
             <div className="relative aspect-[4/5] overflow-hidden rounded-[32px] border border-gray-100 shadow-2xl">
               <Image
                 src="/images/baner-img.webp"
-                alt="Equipo local en Marruecos"
+                alt={msg.alt1}
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover"
@@ -94,8 +92,7 @@ export default function HomePage() {
             <div className="absolute -bottom-6 -left-6 rounded-3xl border border-gray-100 bg-white p-6 shadow-xl">
               <p className="text-4xl font-bold text-[#FF7A00]">10+</p>
               <p className="text-sm font-medium text-muted-foreground">
-                Años de experiencia
-              </p>
+                {msg.p4}</p>
             </div>
           </div>
         </div>
@@ -106,11 +103,9 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-6">
           <div className="mb-14 text-center">
             <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#FF7A00]">
-              EXPERIENCIAS
-            </p>
+              {msg.p5}</p>
             <h2 className="text-4xl font-bold text-foreground lg:text-5xl">
-              Tours Populares
-            </h2>
+              {msg.h22}</h2>
           </div>
 
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
@@ -123,7 +118,7 @@ export default function HomePage() {
                 <div className="relative aspect-[4/5] overflow-hidden">
                   <Image
                     src={tour.image}
-                    alt={`Tour: ${tour.title}`}
+                    alt={fmt(msg.alt2, tour.title)}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-110"
@@ -163,8 +158,7 @@ export default function HomePage() {
               href="/tours"
               className="inline-flex items-center gap-2 rounded-full border-2 border-[#FF7A00] px-8 py-3.5 text-sm font-semibold text-[#FF7A00] transition-all duration-300 hover:bg-[#FF7A00] hover:text-white"
             >
-              Ver todos los tours
-              <ArrowRight className="h-4 w-4" />
+              {msg.link2}<ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
@@ -177,7 +171,7 @@ export default function HomePage() {
             <div className="relative aspect-[4/5] overflow-hidden rounded-[36px] shadow-2xl">
               <Image
                 src="/images/why-us.webp"
-                alt="Experiencia de lujo en el Sahara"
+                alt={msg.alt3}
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover"
@@ -186,50 +180,44 @@ export default function HomePage() {
               <div className="absolute bottom-8 left-8 rounded-3xl bg-white/95 p-6 shadow-xl backdrop-blur-md">
                 <p className="text-4xl font-bold text-[#FF7A00]">10+</p>
                 <p className="mt-1 text-sm font-medium text-muted-foreground">
-                  Años creando experiencias
-                </p>
+                  {msg.p6}</p>
               </div>
             </div>
           </div>
 
           <div className="order-1 lg:order-2">
             <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-[#FF7A00]">
-              POR QUÉ ELEGIRNOS
-            </p>
+              {msg.p7}</p>
             <h2 className="mb-6 text-4xl font-bold leading-tight text-foreground lg:text-5xl">
-              Descubre Marruecos con quienes realmente lo conocen
-            </h2>
+              {msg.h23}</h2>
             <p className="mb-8 text-lg leading-8 text-muted-foreground">
-              Somos un equipo local nacido en el desierto de Merzouga.
-              Diseñamos experiencias auténticas para que descubras Marruecos
-              de una forma diferente, segura y totalmente personalizada.
-            </p>
+              {msg.p8}</p>
 
             <div className="grid gap-5 sm:grid-cols-2">
               {[
                 {
-                  title: "Expertos Locales",
-                  desc: "Conocemos cada rincón del país.",
+                  title: msg.title1,
+                  desc: msg.desc1,
                 },
                 {
-                  title: "Tours Privados",
-                  desc: "Viajes hechos completamente a medida.",
+                  title: msg.span1,
+                  desc: msg.desc2,
                 },
                 {
-                  title: "Hoteles Premium",
-                  desc: "Riads y campamentos seleccionados.",
+                  title: msg.title2,
+                  desc: msg.desc3,
                 },
                 {
-                  title: "Soporte 24/7",
-                  desc: "Te acompañamos antes y durante el viaje.",
+                  title: msg.title3,
+                  desc: msg.desc4,
                 },
                 {
-                  title: "Sin Costes Ocultos",
-                  desc: "Precios claros y totalmente transparentes.",
+                  title: msg.title4,
+                  desc: msg.desc5,
                 },
                 {
-                  title: "Experiencias Únicas",
-                  desc: "Mucho más que un simple tour turístico.",
+                  title: msg.title5,
+                  desc: msg.desc6,
                 },
               ].map((item) => (
                 <div
@@ -255,8 +243,7 @@ export default function HomePage() {
               href="/sobre"
               className="mt-10 inline-flex items-center gap-2 rounded-full bg-[#FF7A00] px-8 py-4 font-semibold text-white shadow-lg shadow-orange-500/20 transition-all duration-300 hover:bg-[#E66A00] hover:shadow-orange-500/40"
             >
-              Planifica tu viaje
-              <ArrowRight className="h-5 w-5" />
+              {msg.link3}<ArrowRight className="h-5 w-5" />
             </Link>
           </div>
         </div>
@@ -267,11 +254,9 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-6">
           <div className="mb-14 text-center">
             <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#FF7A00]">
-              DESTINOS
-            </p>
+              {msg.p9}</p>
             <h2 className="text-4xl font-bold text-foreground lg:text-5xl">
-              Explora Marruecos
-            </h2>
+              {msg.h24}</h2>
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -283,7 +268,7 @@ export default function HomePage() {
               >
                 <Image
                   src={dest.image}
-                  alt={`Destino: ${dest.name}`}
+                  alt={fmt(msg.alt4, dest.name)}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-110"
@@ -294,8 +279,7 @@ export default function HomePage() {
                   <div className="mb-2 flex items-center gap-2 text-white/80">
                     <MapPin className="h-4 w-4" />
                     <span className="text-sm font-medium uppercase tracking-wider">
-                      Marruecos
-                    </span>
+                      {msg.span5}</span>
                   </div>
                   <h3 className="mb-3 text-3xl font-bold text-white">
                     {dest.name}
@@ -321,7 +305,7 @@ export default function HomePage() {
       <section className="relative overflow-hidden py-28">
         <Image
          src="/images/hero-desert.webp"
-          alt="Estadísticas de Ruta sin filtros"
+          alt={msg.alt5}
           fill
           sizes="100vw"
           className="object-cover"
@@ -336,7 +320,7 @@ export default function HomePage() {
       <section className="relative overflow-hidden py-32">
         <Image
           src="/images/sahara-sunset.webp"
-          alt="Atardecer en el Sahara"
+          alt={msg.alt6}
           fill
           sizes="100vw"
           className="object-cover"
@@ -345,23 +329,18 @@ export default function HomePage() {
 
         <div className="relative mx-auto max-w-4xl px-6 text-center">
           <p className="mb-4 text-sm font-semibold uppercase tracking-[0.3em] text-[#FF7A00]">
-            Tu aventura empieza aquí
-          </p>
+            {msg.p10}</p>
           <h2 className="mb-6 text-4xl font-bold text-white lg:text-6xl">
-            Descubre Marruecos sin filtros
-          </h2>
+            {msg.h25}</h2>
           <p className="mb-10 text-lg text-white/80">
-            Creamos experiencias privadas e inolvidables para viajeros que
-            buscan algo auténtico.
-          </p>
+            {msg.p11}</p>
 
           <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Link
               href="/contacto"
               className="inline-flex items-center gap-2 rounded-full bg-[#FF7A00] px-8 py-4 text-sm font-semibold text-white shadow-lg shadow-orange-500/30 transition-all duration-300 hover:scale-105 hover:bg-[#E66A00]"
             >
-              Planifica Tu Viaje
-              <ArrowRight className="h-4 w-4" />
+              {msg.link4}<ArrowRight className="h-4 w-4" />
             </Link>
 
             <a
@@ -370,11 +349,15 @@ export default function HomePage() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full border-2 border-white/30 bg-white/10 px-8 py-4 text-sm font-semibold text-white backdrop-blur-md transition-all duration-300 hover:bg-white hover:text-black"
             >
-              WhatsApp
-            </a>
+              {msg.a1}</a>
           </div>
         </div>
       </section>
     </>
   )
 }
+
+
+// ===== Textos por idioma (locales/*/pages/home.ts) =====
+type Messages = typeof messagesEs
+const MESSAGES: Record<Locale, Messages> = { es: messagesEs, en: messagesEn }

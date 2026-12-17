@@ -4,44 +4,15 @@ import { useState, useEffect, useRef } from "react"
 import Link from "next/link"
 import { Mail, MapPin, Send, MessageCircle, ArrowRight, Shield, CheckCircle2, Clock, Users, Map } from "lucide-react"
 import PartnersSection from "@/components/partners-section"
-
-const contactInfo = [
-  {
-    icon: Mail,
-    title: "Correo Electrónico",
-    description: "Respuesta garantizada en menos de 24h.",
-    details: "rutasinfiltros@gmail.com",
-    href: "mailto:rutasinfiltros@gmail.com",
-    color: "from-blue-500 to-cyan-500",
-    isExternal: true,
-  },
-  {
-    icon: MessageCircle,
-    title: "WhatsApp VIP",
-    description: "Atención directa con nuestro equipo local.",
-    details: "+212 682-986-510",
-    href: "https://wa.me/212682986510?text=Hola%20Ruta%20sin%20filtros,%20me%20gustaría%20más%20información",
-    color: "from-green-500 to-emerald-500",
-    isExternal: true,
-  },
-  {
-    icon: MapPin,
-    title: "Base en el Desierto",
-    description: "Visítanos en nuestro campamento base.",
-    details: "Ksar Merzouga, Marruecos",
-    href: "https://maps.google.com/?q=Ksar+Merzouga+Marruecos",
-    color: "from-orange-500 to-amber-500",
-    isExternal: true,
-  },
-]
-
-const stats = [
-  { icon: Users, value: "500+", label: "Viajeros felices" },
-  { icon: Map, value: "50+", label: "Rutas únicas" },
-  { icon: Clock, value: "24/7", label: "Soporte continuo" },
-]
+import { useLocale, fmt, type Locale } from "@/lib/i18n"
+import { es as messagesEs } from "@/locales/es/pages/contacto"
+import { en as messagesEn } from "@/locales/en/pages/contacto"
 
 export default function ContactPage() {
+  const __locale = useLocale()
+  const msg = MESSAGES[__locale]
+  const { stats, contactInfo } = CONTENT[__locale]
+
   const [formProgress, setFormProgress] = useState(0)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSuccess, setIsSuccess] = useState(false)
@@ -88,6 +59,7 @@ export default function ContactPage() {
       subject: formData.get("subject"),
       message: formData.get("message"),
       securityCode: formData.get("securityCode"),
+      locale: __locale,
     }
 
     try {
@@ -103,15 +75,13 @@ if (!contentType.includes("application/json")) {
   const responseText = await response.text()
   console.error("API response:", response.status, responseText.slice(0, 500))
 
-  throw new Error(
-    `Error del servidor (${response.status}). Revisa el terminal de VS Code.`
-  )
+  throw new Error(fmt(msg.serverError, response.status))
 }
 
 const result = await response.json()
 
 if (!response.ok || !result.success) {
-  throw new Error(result.error || "No se pudo enviar el mensaje.")
+  throw new Error(result.error || msg.messageNotSent)
 }
       setIsSuccess(true)
       formRef.current?.reset()
@@ -124,7 +94,7 @@ if (!response.ok || !result.success) {
   setError(
     err instanceof Error
       ? err.message
-      : "Une erreur est survenue. Veuillez réessayer."
+      : msg.text1
   )
 } finally {
       setIsSubmitting(false)
@@ -161,17 +131,14 @@ if (!response.ok || !result.success) {
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-5 py-2 backdrop-blur-md animate-fade-in">
               <span className="h-2 w-2 rounded-full bg-amber-400 animate-pulse" />
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-400">
-                Estamos para ayudarte
-              </p>
+                {msg.p1}</p>
             </div>
             
             <h1 className="mb-6 text-5xl font-bold text-white lg:text-7xl tracking-tight animate-slide-up">
-              Contáctanos
-            </h1>
+              {msg.h11}</h1>
             
             <p className="text-lg text-white/80 lg:text-xl max-w-2xl mx-auto leading-relaxed animate-slide-up-delay">
-              ¿Listo para tu aventura? Escríbenos y diseñaremos el viaje perfecto para ti.
-            </p>
+              {msg.p2}</p>
           </div>
         </div>
       </section>
@@ -205,15 +172,13 @@ if (!response.ok || !result.success) {
             {/* Contact Info */}
             <div className="lg:sticky lg:top-24">
               <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-primary">
-                Hablemos
-              </p>
+                {msg.p3}</p>
               <h2 className="mb-6 text-4xl font-bold text-foreground lg:text-5xl tracking-tight">
-                PÓNGASE EN CONTACTO <br/>
-                <span className="text-primary">CON NUESTRO EQUIPO</span>
+                {msg.h21}{" "}<br/>
+                <span className="text-primary">{msg.span1}</span>
               </h2>
               <p className="mb-10 text-lg leading-relaxed text-muted-foreground">
-                Ya sea que tengas una idea clara de tu itinerario o necesites inspiración, nuestro equipo en Merzouga está listo para escuchar tus ideas.
-              </p>
+                {msg.p4}</p>
 
               <div className="grid gap-5">
                 {contactInfo.map((item, index) => {
@@ -267,33 +232,31 @@ if (!response.ok || !result.success) {
             {/* Form */}
             <div className="relative rounded-3xl border border-border bg-card p-8 shadow-2xl lg:p-12">
               <div className="relative">
-                <h3 className="text-3xl font-bold text-foreground tracking-tight mb-2">Envíanos un mensaje</h3>
-                <p className="text-muted-foreground mb-8">Responderemos en menos de 24 horas.</p>
+                <h3 className="text-3xl font-bold text-foreground tracking-tight mb-2">{msg.h31}</h3>
+                <p className="text-muted-foreground mb-8">{msg.p5}</p>
                 
                 <form ref={formRef} onSubmit={handleSubmit} className="grid gap-6" onChange={updateProgress}>
                   <div className="grid gap-6 sm:grid-cols-2">
                     <div className="group relative">
                       <label htmlFor="name" className="text-sm font-medium text-foreground">
-                        Nombre completo
-                      </label>
+                        {msg.label4}</label>
                       <input
                         id="name"
                         name="name"
                         type="text"
-                        placeholder="Tu nombre"
+                        placeholder={msg.placeholder1}
                         className="mt-2 w-full rounded-xl border border-input bg-background/50 px-4 py-3 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
                         required
                       />
                     </div>
                     <div className="group relative">
                       <label htmlFor="email" className="text-sm font-medium text-foreground">
-                        Correo electrónico
-                      </label>
+                        {msg.label5}</label>
                       <input
                         id="email"
                         name="email"
                         type="email"
-                        placeholder="tu@email.com"
+                        placeholder={msg.emailPlaceholder}
                         className="mt-2 w-full rounded-xl border border-input bg-background/50 px-4 py-3 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
                         required
                       />
@@ -302,13 +265,12 @@ if (!response.ok || !result.success) {
 
                   <div className="group relative">
                     <label htmlFor="subject" className="text-sm font-medium text-foreground">
-                      Asunto / Tipo de viaje
-                    </label>
+                      {msg.label6}</label>
                     <input
                       id="subject"
                       name="subject"
                       type="text"
-                      placeholder="Ej: Experiencia a medida..."
+                      placeholder={msg.placeholder2}
                       className="mt-2 w-full rounded-xl border border-input bg-background/50 px-4 py-3 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
                       required
                     />
@@ -316,13 +278,12 @@ if (!response.ok || !result.success) {
 
                   <div className="group relative">
                     <label htmlFor="message" className="text-sm font-medium text-foreground">
-                      Mensaje
-                    </label>
+                      {msg.label7}</label>
                     <textarea
                       id="message"
                       name="message"
                       rows={5}
-                      placeholder="Cuéntanos sobre tu viaje..."
+                      placeholder={msg.placeholder3}
                       className="mt-2 w-full resize-none rounded-xl border border-input bg-background/50 px-4 py-3 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
                       required
                     />
@@ -334,20 +295,19 @@ if (!response.ok || !result.success) {
                         <Shield className="h-5 w-5" />
                       </div>
                       <div>
-                        <p className="text-sm font-semibold text-foreground">Verificación de seguridad</p>
+                        <p className="text-sm font-semibold text-foreground">{msg.p6}</p>
                       </div>
                     </div>
                     
                     <div className="flex flex-col sm:flex-row items-center gap-4">
                       <div className="px-6 py-3 rounded-xl bg-background border border-border">
                         <span className="select-none text-2xl font-black tracking-[0.3em] text-primary/80 italic">
-                          rutasin
-                        </span>
+                          {msg.span2}</span>
                       </div>
                       <input
                         name="securityCode"
                         type="text"
-                        placeholder="Introduce el código"
+                        placeholder={msg.placeholder4}
                         className="flex-1 w-full rounded-xl border border-input bg-background px-4 py-3 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
                         required
                       />
@@ -368,17 +328,14 @@ if (!response.ok || !result.success) {
                     {isSuccess ? (
                       <>
                         <CheckCircle2 className="h-5 w-5" />
-                        ¡Mensaje Enviado!
-                      </>
+                        {msg.button1}</>
                     ) : isSubmitting ? (
                       <>
                         <div className="h-5 w-5 animate-spin rounded-full border-2 border-primary-foreground border-t-transparent" />
-                        Enviando...
-                      </>
+                        {msg.button2}</>
                     ) : (
                       <>
-                        Enviar Mensaje 
-                        <Send className="h-4 w-4" />
+                        {msg.button3}<Send className="h-4 w-4" />
                       </>
                     )}
                   </button>
@@ -420,3 +377,52 @@ if (!response.ok || !result.success) {
     </>
   )
 }
+
+
+// ===== Textos por idioma (locales/*/pages/contacto.ts) =====
+type Messages = typeof messagesEs
+const MESSAGES: Record<Locale, Messages> = { es: messagesEs, en: messagesEn }
+
+function buildContent(msg: Messages) {
+  
+  const contactInfo = [
+    {
+      icon: Mail,
+      title: msg.title1,
+      description: msg.description1,
+      details: "rutasinfiltros@gmail.com",
+      href: "mailto:rutasinfiltros@gmail.com",
+      color: "from-blue-500 to-cyan-500",
+      isExternal: true,
+    },
+    {
+      icon: MessageCircle,
+      title: msg.title2,
+      description: msg.description2,
+      details: "+212 682-986-510",
+      href: `https://wa.me/212682986510?text=${encodeURIComponent(msg.whatsappText)}`,
+      color: "from-green-500 to-emerald-500",
+      isExternal: true,
+    },
+    {
+      icon: MapPin,
+      title: msg.title3,
+      description: msg.description3,
+      details: msg.details1,
+      href: "https://maps.google.com/?q=Ksar+Merzouga+Marruecos",
+      color: "from-orange-500 to-amber-500",
+      isExternal: true,
+    },
+  ]
+  
+  
+  const stats = [
+    { icon: Users, value: "500+", label: msg.label1 },
+    { icon: Map, value: "50+", label: msg.label2 },
+    { icon: Clock, value: "24/7", label: msg.label3 },
+  ]
+
+  return { contactInfo, stats }
+}
+type Content = ReturnType<typeof buildContent>
+const CONTENT: Record<Locale, Content> = { es: buildContent(MESSAGES.es), en: buildContent(MESSAGES.en) }

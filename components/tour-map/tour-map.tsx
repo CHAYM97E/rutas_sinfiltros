@@ -1,12 +1,13 @@
 "use client"
 
-import { Component, type ReactNode } from "react"
+import { Component, useMemo, type ReactNode } from "react"
 import dynamic from "next/dynamic"
 
 import type { RouteStop } from "@/lib/geo/route"
 import { cn } from "@/lib/utils"
 import { TOUR_MAP_STYLE } from "./map-style"
-import { TOUR_MAP_MESSAGES_ES, type TourMapMessages } from "./messages"
+import { useLocale } from "@/lib/i18n"
+import { localizeStops, TOUR_MAP_MESSAGES, type TourMapMessages } from "./messages"
 
 export interface TourMapProps {
   /** Paradas en orden de viaje (ver `lib/tour-routes.ts`). */
@@ -18,15 +19,16 @@ export interface TourMapProps {
    * (por ejemplo `aspect-square`), porque Leaflet necesita un alto definido.
    */
   className?: string
-  /** Textos de interfaz; por defecto, español. */
+  /** Textos de interfaz; por defecto, los del idioma activo. */
   messages?: TourMapMessages
 }
 
 function MapPlaceholder() {
-  // Hereda fondo y color del contenedor de `TourMap` (según el tema).
+  // Hereda fondo y color del contenedor de `TourMap`.
+  const messages = TOUR_MAP_MESSAGES[useLocale()]
   return (
     <div className="flex h-full w-full items-center justify-center">
-      <span className="text-xs font-semibold opacity-70">{TOUR_MAP_MESSAGES_ES.loading}</span>
+      <span className="text-xs font-semibold opacity-70">{messages.loading}</span>
     </div>
   )
 }
@@ -100,8 +102,12 @@ export function TourMap({
   stops,
   title,
   className,
-  messages = TOUR_MAP_MESSAGES_ES,
+  messages: messagesProp,
 }: TourMapProps) {
+  const locale = useLocale()
+  const messages = messagesProp ?? TOUR_MAP_MESSAGES[locale]
+  // Nombres de las paradas en el idioma activo (mismas coordenadas).
+  const localizedStops = useMemo(() => localizeStops(stops, locale), [stops, locale])
   return (
     // `isolate` + `z-0`: los paneles de Leaflet usan z-index altos; así no
     // pueden quedar por encima del menú fijo ni de los modales del sitio.
@@ -110,9 +116,9 @@ export function TourMap({
       style={{ background: TOUR_MAP_STYLE.background, color: TOUR_MAP_STYLE.labelText }}
     >
       <TourMapErrorBoundary
-        fallback={<StopsFallback stops={stops} messages={messages} />}
+        fallback={<StopsFallback stops={localizedStops} messages={messages} />}
       >
-        <TourMapLeaflet stops={stops} messages={messages} title={title} />
+        <TourMapLeaflet stops={localizedStops} messages={messages} title={title} />
       </TourMapErrorBoundary>
     </div>
   )

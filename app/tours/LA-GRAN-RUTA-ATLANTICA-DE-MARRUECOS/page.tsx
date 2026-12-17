@@ -39,6 +39,10 @@ import { BookingForm } from "@/components/booking-form"
 import { TourFaq } from "@/components/tour-faq"
 import { RouteMap } from "@/components/route-map"
 import { TOUR_ROUTES } from "@/lib/tour-routes"
+import { localizeStopName } from "@/components/tour-map/messages"
+import { useLocale, fmt, type Locale } from "@/lib/i18n"
+import { es as messagesEs } from "@/locales/es/pages/tours/LA-GRAN-RUTA-ATLANTICA-DE-MARRUECOS"
+import { en as messagesEn } from "@/locales/en/pages/tours/LA-GRAN-RUTA-ATLANTICA-DE-MARRUECOS"
 
 /* ══ Mapa real de la ruta (paradas en lib/tour-routes.ts) ══ */
 
@@ -62,219 +66,6 @@ function InfoCell({ icon, label, value }: { icon: ReactNode; label: string; valu
   )
 }
 
-const tour = {
-  title: "Gran Ruta Atlántica",
-  subtitle: "6 días entre medinas, surf y playas salvajes",
-  departure: "Marrakech",
-  arrival: "Agadir",
-  duration: "6 Días / 5 Noches",
-  type: "Privado",
-  heroImage: "/tourpic/costaatlantica.webp",
-  shortDescription:
-    "De la ciudad roja de Marrakech a la costa atlántica: Essaouira, Imsouane, Taghazout y Agadir. Surf, playas salvajes, medinas costeras y gastronomía marinera.",
-  overview:
-    "Este tour de 6 días combina cultura, océano y relax en un recorrido completo por la costa atlántica de Marruecos. Comienza en Marrakech con una visita guiada profesional de la ciudad y continúa hacia Essaouira, Imsouane, Taghazout y Agadir.\n\nEs un viaje diseñado para disfrutar sin prisas: medinas históricas, pueblos de pescadores, surf, playas salvajes, gastronomía local y paisajes costeros espectaculares.\n\nEl tour finaliza en el aeropuerto de Agadir, ideal para conexiones internacionales o continuación del viaje.",
-
-  stats: [
-    { value: "360 km", label: "De ruta costera" },
-    { value: "5", label: "Destinos únicos" },
-    { value: "5", label: "Noches selectas" },
-    { value: "4.9★", label: "Valoración media" },
-  ],
-
-  facts: [
-    { icon: <CalendarDays className="h-4 w-4" />, label: "Disponibilidad", value: "Todo el año" },
-    { icon: <Users className="h-4 w-4" />, label: "Grupo", value: "1 – 16 personas" },
-    { icon: <Languages className="h-4 w-4" />, label: "Idiomas", value: "ES · EN · FR" },
-    { icon: <Car className="h-4 w-4" />, label: "Vehículo", value: "4x4 o minibús con A/C" },
-    { icon: <BedDouble className="h-4 w-4" />, label: "Alojamiento", value: "Hoteles y riads frente al mar" },
-    { icon: <Utensils className="h-4 w-4" />, label: "Comidas", value: "5 desayunos incluidos" },
-    { icon: <Route className="h-4 w-4" />, label: "Distancia", value: "± 360 km" },
-    { icon: <Compass className="h-4 w-4" />, label: "Ritmo", value: "Tranquilo y playero" },
-  ],
-
-  regions: [
-    {
-      icon: <Building2 className="h-4 w-4" />, title: "Marrakech, la Ciudad Roja", days: "Día 1",
-      content: [
-        {
-          day: 1, title: "Llegada a Marrakech + Visita Guiada",
-          description: [
-            "Bienvenida en el aeropuerto de Marrakech-Menara. Tu conductor te recibirá con un cartel personalizado y te llevará al riad seleccionado en el corazón de la medina, con tiempo para hacer el check-in con calma y tomar un té de menta de bienvenida en el patio.",
-            "Por la tarde comienza la visita guiada privada con guía local experto. Empezamos por la plaza Jemaa el-Fna, declarada Patrimonio Inmaterial de la Humanidad, para continuar hacia la Mezquita Koutoubia, cuyo minarete del siglo XII es el icono de la ciudad y modelo de la Giralda sevillana.",
-            "Entramos al Palacio Bahía, joya del arte alauí con sus patios de cedro, mosaicos y jardines, y nos perdemos por los zocos tradicionales: el de los tintoreros, los latoneros, las montañas de especias. Noche libre en Marrakech para cenar en una terraza con vistas a la plaza iluminada.",
-          ],
-          stay: "Riad en Marrakech", km: "Traslado", drive: "20 min", meals: "Desayuno al día siguiente",
-          activities: ["Traslado privado al riad", "Plaza Jemaa el-Fna", "Koutoubia y Palacio Bahía", "Zocos tradicionales"],
-        },
-      ],
-    },
-    {
-      icon: <Waves className="h-4 w-4" />, title: "Costa Atlántica Norte", days: "Días 2 – 3",
-      content: [
-        {
-          day: 2, title: "Marrakech → Essaouira",
-          description: [
-            "Salida por la carretera N8 atravesando paisajes de argán, el árbol endémico de esta región y fuente del famoso aceite cosmético y culinario. Parada en una cooperativa bereber para ver cómo las mujeres extraen el aceite de forma tradicional y probar miel y almendras.",
-            "Llegada a Essaouira, la «ciudad del viento» fundada por los portugueses en el siglo XVIII. Visita a la medina declarada Patrimonio de la UNESCO por su arquitectura militar y su trazado racional. Recorremos la Skala de la Kasbah con sus cañones del siglo XVIII apuntando al Atlántico.",
-            "Tarde en el puerto pesquero, el más importante de Marruecos: cientos de barcos azules descargando sardinas, pulpos y merluza que cenarás esa misma noche en las parrillas del puerto. Tiempo libre en la playa y noche en un riad frente al mar.",
-          ],
-          stay: "Riad en Essaouira", km: "190 km", drive: "3 h", meals: "Desayuno",
-          activities: ["Cooperativa de aceite de argán", "Medina UNESCO", "Skala de la Kasbah", "Puerto pesquero"],
-        },
-        {
-          day: 3, title: "Essaouira → Imsouane",
-          description: [
-            "Mañana libre en Essaouira: puedes perderte por la medina, visitar las galerías de arte (Essaouira es conocida por sus pintores), pasear por la playa o probar el windsurf o kitesurf, ya que los vientos alisios la convierten en una meca mundial de estos deportes.",
-            "A media mañana, salida por la costa hacia Imsouane, un pequeño pueblo de pescadores famoso entre los surfistas de todo el mundo. Sus dos olas, «The Cathedral» (una de las más largas de África, con derechas de hasta 800 m) y «The Bay», atraen a riders de todos los niveles.",
-            "Tarde libre para playa, relax y atardecer sobre el Atlántico. Cena de marisco fresco en alguno de los restaurantes frente al puerto, donde el pescado llega directamente de las barcas. Noche en hotel con vistas al mar.",
-          ],
-          stay: "Hotel frente al mar en Imsouane", km: "85 km", drive: "1 h 15", meals: "Desayuno",
-          activities: ["Medina y galerías de Essaouira", "Olas de Imsouane (800 m)", "Atardecer atlántico", "Marisco fresco"],
-        },
-      ],
-    },
-    {
-      icon: <Anchor className="h-4 w-4" />, title: "Costa Atlántica Sur", days: "Días 4 – 6",
-      content: [
-        {
-          day: 4, title: "Imsouane → Taghazout",
-          description: [
-            "Mañana tranquila en Imsouane con tiempo para un último baño o una clase de surf opcional en «The Bay», la ola ideal para principiantes. Almuerzo libre en el pueblo y salida hacia el sur siguiendo la espectacular carretera costera N1.",
-            "Llegada a Taghazout, antiguo pueblo de pescadores convertido en capital marroquí del surf. Ambiente bohemio, cafés frente al mar, tiendas de surf y una playa perfecta para caminar. Parada en Banana Beach y Devil's Rock, dos rincones fotográficos imprescindibles.",
-            "Tarde libre para playa, surf opcional, un hammam o simplemente leer en alguna terraza frente al océano. Cena en uno de los restaurantes con ambiente chill-out de Taghazout y noche en hotel con piscina y vistas al mar.",
-          ],
-          stay: "Hotel frente al mar en Taghazout", km: "60 km", drive: "1 h", meals: "Desayuno",
-          activities: ["Surf en Imsouane (opcional)", "Banana Beach y Devil's Rock", "Taghazout surfista", "Atardecer chill-out"],
-        },
-        {
-          day: 5, title: "Taghazout → Agadir",
-          description: [
-            "Mañana libre en Taghazout para última sesión de surf, clase de yoga en la playa o paseo por el pueblo. Almuerzo y traslado corto (25 min) hasta Agadir, la capital del sur y la mayor playa urbana de Marruecos: 10 km de arena dorada.",
-            "Tarde para explorar la ciudad: paseo por la moderna Marina con sus yates y restaurantes, el paseo marítimo con palmeras y la colina de la Kasbah (Oufella), reconstruida tras el terremoto de 1960, que ofrece la mejor panorámica de la bahía al atardecer.",
-            "Visita al Souk El Had, uno de los zocos más grandes de África, con más de 6.000 puestos de especias, artesanía, dátiles, aceite de argán y ropa. Noche en hotel frente a la playa de Agadir.",
-          ],
-          stay: "Hotel frente a la playa en Agadir", km: "25 km", drive: "30 min", meals: "Desayuno",
-          activities: ["Surf o yoga en Taghazout", "Marina de Agadir", "Kasbah Oufella al atardecer", "Souk El Had (6.000 puestos)"],
-        },
-        {
-          day: 6, title: "Agadir → Aeropuerto",
-          description: [
-            "Desayuno en el hotel con tranquilidad. Según el horario de tu vuelo, puedes aprovechar para un último paseo por la playa, una visita al museo amazigh (bereber) de Agadir o un hammam relajante antes del viaje.",
-            "A la hora acordada, recogida privada y traslado al aeropuerto de Agadir-Al Massira (unos 25 minutos del centro). Tu conductor te ayudará con el equipaje y te dejará en la terminal correspondiente.",
-            "Fin de nuestros servicios. ¡Bslama, hasta pronto! Si tu vuelo es tarde, podemos añadir una noche extra en Agadir o una excursión a Paradise Valley, un oasis de pozas turquesas entre montañas a solo una hora.",
-          ],
-          stay: "Fin del viaje", km: "25 km", drive: "Traslado", meals: "Desayuno",
-          activities: ["Último paseo en Agadir", "Traslado privado al aeropuerto", "Opcional: Paradise Valley"],
-        },
-      ],
-    },
-  ],
-
-  experiences: [
-    { title: "Essaouira, la Medina UNESCO", tag: "Patrimonio Mundial", description: "Murallas portuguesas, puerto pesquero y ciudad del viento.", image: "/tours/8/q 1.webp" },
-    { title: "Surf en Imsouane", tag: "Ola larga de África", description: "«The Cathedral» con derechas de hasta 800 metros.", image: "/tours/8/q 2.webp" },
-    { title: "Marrakech imperial", tag: "Ciudad roja", description: "Plaza Jemaa el-Fna, Palacio Bahía y zocos tradicionales.", image: "/tours/8/q 3.webp" },
-    { title: "Taghazout bohemio", tag: "Capital del surf", description: "Cafés frente al mar, Banana Beach y ambiente chill-out.", image: "/tours/8/q 4.webp" },
-  ],
-
-  gallery: [
-    { src: "/tours/8/q 1.webp", alt: "Essaouira" },
-    { src: "/tours/8/q 2.webp", alt: "Imsouane" },
-    { src: "/tours/8/q 3.webp", alt: "Marrakech" },
-    { src: "/tours/8/q 4.webp", alt: "Taghazout" },
-    { src: "/tours/8/q 5.webp", alt: "Agadir" },
-    { src: "/tours/8/q 6.webp", alt: "Costa atlántica" },
-  ],
-
-  included: [
-    "Traslados aeropuerto (Marrakech llegada / Agadir salida)",
-    "Vehículo privado 4x4 o minibús con A/C",
-    "Conductor profesional durante todo el recorrido",
-    "Guía local certificado en Marrakech",
-    "5 noches de alojamiento en hoteles y riads seleccionados",
-    "5 desayunos diarios",
-    "Transporte completo del circuito",
-    "Agua mineral a bordo cada día",
-    "Asistencia 24/7 en español",
-  ],
-  notIncluded: [
-    "Vuelos internacionales",
-    "Almuerzos y cenas",
-    "Bebidas durante las comidas",
-    "Actividades opcionales (surf, kitesurf, hammam)",
-    "Entradas a monumentos si aplican",
-    "Seguro de viaje (recomendado)",
-    "Propinas (opcionales) y gastos personales",
-  ],
-
-  seasons: [
-    { name: "Primavera", months: "Mar – May", note: "Clima ideal, 22-28°C, playa perfecta", stars: 5 },
-    { name: "Verano", months: "Jun – Ago", note: "Playa fresca (brisas), surf excelente", stars: 5 },
-    { name: "Otoño", months: "Sep – Nov", note: "Mejor temporada de surf", stars: 5 },
-    { name: "Invierno", months: "Dic – Feb", note: "Suave, 18-22°C, ideal para cultura", stars: 4 },
-  ],
-
-  packing: [
-    "Ropa ligera de verano y bañador",
-    "Chaqueta fina para las noches de Essaouira (viento)",
-    "Calzado cómodo para medinas y playa",
-    "Protector solar alto, gafas y sombrero",
-    "Cámara y batería externa",
-    "Si surfeas: licencia federativa recomendada",
-  ],
-
-  tips: [
-    { title: "Moneda", text: "Dirham marroquí (MAD). Cambia en oficinas oficiales; tarjetas aceptadas en hoteles." },
-    { title: "Viento en Essaouira", text: "Los alisios son constantes: lleva chaqueta fina incluso en verano." },
-    { title: "Surf", text: "Alquiler de tablas y clases disponibles en Imsouane y Taghazout." },
-    { title: "Electricidad", text: "Enchufes tipo C/E, 220 V · GMT+1." },
-    { title: "Marisco", text: "Prueba las sardinas, el pulpo y la «pastilla» de marisco en Essaouira." },
-  ],
-
-  reviews: [
-    { name: "María y Javier", country: "España", trip: "Pareja", date: "Mayo 2026", rating: 5, text: "Combinación perfecta: Marrakech nos enamoró y la costa atlántica nos relajó. Essaouira al atardecer, inolvidable." },
-    { name: "Tom & Emma", country: "Reino Unido", trip: "Amigos", date: "Abril 2026", rating: 5, text: "Surfeamos en Imsouane y Taghazout. La ola de Cathedral es brutal. Hoteles frente al mar, perfectos." },
-    { name: "Familia Dubois", country: "Francia", trip: "Familia", date: "Marzo 2026", rating: 5, text: "Viajamos con dos niños y fue ideal: playas, marisco fresco, sin prisas. El guía de Marrakech, excelente." },
-    { name: "Lucía Fernández", country: "Argentina", trip: "Soltera", date: "Febrero 2026", rating: 5, text: "Essaouira y sus galerías de arte me enamoraron. Taghazout tiene el ambiente más bohemio del mundo." },
-  ],
-
-  faq: [
-    { question: "¿Dónde finaliza el tour?", answer: "El tour finaliza en el aeropuerto de Agadir-Al Massira con traslado privado incluido. Si tu vuelo es al día siguiente, podemos añadir una noche extra." },
-    { question: "¿Es un viaje con mucho desplazamiento?", answer: "No, es un recorrido equilibrado con distancias cortas (máximo 190 km) y muchas paradas para disfrutar del paisaje y las ciudades. Ideal para quienes quieren vivir cada destino sin prisas." },
-    { question: "¿Se puede personalizar el itinerario?", answer: "Sí, el tour es totalmente personalizable: podemos añadir noches en Essaouira, incluir clases de surf, añadir una excursión a Paradise Valley o adaptar el ritmo a tus preferencias." },
-    { question: "¿Es adecuado para familias?", answer: "Sí, es ideal para familias, parejas y grupos. Playas seguras, ciudades tranquilas, gastronomía variada y ritmo relajado. Los niños disfrutan especialmente del puerto de Essaouira y de las clases de surf." },
-    { question: "¿Necesito saber surfear?", answer: "No, las olas de Imsouane («The Bay») y Taghazout son perfectas para principiantes. Hay alquiler de tablas y clases disponibles si quieres probar. Si no surfeas, disfrutas igual de las playas." },
-    { question: "¿Cuál es la mejor época?", answer: "Todo el año es buena. Primavera y otoño son ideales por temperatura y surf; en verano la costa es fresca gracias a las brisas, mucho mejor que Marrakech (que puede superar los 40°C)." },
-  ],
-}
-
-const whatsappUrl = `https://wa.me/212682986510?text=${encodeURIComponent(
-  `Hola, me interesa el "${tour.title} · ${tour.duration}". ¿Me enviáis presupuesto y disponibilidad?`
-)}`
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "TouristTrip",
-  name: `${tour.title} · ${tour.duration}`,
-  description: tour.shortDescription,
-  image: tour.heroImage,
-  touristType: "Tour privado",
-  aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", reviewCount: "47" },
-}
-
-const navLinks = [
-  { href: "#resumen", label: "Resumen" },
-  { href: "#ruta", label: "Ruta" },
-  { href: "#itinerario", label: "Itinerario" },
-  { href: "#experiencias", label: "Experiencias" },
-  { href: "#galeria", label: "Galería" },
-  { href: "#incluido", label: "Incluido" },
-  { href: "#info", label: "Info" },
-  { href: "#opiniones", label: "Opiniones" },
-  { href: "#faq", label: "FAQ" },
-]
-
 function Head({ num, title, sub }: { num: string; title: string; sub?: string }) {
   return (
     <div className="max-w-2xl">
@@ -288,6 +79,10 @@ function Head({ num, title, sub }: { num: string; title: string; sub?: string })
 }
 
 export default function GranRutaAtlanticaClient() {
+  const __locale = useLocale()
+  const msg = MESSAGES[__locale]
+  const { navLinks, jsonLd, tour, whatsappUrl } = CONTENT[__locale]
+
   const [activeSection, setActiveSection] = useState("")
   const [scrollProgress, setScrollProgress] = useState(0)
   const navRef = useRef<HTMLElement>(null)
@@ -321,7 +116,7 @@ export default function GranRutaAtlanticaClient() {
       observer.disconnect()
       window.removeEventListener("scroll", handleScroll)
     }
-  }, [])
+  }, [navLinks])
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault()
@@ -381,8 +176,7 @@ export default function GranRutaAtlanticaClient() {
         <div className="grid items-center gap-14 lg:grid-cols-2">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-emerald-100 bg-emerald-50 px-4 py-1.5 text-xs font-bold text-emerald-700">
-              <Sparkles className="h-3.5 w-3.5" /> Tour privado · Ruta costera
-            </span>
+              <Sparkles className="h-3.5 w-3.5" /> {" "}{msg.span1}</span>
             <h1 className="mt-6 text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
               {tour.title}
               <span className="mt-2 block text-emerald-600">{tour.subtitle}</span>
@@ -392,9 +186,9 @@ export default function GranRutaAtlanticaClient() {
             <div className="mt-8 flex flex-wrap gap-3">
               {[
                 { icon: <CalendarDays className="h-4 w-4" />, label: tour.duration },
-                { icon: <Users className="h-4 w-4" />, label: "Privado · 1-16 pax" },
+                { icon: <Users className="h-4 w-4" />, label: msg.label21 },
                 { icon: <MapPin className="h-4 w-4" />, label: `${tour.departure} → ${tour.arrival}` },
-                { icon: <Route className="h-4 w-4" />, label: "± 360 km" },
+                { icon: <Route className="h-4 w-4" />, label: msg.value8 },
               ].map((c) => (
                 <span key={c.label} className="flex items-center gap-2 rounded-full border border-gray-200 bg-gray-50 px-4 py-2 text-sm font-semibold text-gray-700">
                   <span className="text-emerald-600">{c.icon}</span> {c.label}
@@ -404,12 +198,10 @@ export default function GranRutaAtlanticaClient() {
 
             <div className="mt-9 flex flex-wrap gap-4">
               <a href="#reservar" className="group inline-flex items-center gap-2 rounded-full bg-emerald-600 px-8 py-4 text-sm font-bold text-white shadow-lg shadow-emerald-600/20 transition hover:bg-emerald-700 hover:shadow-xl hover:shadow-emerald-600/30">
-                Solicitar presupuesto
-                <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+                {msg.a1}<ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
               </a>
               <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-8 py-4 text-sm font-bold text-gray-800 transition hover:border-emerald-300 hover:text-emerald-700 hover:shadow-lg">
-                <MessageCircle className="h-4 w-4 text-emerald-500" /> WhatsApp
-              </a>
+                <MessageCircle className="h-4 w-4 text-emerald-500" /> {" "}{msg.a2}</a>
             </div>
 
             <div className="mt-9 flex items-center gap-4">
@@ -421,8 +213,7 @@ export default function GranRutaAtlanticaClient() {
                 ))}
               </div>
               <p className="text-sm text-gray-500">
-                <span className="font-bold text-gray-900">4.9★</span> · 47 reseñas verificadas
-              </p>
+                <span className="font-bold text-gray-900">4.9★</span> {" "}{msg.p1}</p>
             </div>
           </div>
 
@@ -437,15 +228,15 @@ export default function GranRutaAtlanticaClient() {
                 ))}
               </div>
               <p className="mt-1.5 text-xl font-extrabold">4.9</p>
-              <p className="text-xs text-gray-500">47 reseñas verificadas</p>
+              <p className="text-xs text-gray-500">{msg.p2}</p>
             </div>
             <div className="absolute -bottom-8 right-6 flex items-center gap-3 rounded-2xl border border-gray-100 bg-white p-4 shadow-xl">
               <span className="flex h-11 w-11 items-center justify-center rounded-full bg-sky-100 text-sky-600">
                 <Anchor className="h-5 w-5" />
               </span>
               <div>
-                <p className="text-sm font-bold">Surf y playas</p>
-                <p className="text-xs text-gray-500">Imsouane y Taghazout</p>
+                <p className="text-sm font-bold">{msg.p3}</p>
+                <p className="text-xs text-gray-500">{msg.p4}</p>
               </div>
             </div>
           </div>
@@ -468,10 +259,10 @@ export default function GranRutaAtlanticaClient() {
       <section className="mx-auto max-w-7xl px-6 py-14">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { icon: <Award className="h-5 w-5" />, title: "Expertos locales", text: "Más de 10 años diseñando viajes por Marruecos." },
-            { icon: <Hotel className="h-5 w-5" />, title: "Hoteles frente al mar", text: "Riads y hoteles seleccionados con encanto." },
-            { icon: <ShieldCheck className="h-5 w-5" />, title: "Viaja tranquilo", text: "Asistencia 24/7 en español y cancelación flexible." },
-            { icon: <Heart className="h-5 w-5" />, title: "Turismo responsable", text: "Apoyamos cooperativas y familias locales." },
+            { icon: <Award className="h-5 w-5" />, title: msg.title20, text: msg.text11 },
+            { icon: <Hotel className="h-5 w-5" />, title: msg.title21, text: msg.text12 },
+            { icon: <ShieldCheck className="h-5 w-5" />, title: msg.title22, text: msg.text13 },
+            { icon: <Heart className="h-5 w-5" />, title: msg.title23, text: msg.text14 },
           ].map((w) => (
             <div key={w.title} className="group flex gap-4 rounded-xl p-4 transition hover:bg-gray-50">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 transition group-hover:scale-110">
@@ -491,7 +282,7 @@ export default function GranRutaAtlanticaClient() {
         <div className="grid gap-16 lg:grid-cols-3">
           <div className="space-y-24 lg:col-span-2">
             <section id="resumen" className="scroll-mt-32">
-              <Head num="01 · Resumen" title="6 días de cultura, océano y surf" />
+              <Head num={msg.num1} title={msg.title24} />
               <div className="mt-6 space-y-4 text-base leading-relaxed text-gray-600">
                 {tour.overview.split("\n\n").map((p, i) => (
                   <p key={i}>{p}</p>
@@ -510,9 +301,9 @@ export default function GranRutaAtlanticaClient() {
             </section>
 
             <section id="ruta" className="scroll-mt-32">
-              <Head num="02 · Ruta" title="360 km de costa atlántica" sub="Mapa ilustrado con las 5 paradas en orden. Toca cualquier parada del panel para verla en Google Maps." />
+              <Head num={msg.num2} title={msg.title25} sub={msg.sub1} />
               <div className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-2 rounded-2xl border border-gray-200 bg-gray-50 p-4">
-                {["Marrakech", "Essaouira", "Imsouane", "Taghazout", "Agadir"].map((stop, i, arr) => (
+                {[msg.departure1, msg.alt1, msg.alt2, msg.alt3, msg.arrival1].map((stop, i, arr) => (
                   <Fragment key={stop}>
                     <span className="text-sm font-bold text-gray-800">{stop}</span>
                     {i < arr.length - 1 && <ArrowRight className="h-3.5 w-3.5 shrink-0 text-emerald-500" />}
@@ -523,25 +314,24 @@ export default function GranRutaAtlanticaClient() {
                 <div className="flex flex-col overflow-hidden rounded-2xl border border-gray-200 shadow-sm lg:col-span-3">
                   <div className="flex items-center justify-between border-b border-gray-100 px-5 py-3">
                     <p className="flex items-center gap-2 text-sm font-bold">
-                      <MapPin className="h-4 w-4 text-emerald-600" /> Mapa de la ruta
-                    </p>
-                    <span className="text-xs text-gray-400">Pasa el cursor por los números</span>
+                      <MapPin className="h-4 w-4 text-emerald-600" /> {" "}{msg.p5}</p>
+                    <span className="text-xs text-gray-400">{msg.span2}</span>
                   </div>
                   <div className="flex-1 bg-white p-6">
                     <RouteMap stops={MAP_STOPS} subtitle={tour.subtitle} mapFullUrl={mapFullUrl} />
                   </div>
                   <div className="flex items-center justify-between gap-3 border-t border-gray-100 bg-gray-50 px-5 py-3">
-                    <span className="text-xs text-gray-500">¿Quieres navegar la ruta real?</span>
+                    <span className="text-xs text-gray-500">{msg.span3}</span>
                     <a href={mapFullUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-xs font-bold text-emerald-600 transition hover:text-emerald-700">
-                      Abrir en Google Maps <ExternalLink className="h-3 w-3" />
+                      {msg.a3}{" "}<ExternalLink className="h-3 w-3" />
                     </a>
                   </div>
                 </div>
                 <div className="flex flex-col rounded-2xl border border-gray-200 bg-white shadow-sm lg:col-span-2">
                   <div className="flex items-center justify-between border-b border-gray-100 p-5">
                     <div>
-                      <h3 className="font-bold">5 paradas</h3>
-                      <p className="text-xs text-gray-500">Orden real de la ruta</p>
+                      <h3 className="font-bold">{msg.h31}</h3>
+                      <p className="text-xs text-gray-500">{msg.p6}</p>
                     </div>
                     <span className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
                       <Route className="h-4 w-4" />
@@ -554,7 +344,7 @@ export default function GranRutaAtlanticaClient() {
                           <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-xs font-bold text-emerald-700 transition group-hover:bg-emerald-100">
                             {i + 1}
                           </span>
-                          <span className="flex-1 text-sm font-semibold text-gray-700">{stop}</span>
+                          <span className="flex-1 text-sm font-semibold text-gray-700">{localizeStopName(stop, __locale)}</span>
                           <ArrowUpRight className="h-3.5 w-3.5 text-gray-300 transition group-hover:text-emerald-600" />
                         </a>
                       </li>
@@ -562,15 +352,14 @@ export default function GranRutaAtlanticaClient() {
                   </ol>
                   <div className="border-t border-gray-100 p-4">
                     <a href={mapFullUrl} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-5 py-3 text-xs font-bold uppercase tracking-wider text-emerald-700 transition hover:bg-emerald-600 hover:text-white">
-                      <ExternalLink className="h-3.5 w-3.5" /> Abrir ruta completa
-                    </a>
+                      <ExternalLink className="h-3.5 w-3.5" /> {" "}{msg.a4}</a>
                   </div>
                 </div>
               </div>
             </section>
 
             <section id="itinerario" className="scroll-mt-32">
-              <Head num="03 · Itinerario" title="La crónica completa del viaje" sub="Cada jornada contada al detalle: qué verás, qué harás, dónde comerás y dónde dormirás." />
+              <Head num={msg.num3} title={msg.title26} sub={msg.sub2} />
               <div className="mt-10 space-y-12">
                 {tour.regions.map((region) => (
                   <div key={region.title}>
@@ -586,7 +375,7 @@ export default function GranRutaAtlanticaClient() {
                         <div key={day.day} className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:border-emerald-200 hover:shadow-lg">
                           <div className="flex gap-5 p-6 pb-5">
                             <div className="flex flex-col items-center gap-1">
-                              <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400">Día</span>
+                              <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400">{msg.span4}</span>
                               <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-emerald-600 to-teal-600 text-base font-extrabold text-white shadow-lg shadow-emerald-600/20">
                                 {day.day}
                               </span>
@@ -601,14 +390,14 @@ export default function GranRutaAtlanticaClient() {
                             </div>
                           </div>
                           <div className="grid grid-cols-2 border-t border-gray-100 bg-gray-50 sm:grid-cols-4 sm:divide-x sm:divide-gray-100">
-                            <InfoCell icon={<Car className="h-4 w-4" />} label="Distancia" value={day.km ?? "Día libre"} />
-                            <InfoCell icon={<Clock className="h-4 w-4" />} label="Conducción" value={day.drive ?? "—"} />
-                            <InfoCell icon={<BedDouble className="h-4 w-4" />} label="Noche" value={day.stay} />
-                            <InfoCell icon={<Utensils className="h-4 w-4" />} label="Comidas" value={day.meals} />
+                            <InfoCell icon={<Car className="h-4 w-4" />} label={msg.label11} value={day.km ?? msg.value10} />
+                            <InfoCell icon={<Clock className="h-4 w-4" />} label={msg.label22} value={day.drive ?? "—"} />
+                            <InfoCell icon={<BedDouble className="h-4 w-4" />} label={msg.label23} value={day.stay} />
+                            <InfoCell icon={<Utensils className="h-4 w-4" />} label={msg.label10} value={day.meals} />
                           </div>
                           {day.activities && (
                             <div className="border-t border-gray-100 px-6 py-4">
-                              <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">Hoy vivirás</p>
+                              <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">{msg.p7}</p>
                               <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-1.5">
                                 {day.activities.map((a) => (
                                   <li key={a} className="flex items-center gap-2 text-sm text-gray-600">
@@ -627,7 +416,7 @@ export default function GranRutaAtlanticaClient() {
             </section>
 
             <section id="experiencias" className="scroll-mt-32">
-              <Head num="04 · Experiencias" title="Momentos que no olvidarás" />
+              <Head num={msg.num4} title={msg.title27} />
               <div className="mt-10 grid gap-6 sm:grid-cols-2">
                 {tour.experiences.map((e) => (
                   <article key={e.title} className="group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:shadow-xl hover:-translate-y-1 duration-300">
@@ -647,7 +436,7 @@ export default function GranRutaAtlanticaClient() {
             </section>
 
             <section id="galeria" className="scroll-mt-32">
-              <Head num="05 · Galería" title="Un adelanto de tu viaje" />
+              <Head num={msg.num5} title={msg.title28} />
               <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3">
                 {tour.gallery.map((g) => (
                   <div key={g.src} className="group relative aspect-[4/3] overflow-hidden rounded-2xl">
@@ -660,15 +449,14 @@ export default function GranRutaAtlanticaClient() {
             </section>
 
             <section id="incluido" className="scroll-mt-32">
-              <Head num="06 · Incluido" title="Qué incluye tu viaje" />
+              <Head num={msg.num6} title={msg.title29} />
               <div className="mt-10 grid gap-6 md:grid-cols-5">
                 <div className="rounded-2xl border-2 border-emerald-200 bg-gradient-to-br from-emerald-50 to-teal-50 p-8 md:col-span-3 shadow-lg shadow-emerald-600/5">
                   <h3 className="flex items-center gap-2 text-lg font-bold">
                     <span className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-600 text-white shadow-lg shadow-emerald-600/20">
                       <Check className="h-4 w-4" />
                     </span>
-                    Incluido
-                  </h3>
+                    {msg.label18}</h3>
                   <ul className="mt-6 space-y-3">
                     {tour.included.map((i) => (
                       <li key={i} className="flex items-start gap-3 text-sm text-gray-700">
@@ -682,8 +470,7 @@ export default function GranRutaAtlanticaClient() {
                     <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gray-300 text-gray-700">
                       <X className="h-4 w-4" />
                     </span>
-                    No incluido
-                  </h3>
+                    {msg.h32}</h3>
                   <ul className="mt-6 space-y-3">
                     {tour.notIncluded.map((i) => (
                       <li key={i} className="flex items-start gap-3 text-sm text-gray-500">
@@ -696,13 +483,13 @@ export default function GranRutaAtlanticaClient() {
             </section>
 
             <section id="info" className="scroll-mt-32">
-              <Head num="07 · Info práctica" title="Todo lo que necesitas saber" />
+              <Head num={msg.num7} title={msg.title30} />
               <div className="mt-10 grid gap-6 lg:grid-cols-3">
                 <div className="rounded-2xl border border-gray-200 bg-white p-7 shadow-sm transition hover:shadow-lg">
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-500">
                     <Sun className="h-5 w-5" />
                   </span>
-                  <h3 className="mt-4 font-bold">Mejor época</h3>
+                  <h3 className="mt-4 font-bold">{msg.h33}</h3>
                   <ul className="mt-4 divide-y divide-gray-100">
                     {tour.seasons.map((s) => (
                       <li key={s.name} className="py-3">
@@ -723,7 +510,7 @@ export default function GranRutaAtlanticaClient() {
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
                     <Backpack className="h-5 w-5" />
                   </span>
-                  <h3 className="mt-4 font-bold">Qué llevar</h3>
+                  <h3 className="mt-4 font-bold">{msg.h34}</h3>
                   <ul className="mt-4 space-y-2.5">
                     {tour.packing.map((p) => (
                       <li key={p} className="flex items-start gap-2.5 text-sm text-gray-500">
@@ -736,7 +523,7 @@ export default function GranRutaAtlanticaClient() {
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-50 text-sky-600">
                     <Wallet className="h-5 w-5" />
                   </span>
-                  <h3 className="mt-4 font-bold">Bueno saber</h3>
+                  <h3 className="mt-4 font-bold">{msg.h35}</h3>
                   <ul className="mt-4 space-y-3">
                     {tour.tips.map((t) => (
                       <li key={t.title} className="text-sm text-gray-500">
@@ -749,7 +536,7 @@ export default function GranRutaAtlanticaClient() {
             </section>
 
             <section id="opiniones" className="scroll-mt-32">
-              <Head num="08 · Opiniones" title="Historias de nuestros viajeros" />
+              <Head num={msg.num8} title={msg.title31} />
               <div className="mt-10 grid gap-6 md:grid-cols-2">
                 {tour.reviews.map((r) => (
                   <figure key={r.name} className="rounded-2xl border border-gray-200 bg-white p-7 shadow-sm transition hover:shadow-lg hover:-translate-y-1 duration-300">
@@ -779,7 +566,7 @@ export default function GranRutaAtlanticaClient() {
             </section>
 
             <section id="faq" className="scroll-mt-32">
-              <Head num="09 · FAQ" title="Preguntas frecuentes" />
+              <Head num={msg.num9} title={msg.title32} />
               <div className="mt-10">
                 <TourFaq faq={tour.faq} />
               </div>
@@ -789,17 +576,17 @@ export default function GranRutaAtlanticaClient() {
           <aside className="lg:col-span-1">
             <div id="reservar" className="sticky top-28 scroll-mt-32 overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-xl shadow-gray-200/50">
               <div className="bg-gradient-to-br from-emerald-600 to-teal-600 px-7 py-6 text-center text-white">
-                <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-white/80">Reserva tu viaje</p>
-                <p className="mt-1.5 text-2xl font-extrabold">Presupuesto a medida</p>
-                <p className="mt-1 text-xs text-white/80">Respuesta en &lt; 24 h · Sin compromiso</p>
+                <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-white/80">{msg.p8}</p>
+                <p className="mt-1.5 text-2xl font-extrabold">{msg.p9}</p>
+                <p className="mt-1 text-xs text-white/80">{msg.p10}</p>
               </div>
               <div className="space-y-5 p-7">
                 <div className="space-y-3 rounded-2xl bg-gray-50 p-4">
                   {[
-                    { icon: <Clock className="h-4 w-4" />, label: "Duración", value: tour.duration },
-                    { icon: <MapPin className="h-4 w-4" />, label: "Ruta", value: `${tour.departure} → ${tour.arrival}` },
-                    { icon: <Users className="h-4 w-4" />, label: "Modalidad", value: "Privado · 1-16" },
-                    { icon: <Sparkles className="h-4 w-4" />, label: "Estilo", value: "100% a medida" },
+                    { icon: <Clock className="h-4 w-4" />, label: msg.label24, value: tour.duration },
+                    { icon: <MapPin className="h-4 w-4" />, label: msg.label14, value: `${tour.departure} → ${tour.arrival}` },
+                    { icon: <Users className="h-4 w-4" />, label: msg.label25, value: msg.value11 },
+                    { icon: <Sparkles className="h-4 w-4" />, label: msg.label26, value: msg.value12 },
                   ].map((f) => (
                     <div key={f.label} className="flex items-center justify-between text-sm">
                       <span className="flex items-center gap-2 text-gray-500">
@@ -813,13 +600,12 @@ export default function GranRutaAtlanticaClient() {
                 <BookingForm tourTitle={`${tour.title} · ${tour.duration}`} />
 
                 <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-full bg-emerald-600 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-emerald-700 hover:shadow-lg hover:shadow-emerald-600/20">
-                  <MessageCircle className="h-4 w-4" /> Consultar por WhatsApp
-                </a>
+                  <MessageCircle className="h-4 w-4" /> {" "}{msg.a5}</a>
 
                 <div className="space-y-2.5 border-t border-gray-100 pt-5 text-xs text-gray-500">
-                  <p className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-emerald-600" /> Cancelación gratis hasta 7 días antes</p>
-                  <p className="flex items-center gap-2"><BadgeCheck className="h-4 w-4 text-emerald-600" /> Operador local certificado</p>
-                  <p className="flex items-center gap-2"><Heart className="h-4 w-4 text-emerald-600" /> Turismo responsable y seguro</p>
+                  <p className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-emerald-600" /> {" "}{msg.p11}</p>
+                  <p className="flex items-center gap-2"><BadgeCheck className="h-4 w-4 text-emerald-600" /> {" "}{msg.p12}</p>
+                  <p className="flex items-center gap-2"><Heart className="h-4 w-4 text-emerald-600" /> {" "}{msg.p13}</p>
                 </div>
 
                 <div className="flex items-center justify-between border-t border-gray-100 pt-4 text-xs font-semibold text-gray-500">
@@ -827,8 +613,7 @@ export default function GranRutaAtlanticaClient() {
                     <Phone className="h-3.5 w-3.5" /> +212 682 986 510
                   </a>
                   <a href="mailto:hola@atlasysahara.com" className="flex items-center gap-1.5 transition hover:text-emerald-600">
-                    <Mail className="h-3.5 w-3.5" /> Email
-                  </a>
+                    <Mail className="h-3.5 w-3.5" /> {" "}{msg.a6}</a>
                 </div>
               </div>
             </div>
@@ -839,29 +624,252 @@ export default function GranRutaAtlanticaClient() {
       {/* ═════════ CTA FINAL ═════════ */}
       <section className="bg-gradient-to-br from-emerald-600 via-teal-600 to-emerald-700">
         <div className="mx-auto max-w-4xl px-6 py-24 text-center lg:py-32">
-          <p className="text-xs font-bold uppercase tracking-[0.4em] text-white/70">✦ Tu aventura empieza aquí ✦</p>
+          <p className="text-xs font-bold uppercase tracking-[0.4em] text-white/70">{msg.p14}</p>
           <h2 className="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
-            La costa atlántica te espera.
-          </h2>
+            {msg.h21}</h2>
           <p className="mx-auto mt-6 max-w-xl text-lg text-white/80">
-            Cuéntanos cómo sueñas tu viaje y recibe una propuesta personalizada en menos de 24 horas.
-          </p>
+            {msg.p15}</p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <a href="#reservar" className="group inline-flex items-center gap-2 rounded-full bg-white px-9 py-4 text-sm font-bold text-emerald-700 shadow-xl transition hover:bg-emerald-50 hover:shadow-2xl hover:-translate-y-0.5 duration-300">
-              Diseñar mi viaje
-              <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+              {msg.a7}<ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
             </a>
             <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border-2 border-white/40 px-9 py-4 text-sm font-bold text-white transition hover:bg-white/10 hover:border-white/60 hover:-translate-y-0.5 duration-300">
-              <MessageCircle className="h-4 w-4" /> WhatsApp
-            </a>
+              <MessageCircle className="h-4 w-4" /> {" "}{msg.a2}</a>
           </div>
           <div className="mt-14 flex flex-wrap items-center justify-center gap-8 text-sm text-white/70">
-            <span className="flex items-center gap-2"><Award className="h-4 w-4" /> Operador local certificado</span>
-            <span className="flex items-center gap-2"><Star className="h-4 w-4 fill-amber-300 text-amber-300" /> 4.9/5 · 47 reseñas</span>
-            <span className="flex items-center gap-2"><ShieldCheck className="h-4 w-4" /> Garantía de satisfacción</span>
+            <span className="flex items-center gap-2"><Award className="h-4 w-4" /> {" "}{msg.p12}</span>
+            <span className="flex items-center gap-2"><Star className="h-4 w-4 fill-amber-300 text-amber-300" /> {" "}{msg.span5}</span>
+            <span className="flex items-center gap-2"><ShieldCheck className="h-4 w-4" /> {" "}{msg.span6}</span>
           </div>
         </div>
       </section>
     </div>
   )
 }
+
+// ===== Textos por idioma (locales/*/pages/tours/LA-GRAN-RUTA-ATLANTICA-DE-MARRUECOS.ts) =====
+type Messages = typeof messagesEs
+const MESSAGES: Record<Locale, Messages> = { es: messagesEs, en: messagesEn }
+
+function buildContent(msg: Messages) {
+  
+  const tour = {
+    title: msg.title1,
+    subtitle: msg.subtitle1,
+    departure: msg.departure1,
+    arrival: msg.arrival1,
+    duration: msg.duration1,
+    type: msg.type1,
+    heroImage: "/tourpic/costaatlantica.webp",
+    shortDescription:
+      msg.shortDescription1,
+    overview:
+      msg.overview1,
+  
+    stats: [
+      { value: msg.value1, label: msg.label1 },
+      { value: "5", label: msg.label2 },
+      { value: "5", label: msg.label3 },
+      { value: "4.9★", label: msg.label4 },
+    ],
+  
+    facts: [
+      { icon: <CalendarDays className="h-4 w-4" />, label: msg.label5, value: msg.value2 },
+      { icon: <Users className="h-4 w-4" />, label: msg.label6, value: msg.value3 },
+      { icon: <Languages className="h-4 w-4" />, label: msg.label7, value: msg.value4 },
+      { icon: <Car className="h-4 w-4" />, label: msg.label8, value: msg.value5 },
+      { icon: <BedDouble className="h-4 w-4" />, label: msg.label9, value: msg.value6 },
+      { icon: <Utensils className="h-4 w-4" />, label: msg.label10, value: msg.value7 },
+      { icon: <Route className="h-4 w-4" />, label: msg.label11, value: msg.value8 },
+      { icon: <Compass className="h-4 w-4" />, label: msg.label12, value: msg.value9 },
+    ],
+  
+    regions: [
+      {
+        icon: <Building2 className="h-4 w-4" />, title: msg.title2, days: msg.days1,
+        content: [
+          {
+            day: 1, title: msg.title3,
+            description: [
+              msg.description1,
+              msg.description2,
+              msg.description3,
+            ],
+            stay: msg.stay1, km: msg.km1, drive: msg.drive1, meals: msg.meals1,
+            activities: [msg.activities1, msg.activities2, msg.activities3, msg.activities4],
+          },
+        ],
+      },
+      {
+        icon: <Waves className="h-4 w-4" />, title: msg.title4, days: msg.days2,
+        content: [
+          {
+            day: 2, title: msg.title5,
+            description: [
+              msg.description4,
+              msg.description5,
+              msg.description6,
+            ],
+            stay: msg.stay2, km: msg.km2, drive: "3 h", meals: msg.meals2,
+            activities: [msg.activities5, msg.activities6, msg.activities7, msg.activities8],
+          },
+          {
+            day: 3, title: msg.title6,
+            description: [
+              msg.description7,
+              msg.description8,
+              msg.description9,
+            ],
+            stay: msg.stay3, km: msg.km3, drive: "1 h 15", meals: msg.meals2,
+            activities: [msg.activities9, msg.activities10, msg.activities11, msg.activities12],
+          },
+        ],
+      },
+      {
+        icon: <Anchor className="h-4 w-4" />, title: msg.title7, days: msg.days3,
+        content: [
+          {
+            day: 4, title: msg.title8,
+            description: [
+              msg.description10,
+              msg.description11,
+              msg.description12,
+            ],
+            stay: msg.stay4, km: msg.km4, drive: "1 h", meals: msg.meals2,
+            activities: [msg.activities13, msg.activities14, msg.activities15, msg.activities16],
+          },
+          {
+            day: 5, title: msg.title9,
+            description: [
+              msg.description13,
+              msg.description14,
+              msg.description15,
+            ],
+            stay: msg.stay5, km: msg.km5, drive: msg.drive2, meals: msg.meals2,
+            activities: [msg.activities17, msg.activities18, msg.activities19, msg.activities20],
+          },
+          {
+            day: 6, title: msg.title10,
+            description: [
+              msg.description16,
+              msg.description17,
+              msg.description18,
+            ],
+            stay: msg.stay6, km: msg.km5, drive: msg.km1, meals: msg.meals2,
+            activities: [msg.activities21, msg.activities22, msg.activities23],
+          },
+        ],
+      },
+    ],
+  
+    experiences: [
+      { title: msg.title11, tag: msg.tag1, description: msg.description19, image: "/tours/8/q 1.webp" },
+      { title: msg.title12, tag: msg.tag2, description: msg.description20, image: "/tours/8/q 2.webp" },
+      { title: msg.title13, tag: msg.tag3, description: msg.description21, image: "/tours/8/q 3.webp" },
+      { title: msg.title14, tag: msg.tag4, description: msg.description22, image: "/tours/8/q 4.webp" },
+    ],
+  
+    gallery: [
+      { src: "/tours/8/q 1.webp", alt: msg.alt1 },
+      { src: "/tours/8/q 2.webp", alt: msg.alt2 },
+      { src: "/tours/8/q 3.webp", alt: msg.departure1 },
+      { src: "/tours/8/q 4.webp", alt: msg.alt3 },
+      { src: "/tours/8/q 5.webp", alt: msg.arrival1 },
+      { src: "/tours/8/q 6.webp", alt: msg.alt4 },
+    ],
+  
+    included: [
+      msg.included1,
+      msg.included2,
+      msg.included3,
+      msg.included4,
+      msg.included5,
+      msg.included6,
+      msg.included7,
+      msg.included8,
+      msg.included9,
+    ],
+    notIncluded: [
+      msg.notIncluded1,
+      msg.notIncluded2,
+      msg.notIncluded3,
+      msg.notIncluded4,
+      msg.notIncluded5,
+      msg.notIncluded6,
+      msg.notIncluded7,
+    ],
+  
+    seasons: [
+      { name: msg.litName1, months: msg.months1, note: msg.note1, stars: 5 },
+      { name: msg.litName2, months: msg.months2, note: msg.note2, stars: 5 },
+      { name: msg.litName3, months: msg.months3, note: msg.note3, stars: 5 },
+      { name: msg.litName4, months: msg.months4, note: msg.note4, stars: 4 },
+    ],
+  
+    packing: [
+      msg.packing1,
+      msg.packing2,
+      msg.packing3,
+      msg.packing4,
+      msg.packing5,
+      msg.packing6,
+    ],
+  
+    tips: [
+      { title: msg.title15, text: msg.text1 },
+      { title: msg.title16, text: msg.text2 },
+      { title: msg.title17, text: msg.text3 },
+      { title: msg.title18, text: msg.text4 },
+      { title: msg.title19, text: msg.text5 },
+    ],
+  
+    reviews: [
+      { name: msg.litName5, country: msg.country1, trip: msg.trip1, date: msg.date1, rating: 5, text: msg.text6 },
+      { name: "Tom & Emma", country: msg.country2, trip: msg.trip2, date: msg.date2, rating: 5, text: msg.text7 },
+      { name: msg.litName6, country: msg.country3, trip: msg.trip3, date: msg.date3, rating: 5, text: msg.text8 },
+      { name: "Lucía Fernández", country: msg.country4, trip: msg.trip4, date: msg.date4, rating: 5, text: msg.text9 },
+    ],
+  
+    faq: [
+      { question: msg.question1, answer: msg.answer1 },
+      { question: msg.question2, answer: msg.answer2 },
+      { question: msg.question3, answer: msg.answer3 },
+      { question: msg.question4, answer: msg.answer4 },
+      { question: msg.question5, answer: msg.answer5 },
+      { question: msg.question6, answer: msg.answer6 },
+    ],
+  }
+  
+  
+  const whatsappUrl = `https://wa.me/212682986510?text=${encodeURIComponent(
+    fmt(msg.text10, tour.title, tour.duration)
+  )}`
+  
+  
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "TouristTrip",
+    name: `${tour.title} · ${tour.duration}`,
+    description: tour.shortDescription,
+    image: tour.heroImage,
+    touristType: msg.touristType1,
+    aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", reviewCount: "47" },
+  }
+  
+  
+  const navLinks = [
+    { href: "#resumen", label: msg.label13 },
+    { href: "#ruta", label: msg.label14 },
+    { href: "#itinerario", label: msg.label15 },
+    { href: "#experiencias", label: msg.label16 },
+    { href: "#galeria", label: msg.label17 },
+    { href: "#incluido", label: msg.label18 },
+    { href: "#info", label: msg.label19 },
+    { href: "#opiniones", label: msg.label20 },
+    { href: "#faq", label: "FAQ" },
+  ]
+
+  return { tour, whatsappUrl, jsonLd, navLinks }
+}
+type Content = ReturnType<typeof buildContent>
+const CONTENT: Record<Locale, Content> = { es: buildContent(MESSAGES.es), en: buildContent(MESSAGES.en) }

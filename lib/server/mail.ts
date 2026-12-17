@@ -9,6 +9,13 @@ const DEFAULT_RECIPIENT = "maroctraveltour@gmail.com"
 /** Remitente de pruebas de Resend; en producción debe ser un dominio verificado. */
 const DEFAULT_FROM = "Ruta Sin Filtros <onboarding@resend.dev>"
 
+import { isLocale, PRERENDER_LOCALE, type Locale } from "@/lib/i18n/config"
+import { es as apiEs } from "@/locales/es/server/api"
+import { en as apiEn } from "@/locales/en/server/api"
+
+export type ApiMessages = typeof apiEs
+const API_MESSAGES: Record<Locale, ApiMessages> = { es: apiEs, en: apiEn }
+
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 /** Límites de longitud para evitar abusos (correos gigantes, payloads enormes). */
@@ -72,4 +79,23 @@ export async function readJsonObject(req: Request): Promise<Record<string, unkno
   } catch {
     return null
   }
+}
+
+/** Idioma del visitante enviado por el formulario (por defecto, español). */
+export function readLocale(value: unknown): Locale {
+  return isLocale(value) ? value : PRERENDER_LOCALE
+}
+
+/** Textos de las respuestas de error, en el idioma del visitante. */
+export function apiMessages(locale: Locale): ApiMessages {
+  return API_MESSAGES[locale]
+}
+
+/**
+ * Idioma de los correos internos que recibe la agencia. Por defecto, español;
+ * se puede cambiar con la variable de entorno `MAIL_LOCALE` (`es` o `en`).
+ */
+export function mailMessages(): ApiMessages {
+  const configured = process.env.MAIL_LOCALE?.trim().toLowerCase()
+  return API_MESSAGES[isLocale(configured) ? configured : PRERENDER_LOCALE]
 }

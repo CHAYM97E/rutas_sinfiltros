@@ -3,43 +3,35 @@
 import { useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { tours } from "@/lib/tours-data"
+import { useTourData } from "@/lib/use-tour-data"
 import { MapPin, Clock, Tag } from "lucide-react"
-
-const departures = [
-  "All",
-  "Marrakech",
-  "Fez",
-  "Tanger",
-  "Casablanca",
-  "Agadir",
-]
-
-const durations = [
-  "All",
-  "3 Días",
-  "4 Días",
-  "5 dias",
-  "5 Días",
-  "15 Días",
-  "6 Días / 5 Noches",
-]
-
-const types = ["All", "Privado"]
+import { useLocale, type Locale } from "@/lib/i18n"
+import { es as messagesEs } from "@/locales/es/components/tours-grid"
+import { en as messagesEn } from "@/locales/en/components/tours-grid"
 
 export function ToursGrid() {
-  const [departure, setDeparture] = useState("All")
-  const [duration, setDuration] = useState("All")
-  const [type, setType] = useState("All")
+  const __locale = useLocale()
+  const msg = MESSAGES[__locale]
+  const { departures, durations, types } = CONTENT[__locale]
+  const { tours } = useTourData()
+
+  // Los filtros guardan la posición de la opción (0 = todas), así siguen
+  // funcionando al cambiar de idioma.
+  const [departureIndex, setDepartureIndex] = useState(0)
+  const [durationIndex, setDurationIndex] = useState(0)
+  const [typeIndex, setTypeIndex] = useState(0)
+  const departure = departures[departureIndex]
+  const duration = durations[durationIndex]
+  const type = types[typeIndex]
 
   const filtered = tours.filter((tour) => {
-    // إذا اختار Privado رجع جميع التورز
-    if (type === "Privado") {
+    // Con "Privado" se muestran todos los tours.
+    if (typeIndex === 1) {
       return true
     }
 
     if (
-      departure !== "All" &&
+      departureIndex !== 0 &&
       tour.departure.toLowerCase().trim() !==
         departure.toLowerCase().trim()
     ) {
@@ -47,7 +39,7 @@ export function ToursGrid() {
     }
 
     if (
-      duration !== "All" &&
+      durationIndex !== 0 &&
       tour.duration.toLowerCase().trim() !==
         duration.toLowerCase().trim()
     ) {
@@ -62,34 +54,33 @@ export function ToursGrid() {
       <div className="mb-10 flex flex-col gap-6 rounded-xl border border-border bg-card p-6 lg:flex-row lg:items-center lg:gap-8">
         <FilterGroup
           icon={<MapPin className="h-4 w-4 text-primary" />}
-          label="Departure"
+          label={msg.label1}
           options={departures}
           value={departure}
-          onChange={setDeparture}
+          onChange={(value) => setDepartureIndex(Math.max(0, departures.indexOf(value)))}
         />
 
         <FilterGroup
           icon={<Clock className="h-4 w-4 text-primary" />}
-          label="Duration"
+          label={msg.label2}
           options={durations}
           value={duration}
-          onChange={setDuration}
+          onChange={(value) => setDurationIndex(Math.max(0, durations.indexOf(value)))}
         />
 
         <FilterGroup
           icon={<Tag className="h-4 w-4 text-primary" />}
-          label="Type"
+          label={msg.label3}
           options={types}
           value={type}
-          onChange={setType}
+          onChange={(value) => setTypeIndex(Math.max(0, types.indexOf(value)))}
         />
       </div>
 
       {filtered.length === 0 ? (
         <div className="py-16 text-center">
           <p className="text-lg text-muted-foreground">
-            No tours match your filters.
-          </p>
+            {msg.p1}</p>
         </div>
       ) : (
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
@@ -121,7 +112,7 @@ export function ToursGrid() {
               <div className="p-6">
                 <div className="mb-2 flex items-center gap-2 text-xs text-muted-foreground">
                   <MapPin className="h-3 w-3" />
-                  Desde {tour.departure}
+                  {msg.div1}{" "}{tour.departure}
                 </div>
 
                 <h3 className="mb-2 text-lg font-semibold text-foreground group-hover:text-primary transition-colors">
@@ -135,8 +126,7 @@ export function ToursGrid() {
                 <div className="flex items-center justify-between border-t border-border pt-4">
                  
                   <span className="text-sm font-medium text-primary">
-                    Ver detalles
-                  </span>
+                    {msg.span1}</span>
                 </div>
               </div>
             </Link>
@@ -187,3 +177,37 @@ function FilterGroup({
     </div>
   )
 }
+
+// ===== Textos por idioma (locales/*/components/tours-grid.ts) =====
+type Messages = typeof messagesEs
+const MESSAGES: Record<Locale, Messages> = { es: messagesEs, en: messagesEn }
+
+function buildContent(msg: Messages) {
+  
+  const departures = [
+    msg.departures1,
+    msg.departures2,
+    msg.departures3,
+    msg.departures4,
+    msg.departures5,
+    msg.departures6,
+  ]
+  
+  
+  const durations = [
+    msg.departures1,
+    msg.durations1,
+    msg.durations2,
+    msg.durations3,
+    msg.durations4,
+    msg.durations5,
+    msg.durations6,
+  ]
+  
+  
+  const types = [msg.departures1, msg.types1]
+
+  return { departures, durations, types }
+}
+type Content = ReturnType<typeof buildContent>
+const CONTENT: Record<Locale, Content> = { es: buildContent(MESSAGES.es), en: buildContent(MESSAGES.en) }

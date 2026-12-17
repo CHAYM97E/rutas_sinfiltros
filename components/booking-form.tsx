@@ -3,8 +3,14 @@
 
 import { useState } from "react"
 import { Send } from "lucide-react"
+import { useLocale, type Locale } from "@/lib/i18n"
+import { es as messagesEs } from "@/locales/es/components/booking-form"
+import { en as messagesEn } from "@/locales/en/components/booking-form"
 
 export function BookingForm({ tourTitle }: { tourTitle: string }) {
+  const __locale = useLocale()
+  const msg = MESSAGES[__locale]
+
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState("")
@@ -25,6 +31,7 @@ export function BookingForm({ tourTitle }: { tourTitle: string }) {
       travelDate: String(formData.get("travelDate") || ""),
       travelers: String(formData.get("travelers") || ""),
       specialRequests: String(formData.get("specialRequests") || ""),
+      locale: __locale,
     }
 
     try {
@@ -37,7 +44,7 @@ export function BookingForm({ tourTitle }: { tourTitle: string }) {
       const result = await response.json()
 
       if (!response.ok || !result.success) {
-        throw new Error(result.error || "No se pudo enviar la reserva.")
+        throw new Error(result.error || msg.bookingNotSent)
       }
 
       setSubmitted(true)
@@ -45,7 +52,7 @@ export function BookingForm({ tourTitle }: { tourTitle: string }) {
       setError(
         err instanceof Error
           ? err.message
-          : "Error al enviar la reserva. Inténtalo de nuevo."
+          : msg.text1
       )
     } finally {
       setLoading(false)
@@ -55,10 +62,9 @@ export function BookingForm({ tourTitle }: { tourTitle: string }) {
   if (submitted) {
     return (
       <div className="rounded-lg bg-primary/10 p-4 text-center">
-        <p className="text-sm font-semibold text-primary">¡Gracias!</p>
+        <p className="text-sm font-semibold text-primary">{msg.p1}</p>
         <p className="mt-1 text-xs text-muted-foreground">
-          Hemos recibido tu solicitud de reserva y te contactaremos pronto.
-        </p>
+          {msg.p2}</p>
       </div>
     )
   }
@@ -68,7 +74,7 @@ export function BookingForm({ tourTitle }: { tourTitle: string }) {
       <input
         name="name"
         type="text"
-        placeholder="Tu nombre"
+        placeholder={msg.placeholder1}
         required
         className="rounded-lg border border-border bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
       />
@@ -76,7 +82,7 @@ export function BookingForm({ tourTitle }: { tourTitle: string }) {
       <input
         name="email"
         type="email"
-        placeholder="Correo electrónico"
+        placeholder={msg.placeholder2}
         required
         className="rounded-lg border border-border bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
       />
@@ -84,7 +90,7 @@ export function BookingForm({ tourTitle }: { tourTitle: string }) {
       <input
         name="phone"
         type="tel"
-        placeholder="Teléfono (opcional)"
+        placeholder={msg.placeholder3}
         className="rounded-lg border border-border bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
       />
 
@@ -103,18 +109,17 @@ export function BookingForm({ tourTitle }: { tourTitle: string }) {
         className="rounded-lg border border-border bg-background px-4 py-3 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
       >
         <option value="" disabled>
-          Número de viajeros
-        </option>
-        <option value="1">1 persona</option>
-        <option value="2">2 personas</option>
-        <option value="3">3 personas</option>
-        <option value="4">4 personas</option>
-        <option value="5+">5+ personas</option>
+          {msg.option1}</option>
+        <option value="1">{msg.option2}</option>
+        <option value="2">{msg.option3}</option>
+        <option value="3">{msg.option4}</option>
+        <option value="4">{msg.option5}</option>
+        <option value="5+">{msg.option6}</option>
       </select>
 
       <textarea
         name="specialRequests"
-        placeholder="Solicitudes especiales o consultas..."
+        placeholder={msg.placeholder4}
         rows={3}
         className="resize-none rounded-lg border border-border bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
       />
@@ -131,8 +136,13 @@ export function BookingForm({ tourTitle }: { tourTitle: string }) {
         className="flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-60"
       >
         <Send className="h-4 w-4" />
-        {loading ? "Enviando..." : "Reserva este tour"}
+        {loading ? msg.text2 : msg.text3}
       </button>
     </form>
   )
 }
+
+
+// ===== Textos por idioma (locales/*/components/booking-form.ts) =====
+type Messages = typeof messagesEs
+const MESSAGES: Record<Locale, Messages> = { es: messagesEs, en: messagesEn }

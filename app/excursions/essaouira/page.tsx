@@ -2,6 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useLocale, fmt, type Locale } from "@/lib/i18n"
+import { es as messagesEs } from "@/locales/es/pages/excursions/essaouira"
+import { en as messagesEn } from "@/locales/en/pages/excursions/essaouira"
 
 // ===== ICONOS SVG =====
 const Icon = {
@@ -165,6 +168,9 @@ const Icon = {
 };
 
 export default function EssaouiraPage() {
+  const __locale = useLocale()
+  const msg = MESSAGES[__locale]
+
   return (
     <main className="bg-white text-gray-900 antialiased">
 
@@ -172,7 +178,7 @@ export default function EssaouiraPage() {
       <section className="relative h-screen overflow-hidden">
         <Image
           src="/excursion/essaouira/essaouira7.webp"
-          alt="Essaouira"
+          alt={msg.alt1}
           fill
           priority
           className="object-cover"
@@ -185,33 +191,28 @@ export default function EssaouiraPage() {
 
             <span className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 px-4 py-2 text-sm font-medium text-white">
               <Icon.Wind className="w-4 h-4 text-blue-400" />
-              Patrimonio UNESCO · La Perla del Atlántico
-            </span>
+              {msg.span1}</span>
 
             <h1 className="mt-6 text-5xl md:text-7xl font-extrabold text-white tracking-tight leading-[1.05]">
-              Essa<span className="bg-gradient-to-r from-blue-400 to-teal-300 bg-clip-text text-transparent">ouira</span>
+              {msg.h11}<span className="bg-gradient-to-r from-blue-400 to-teal-300 bg-clip-text text-transparent">{msg.span2}</span>
             </h1>
 
             <p className="mt-6 max-w-2xl text-lg md:text-xl text-gray-200 leading-relaxed">
-              Explora la antigua Mogador, una ciudad costera fortificada llena de arte, música,
-              murallas históricas frente al océano y un puerto pesquero azul inolvidable.
-            </p>
+              {msg.p1}</p>
 
             <div className="mt-10 flex gap-4 flex-wrap">
               <Link
                 href="/contacto"
                 className="group inline-flex items-center gap-2 rounded-full bg-blue-600 px-8 py-4 font-semibold text-white shadow-lg shadow-blue-600/30 hover:bg-blue-700 hover:shadow-blue-600/50 transition"
               >
-                Reservar Ahora
-                <Icon.ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
+                {msg.link1}<Icon.ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
               </Link>
 
               <Link
                 href="/excursions"
                 className="rounded-full border border-white/40 backdrop-blur-sm px-8 py-4 font-semibold text-white hover:bg-white hover:text-black transition"
               >
-                Ver excursiones
-              </Link>
+                {msg.link2}</Link>
             </div>
 
           </div>
@@ -223,10 +224,10 @@ export default function EssaouiraPage() {
         <div className="mx-auto max-w-7xl px-6 grid grid-cols-2 md:grid-cols-4 gap-6">
 
           {[
-            { t: "1 Día", s: "Duración", icon: Icon.Clock },
-            { t: "08:00", s: "Salida", icon: Icon.Sun },
-            { t: "180km", s: "Desde Marrakech", icon: Icon.MapPin },
-            { t: "4.8", s: "Valoración", icon: Icon.Award },
+            { t: msg.t1, s: msg.s1, icon: Icon.Clock },
+            { t: "08:00", s: msg.s2, icon: Icon.Sun },
+            { t: "180km", s: msg.s3, icon: Icon.MapPin },
+            { t: "4.8", s: msg.s4, icon: Icon.Award },
           ].map((i) => (
             <div key={i.t} className="group relative rounded-2xl bg-white border border-gray-100 p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
               <div className="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center mb-4 group-hover:bg-blue-600 transition">
@@ -245,28 +246,22 @@ export default function EssaouiraPage() {
         <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-2 gap-14 items-center">
 
           <div>
-            <span className="text-blue-600 font-semibold uppercase tracking-wider text-sm">Sobre el destino</span>
+            <span className="text-blue-600 font-semibold uppercase tracking-wider text-sm">{msg.span3}</span>
             <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">
-              Descubre Essaouira
-            </h2>
+              {msg.h21}</h2>
 
             <p className="mt-6 text-lg text-gray-600 leading-8">
-              Essaouira, conocida históricamente como Mogador, es una joya portuaria fortificada
-              en la costa atlántica de Marruecos. Su medina, declarada Patrimonio de la Humanidad por la UNESCO,
-              destaca por sus fachadas blancas y ventanas azules, protegida por imponentes murallas de piedra del siglo XVIII.
-            </p>
+              {msg.p2}</p>
 
             <p className="mt-4 text-lg text-gray-600 leading-8">
-              Famosa por sus vientos alisios que atraen a surfistas de todo el mundo, su vibrante escena cultural de música Gnaoua,
-              y su puerto pesquero tradicional donde se puede saborear el mejor pescado fresco del día.
-            </p>
+              {msg.p3}</p>
 
             <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
               {[
-                "Transporte ida y vuelta",
-                "Paseo por las murallas y puerto",
-                "Almuerzo de pescado fresco",
-                "Tiempo libre en la Medina",
+                msg.text1,
+                msg.text2,
+                msg.text3,
+                msg.text4,
               ].map((t) => (
                 <div key={t} className="flex items-center gap-3 bg-white p-3 rounded-xl border border-gray-100">
                   <div className="w-8 h-8 rounded-lg bg-green-50 flex items-center justify-center flex-shrink-0">
@@ -281,7 +276,7 @@ export default function EssaouiraPage() {
           <div className="relative h-[500px] rounded-3xl overflow-hidden shadow-2xl">
             <Image
               src="/excursion/essaouira/essaouira4.webp"
-              alt="Essaouira panoramic view"
+              alt={msg.alt2}
               fill
               className="object-cover"
             />
@@ -295,29 +290,28 @@ export default function EssaouiraPage() {
       <section className="py-24">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center max-w-3xl mx-auto">
-            <span className="text-blue-600 font-semibold uppercase tracking-wider text-sm">Un lugar legendario</span>
-            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">Historia, Cultura y Mar</h2>
+            <span className="text-blue-600 font-semibold uppercase tracking-wider text-sm">{msg.span4}</span>
+            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">{msg.h22}</h2>
             <p className="mt-6 text-lg text-gray-600 leading-8">
-              Essaouira es un punto de encuentro multicultural donde convergen influencias bereberes, árabes, judías y europeas. Un destino costero lleno de alma e inspiración artesanal.
-            </p>
+              {msg.p4}</p>
           </div>
 
           <div className="mt-16 grid md:grid-cols-3 gap-8">
             {[
               {
                 icon: Icon.Castle,
-                title: "Las Murallas (Skala)",
-                text: "Construidas por arquitectos europeos en el siglo XVIII para proteger la ciudad de los ataques marítimos. Sus cañones de bronce apuntan hoy al océano ofreciendo uno de los atardeceres más bellos de Marruecos.",
+                title: msg.title1,
+                text: msg.text5,
               },
               {
                 icon: Icon.Music,
-                title: "Música Gnaoua",
-                text: "Essaouira es la cuna de la música Gnaoua, un género espiritual que fusiona ritmos africanos con melodías bereberes. El Festival anual atrae a músicos de todo el mundo y las calles resuenan con tambores y guimbardas.",
+                title: msg.title2,
+                text: msg.text6,
               },
               {
                 icon: Icon.Book,
-                title: "Patrimonio UNESCO",
-                text: "Su medina es un modelo excepcional de ciudadela fortificada europea transferida al norte de África. Destaca por el trazado de sus calles rectas, algo inusual en las medinas tradicionales árabes.",
+                title: msg.title3,
+                text: msg.text7,
               },
             ].map((item) => (
               <div key={item.title} className="group relative bg-white border border-gray-100 p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300">
@@ -339,32 +333,29 @@ export default function EssaouiraPage() {
           <div className="relative h-[600px] rounded-3xl overflow-hidden shadow-2xl order-2 lg:order-1">
             <Image
               src="/excursion/essaouira/essaouiray.webp"
-              alt="Experiencia en Essaouira"
+              alt={msg.alt3}
               fill
               className="object-cover"
             />
           </div>
 
           <div className="order-1 lg:order-2">
-            <span className="text-blue-600 font-semibold uppercase tracking-wider text-sm">La Experiencia</span>
+            <span className="text-blue-600 font-semibold uppercase tracking-wider text-sm">{msg.span5}</span>
             <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">
-              Brisa Marina y Calma Atlántica
-            </h2>
+              {msg.h23}</h2>
 
             <p className="mt-6 text-lg text-gray-600 leading-8">
-              A diferencia del bullicio de Marrakech, Essaouira te recibe con un ambiente relajado y bohemio. Pasear por su puerto pesquero entre barcos de madera azul, observar a los artesanos trabajar la madera de tuya y escuchar la música local en sus plazas es una experiencia que despierta los sentidos.
-            </p>
+              {msg.p5}</p>
 
             <p className="mt-4 text-lg text-gray-600 leading-8">
-              En el trayecto desde Marrakech, cruzaremos extensos bosques de argán, donde con un poco de suerte podrás ver a las famosas cabras subidas a las ramas de los árboles.
-            </p>
+              {msg.p6}</p>
 
             <div className="mt-8 grid grid-cols-2 gap-4">
               {[
-                { v: "10h", l: "Duración total" },
-                { v: "180km", l: "Desde Marrakech" },
-                { v: "Medina", l: "Patrimonio UNESCO" },
-                { v: "Todo año", l: "Disponible" },
+                { v: "10h", l: msg.l1 },
+                { v: "180km", l: msg.s3 },
+                { v: msg.v1, l: msg.title3 },
+                { v: msg.v2, l: msg.l2 },
               ].map((s) => (
                 <div key={s.l} className="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition">
                   <p className="text-2xl font-bold text-blue-600">{s.v}</p>
@@ -388,14 +379,11 @@ export default function EssaouiraPage() {
           <div className="text-center mb-24">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-600 font-semibold uppercase tracking-wider text-xs backdrop-blur-sm">
               <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
-              Paso a paso
-            </span>
+              {msg.span6}</span>
             <h2 className="mt-6 text-4xl md:text-6xl font-bold tracking-tight bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-600 bg-clip-text text-transparent">
-              Itinerario del Día
-            </h2>
+              {msg.h24}</h2>
             <p className="mt-5 text-lg text-neutral-500 max-w-2xl mx-auto leading-relaxed">
-              Una excursión completa de un día desde Marrakech hacia la brisa del océano Atlántico.
-            </p>
+              {msg.p7}</p>
           </div>
 
           <div className="relative">
@@ -406,51 +394,51 @@ export default function EssaouiraPage() {
               {[
                 {
                   hora: "08:00",
-                  titulo: "Salida desde Marrakech",
-                  desc: "Te recogemos en tu hotel o riad para poner rumbo oeste hacia la costa atlántica a través de llanuras y paisajes cambiantes.",
-                  duration: "Inicio del viaje",
+                  titulo: msg.titulo1,
+                  desc: msg.desc1,
+                  duration: msg.duration1,
                   icon: <Icon.Bus className="w-10 h-10" />
                 },
                 {
                   hora: "10:00",
-                  titulo: "Bosques de Argán y Cooperativa",
-                  desc: "Hacemos una parada en la ruta para observar los árboles de argán (¡y las cabras!). Visitaremos una cooperativa local de mujeres para ver el proceso tradicional de extracción del aceite.",
-                  duration: "45 min de parada",
+                  titulo: msg.titulo2,
+                  desc: msg.desc2,
+                  duration: msg.duration2,
                   icon: <Icon.Sparkles className="w-10 h-10" />
                 },
                 {
                   hora: "11:30",
-                  titulo: "Llegada y Visita al Puerto",
-                  desc: "Llegamos a Essaouira. Comenzamos explorando el vibrante puerto pesquero, repleto de las icónicas barcas azules y rodeado de gaviotas.",
-                  duration: "45 min de paseo",
+                  titulo: msg.titulo3,
+                  desc: msg.desc3,
+                  duration: msg.duration3,
                   icon: <Icon.Eye className="w-10 h-10" />
                 },
                 {
                   hora: "12:15",
-                  titulo: "Descubriendo la Medina y Murallas",
-                  desc: "Recorremos los monumentales bastiones fortificados de la Skala de la Ville y nos adentramos en las calles encaladas de la Medina.",
-                  duration: "1.5h de recorrido",
+                  titulo: msg.titulo4,
+                  desc: msg.desc4,
+                  duration: msg.duration4,
                   icon: <Icon.Castle className="w-10 h-10" />
                 },
                 {
                   hora: "13:45",
-                  titulo: "Almuerzo marinero tradicional",
-                  desc: "Disfruta de un almuerzo a base de pescado y marisco fresco a la parrilla en los puestos locales del puerto o en un restaurante con encanto.",
-                  duration: "1.5h de almuerzo",
+                  titulo: msg.titulo5,
+                  desc: msg.desc5,
+                  duration: msg.duration5,
                   icon: <Icon.Utensils className="w-10 h-10" />
                 },
                 {
                   hora: "15:15",
-                  titulo: "Tiempo libre y playa",
-                  desc: "Tiempo para relajarse paseando por la extensa playa, comprar artesanía de madera de tuya o tomar un té a la menta en la Plaza Moulay Hassan.",
-                  duration: "2h de tiempo libre",
+                  titulo: msg.titulo6,
+                  desc: msg.desc6,
+                  duration: msg.duration6,
                   icon: <Icon.Camera className="w-10 h-10" />
                 },
                 {
                   hora: "17:15",
-                  titulo: "Regreso a Marrakech",
-                  desc: "Nos despedimos de la costa para emprender el viaje de vuelta, llegando de nuevo a Marrakech por la tarde-noche (aprox. 19:45).",
-                  duration: "2.5h de regreso",
+                  titulo: msg.titulo7,
+                  desc: msg.desc7,
+                  duration: msg.duration7,
                   icon: <Icon.Bus className="w-10 h-10" />
                 },
               ].map((item, index) => (
@@ -488,7 +476,7 @@ export default function EssaouiraPage() {
                       <div className="hidden md:flex items-start justify-between gap-4 mb-4">
                         <div>
                           <span className="text-xs font-bold text-blue-600 tracking-widest uppercase mb-1 block">
-                            Paso {String(index + 1).padStart(2, '0')}
+                            {msg.span7}{" "}{String(index + 1).padStart(2, '0')}
                           </span>
                           <h3 className="text-2xl font-bold text-neutral-900 leading-tight group-hover:text-neutral-800 transition-colors">
                             {item.titulo}
@@ -506,7 +494,7 @@ export default function EssaouiraPage() {
                       {index < 6 && (
                         <div className="mt-6 flex items-center gap-2 text-blue-600 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-500">
                           <div className="h-px w-8 bg-blue-300" />
-                          <span className="text-xs font-bold uppercase tracking-wider">Continuar viaje</span>
+                          <span className="text-xs font-bold uppercase tracking-wider">{msg.span8}</span>
                           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
                           </svg>
@@ -525,8 +513,8 @@ export default function EssaouiraPage() {
       <section className="py-24 bg-gray-50">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center mb-16">
-            <span className="text-blue-600 font-semibold uppercase tracking-wider text-sm">Detalles</span>
-            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">Qué Incluye la Experiencia</h2>
+            <span className="text-blue-600 font-semibold uppercase tracking-wider text-sm">{msg.span9}</span>
+            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">{msg.h25}</h2>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
@@ -536,17 +524,17 @@ export default function EssaouiraPage() {
                 <div className="w-10 h-10 rounded-xl bg-green-50 flex items-center justify-center">
                   <Icon.Check className="w-5 h-5 text-green-600" />
                 </div>
-                <h3 className="text-2xl font-bold">Incluido</h3>
+                <h3 className="text-2xl font-bold">{msg.h31}</h3>
               </div>
               <ul className="space-y-3">
                 {[
-                  "Transporte ida y vuelta desde Marrakech",
-                  "Vehículo privado con aire acondicionado",
-                  "Conductor profesional de habla hispana",
-                  "Parada en los árboles de argán",
-                  "Almuerzo tradicional de pescado fresco",
-                  "Visita libre a la Medina y puerto",
-                  "Seguro de viaje",
+                  msg.text8,
+                  msg.text9,
+                  msg.text10,
+                  msg.text11,
+                  msg.text12,
+                  msg.text13,
+                  msg.text14,
                 ].map((t) => (
                   <li key={t} className="flex items-start gap-3">
                     <div className="w-6 h-6 rounded-full bg-green-50 flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -563,15 +551,15 @@ export default function EssaouiraPage() {
                 <div className="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center">
                   <Icon.Alert className="w-5 h-5 text-blue-600" />
                 </div>
-                <h3 className="text-2xl font-bold">No incluido</h3>
+                <h3 className="text-2xl font-bold">{msg.h32}</h3>
               </div>
               <ul className="space-y-3">
                 {[
-                  "Propinas (opcionales)",
-                  "Bebidas y extras no mencionados",
-                  "Compras personales y recuerdos",
-                  "Guía local titulado (opcional)",
-                  "Actividades acuáticas (Surf / Kitesurf)",
+                  msg.text15,
+                  msg.text16,
+                  msg.text17,
+                  msg.text18,
+                  msg.text19,
                 ].map((t) => (
                   <li key={t} className="flex items-start gap-3">
                     <div className="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -598,26 +586,23 @@ export default function EssaouiraPage() {
           <div className="text-center mb-16">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-600 font-semibold uppercase tracking-wider text-xs">
               <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
-              Preparativos
-            </span>
+              {msg.span10}</span>
             <h2 className="mt-5 text-4xl md:text-6xl font-bold tracking-tight bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-600 bg-clip-text text-transparent">
-              Qué Llevar
-            </h2>
+              {msg.h26}</h2>
             <p className="mt-4 text-neutral-500 max-w-xl mx-auto">
-              Todo lo que necesitas para disfrutar al máximo de la costa atlántica.
-            </p>
+              {msg.p8}</p>
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
             {[
-              { icon: Icon.Shoe, item: "Calzado cómodo" },
-              { icon: Icon.Sun, item: "Gafas de sol" },
-              { icon: Icon.Camera, item: "Cámara fotográfica" },
-              { icon: Icon.Wallet, item: "Dinero en efectivo" },
-              { icon: Icon.Droplet, item: "Protector solar" },
-              { icon: Icon.Jacket, item: "Chaqueta ligera" },
-              { icon: Icon.Sparkles, item: "Gorra o sombrero" },
-              { icon: Icon.Compass, item: "Traje de baño" },
+              { icon: Icon.Shoe, item: msg.item1 },
+              { icon: Icon.Sun, item: msg.item2 },
+              { icon: Icon.Camera, item: msg.item3 },
+              { icon: Icon.Wallet, item: msg.item4 },
+              { icon: Icon.Droplet, item: msg.item5 },
+              { icon: Icon.Jacket, item: msg.item6 },
+              { icon: Icon.Sparkles, item: msg.item7 },
+              { icon: Icon.Compass, item: msg.item8 },
             ].map((item, index) => (
               <div key={index} className="group relative">
                 <div className="absolute -inset-0.5 bg-gradient-to-br from-blue-500/0 via-blue-500/0 to-cyan-500/0 rounded-2xl blur opacity-0 group-hover:opacity-100 transition duration-500 group-hover:duration-300" />
@@ -637,7 +622,7 @@ export default function EssaouiraPage() {
                   </h3>
 
                   <div className="mt-4 flex items-center gap-2 text-blue-600 opacity-0 group-hover:opacity-100 translate-x-[-8px] group-hover:translate-x-0 transition-all duration-500">
-                    <span className="text-xs font-semibold uppercase tracking-wider">Listo</span>
+                    <span className="text-xs font-semibold uppercase tracking-wider">{msg.span11}</span>
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                     </svg>
@@ -653,8 +638,8 @@ export default function EssaouiraPage() {
       <section className="py-24 bg-gray-50">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center mb-16">
-            <span className="text-blue-600 font-semibold uppercase tracking-wider text-sm">Galería</span>
-            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">Galería de Fotos</h2>
+            <span className="text-blue-600 font-semibold uppercase tracking-wider text-sm">{msg.span12}</span>
+            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">{msg.h27}</h2>
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -671,7 +656,7 @@ export default function EssaouiraPage() {
               <div key={index} className="group relative h-64 rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500">
                 <Image
                   src={src}
-                  alt={`Essaouira ${index + 1}`}
+                  alt={fmt(msg.alt4, index + 1)}
                   fill
                   className="object-cover group-hover:scale-110 transition duration-700"
                 />
@@ -692,32 +677,30 @@ export default function EssaouiraPage() {
           <div className="text-center mb-20">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white shadow-md border border-blue-100 mb-6">
               <span className="flex h-2 w-2 rounded-full bg-blue-500 animate-pulse"></span>
-              <span className="text-blue-600 font-semibold uppercase tracking-wider text-xs">Testimonios Verificados</span>
+              <span className="text-blue-600 font-semibold uppercase tracking-wider text-xs">{msg.span13}</span>
             </div>
             <h2 className="text-5xl md:text-6xl font-bold tracking-tight text-gray-900 mb-6">
-              Lo que dicen nuestros{' '}
+              {msg.h28}{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 via-cyan-500 to-teal-500">
-                viajeros
-              </span>
+                {msg.span14}</span>
             </h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
-              Experiencias reales de personas que han visitado Essaouira con nosotros.
-            </p>
+              {msg.p9}</p>
 
             <div className="mt-10 flex justify-center gap-8 md:gap-16">
               <div className="text-center">
                 <div className="text-4xl font-bold text-gray-900">2,500+</div>
-                <div className="text-sm text-gray-500 mt-1">Viajeros felices</div>
+                <div className="text-sm text-gray-500 mt-1">{msg.div1}</div>
               </div>
               <div className="w-px bg-gray-300"></div>
               <div className="text-center">
                 <div className="text-4xl font-bold text-gray-900">4.8/5</div>
-                <div className="text-sm text-gray-500 mt-1">Valoración media</div>
+                <div className="text-sm text-gray-500 mt-1">{msg.div2}</div>
               </div>
               <div className="w-px bg-gray-300"></div>
               <div className="text-center">
                 <div className="text-4xl font-bold text-gray-900">97%</div>
-                <div className="text-sm text-gray-500 mt-1">Recomendaciones</div>
+                <div className="text-sm text-gray-500 mt-1">{msg.div3}</div>
               </div>
             </div>
           </div>
@@ -725,57 +708,57 @@ export default function EssaouiraPage() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
            {[
   { 
-    nombre: "Jaime Cortés", 
-    pais: "España", 
+    nombre: msg.nombre1, 
+    pais: msg.pais1, 
     avatar: "JC",
-    texto: "Essaouira tiene un encanto especial. El paseo por las murallas al atardecer, el puerto lleno de barcas azules y el ambiente relajado hacen que quieras quedarte a vivir allí. ¡Y el pescado fresco, buenísimo!", 
+    texto: msg.texto1, 
     rating: 5,
-    fecha: "Hace 2 semanas",
+    fecha: msg.fecha1,
     destacado: true
   },
   { 
-    nombre: "Alicia Escobar", 
-    pais: "España", 
+    nombre: msg.nombre2, 
+    pais: msg.pais1, 
     avatar: "AE",
-    texto: "Me encantó la medina, mucho más tranquila que la de Marrakech. Las tiendas de artesanía en madera de tuya son una pasada y el viento le da un carácter único a la ciudad. Perfecta para desconectar.", 
+    texto: msg.texto2, 
     rating: 5,
-    fecha: "Hace 1 mes",
+    fecha: msg.fecha2,
     destacado: false
   },
   { 
-    nombre: "Guillermo Lara", 
-    pais: "España", 
+    nombre: msg.nombre3, 
+    pais: msg.pais1, 
     avatar: "GL",
-    texto: "Un día perfecto junto al mar. Visitamos el puerto, probamos marisco recién pescado y paseamos por la playa viendo a los kitesurfistas. Essaouira es una parada obligatoria en cualquier viaje a Marruecos.", 
+    texto: msg.texto3, 
     rating: 5,
-    fecha: "Hace 3 semanas",
+    fecha: msg.fecha3,
     destacado: true
   },
   { 
-    nombre: "Sara Roldán", 
-    pais: "España", 
+    nombre: msg.nombre4, 
+    pais: msg.pais1, 
     avatar: "SR",
-    texto: "La ciudad amurallada es preciosa y se nota su historia en cada rincón. Las gaviotas, las murallas y la luz del Atlántico crean una atmósfera mágica. El guía fue cercano y muy profesional.", 
+    texto: msg.texto4, 
     rating: 5,
-    fecha: "Hace 1 semana",
+    fecha: msg.fecha4,
     destacado: false
   },
   { 
-    nombre: "Miguel Otero", 
-    pais: "España", 
+    nombre: msg.nombre5, 
+    pais: msg.pais1, 
     avatar: "MO",
-    texto: "Essaouira me sorprendió para bien. Es una ciudad con alma: música en las calles, cafés con encanto y una escala de pescado que no olvidaré. El viaje desde Marrakech se hace muy ameno.", 
+    texto: msg.texto5, 
     rating: 5,
-    fecha: "Hace 2 meses",
+    fecha: msg.fecha5,
     destacado: true
   },
   { 
-    nombre: "Esther Gallego", 
-    pais: "España", 
+    nombre: msg.nombre6, 
+    pais: msg.pais1, 
     avatar: "EG",
-    texto: "Excursión muy bien organizada. Tuvimos tiempo libre para perdernos por la medina, comprar aceite de argán y disfrutar de la puesta de sol desde la Skala. Repetiría sin pensarlo.", 
+    texto: msg.texto6, 
     rating: 5,
-    fecha: "Hace 3 días",
+    fecha: msg.fecha6,
     destacado: false
   }
 ].map((t, index) => (
@@ -793,8 +776,7 @@ export default function EssaouiraPage() {
                       <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
                         <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                       </svg>
-                      Recomendado
-                    </span>
+                      {msg.span15}</span>
                   </div>
                 )}
 
@@ -855,10 +837,9 @@ export default function EssaouiraPage() {
           </div>
 
           <div className="mt-16 text-center">
-            <p className="text-gray-600 mb-6">¿Listo para vivir tu propia aventura?</p>
+            <p className="text-gray-600 mb-6">{msg.p10}</p>
             <button className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-blue-500 to-cyan-500 text-white font-semibold rounded-full shadow-lg shadow-blue-500/30 hover:shadow-xl hover:shadow-blue-500/40 hover:-translate-y-1 transition-all duration-300">
-              Reserva tu experiencia
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              {msg.button1}<svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
             </button>
@@ -870,22 +851,22 @@ export default function EssaouiraPage() {
       <section className="py-24 bg-gray-50">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center mb-16">
-            <span className="text-blue-600 font-semibold uppercase tracking-wider text-sm">Tarifas</span>
-            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">Precios y Opciones</h2>
+            <span className="text-blue-600 font-semibold uppercase tracking-wider text-sm">{msg.span16}</span>
+            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">{msg.h29}</h2>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
 
             <div className="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl transition">
-              <h3 className="text-2xl font-bold mb-2">Individual</h3>
-              <p className="text-gray-600 mb-6">Para viajeros solos</p>
+              <h3 className="text-2xl font-bold mb-2">{msg.h33}</h3>
+              <p className="text-gray-600 mb-6">{msg.p11}</p>
               <div className="flex items-baseline gap-1 mb-2">
                 <p className="text-5xl font-bold text-gray-900">50</p>
                 <p className="text-xl text-gray-500">€</p>
               </div>
-              <p className="text-gray-500 mb-6">por persona</p>
+              <p className="text-gray-500 mb-6">{msg.p12}</p>
               <ul className="space-y-2 text-gray-700 mb-8">
-                {["Grupo compartido", "Almuerzo incluido", "Conductor hispanohablante"].map((l) => (
+                {[msg.text20, msg.text21, msg.text22].map((l) => (
                   <li key={l} className="flex items-center gap-2">
                     <Icon.Check className="w-4 h-4 text-green-600" />
                     <span>{l}</span>
@@ -893,23 +874,21 @@ export default function EssaouiraPage() {
                 ))}
               </ul>
               <Link href="/contacto" className="block text-center bg-gray-900 text-white py-3 rounded-full font-semibold hover:bg-black transition">
-                Reservar
-              </Link>
+                {msg.link3}</Link>
             </div>
 
             <div className="relative bg-gradient-to-br from-blue-500 to-cyan-500 p-8 rounded-3xl shadow-2xl shadow-blue-500/30 md:scale-105">
               <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-white text-blue-600 text-xs font-bold px-4 py-1.5 rounded-full shadow">
-                MÁS POPULAR
-              </div>
-              <h3 className="text-2xl font-bold mb-2 text-white">Pareja</h3>
-              <p className="text-blue-100 mb-6">Para 2 personas</p>
+                {msg.div4}</div>
+              <h3 className="text-2xl font-bold mb-2 text-white">{msg.h34}</h3>
+              <p className="text-blue-100 mb-6">{msg.p13}</p>
               <div className="flex items-baseline gap-1 mb-2">
                 <p className="text-5xl font-bold text-white">90</p>
                 <p className="text-xl text-blue-100">€</p>
               </div>
-              <p className="text-blue-100 mb-6">por pareja</p>
+              <p className="text-blue-100 mb-6">{msg.p14}</p>
               <ul className="space-y-2 text-white mb-8">
-                {["Todo lo del individual", "Ahorra 10€", "Atención personalizada"].map((l) => (
+                {[msg.text23, msg.text24, msg.text25].map((l) => (
                   <li key={l} className="flex items-center gap-2">
                     <Icon.Check className="w-4 h-4 text-white" />
                     <span>{l}</span>
@@ -917,20 +896,19 @@ export default function EssaouiraPage() {
                 ))}
               </ul>
               <Link href="/contacto" className="block text-center bg-white text-blue-600 py-3 rounded-full font-bold hover:bg-gray-100 transition">
-                Reservar
-              </Link>
+                {msg.link3}</Link>
             </div>
 
             <div className="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl transition">
-              <h3 className="text-2xl font-bold mb-2">Privado</h3>
-              <p className="text-gray-600 mb-6">Experiencia exclusiva</p>
+              <h3 className="text-2xl font-bold mb-2">{msg.h35}</h3>
+              <p className="text-gray-600 mb-6">{msg.p15}</p>
               <div className="flex items-baseline gap-1 mb-2">
                 <p className="text-5xl font-bold text-gray-900">160</p>
                 <p className="text-xl text-gray-500">€</p>
               </div>
-              <p className="text-gray-500 mb-6">hasta 6 personas</p>
+              <p className="text-gray-500 mb-6">{msg.p16}</p>
               <ul className="space-y-2 text-gray-700 mb-8">
-                {["Vehículo privado", "Horario flexible", "Guía privado"].map((l) => (
+                {[msg.text26, msg.text27, msg.text28].map((l) => (
                   <li key={l} className="flex items-center gap-2">
                     <Icon.Check className="w-4 h-4 text-green-600" />
                     <span>{l}</span>
@@ -938,8 +916,7 @@ export default function EssaouiraPage() {
                 ))}
               </ul>
               <Link href="/contacto" className="block text-center bg-gray-900 text-white py-3 rounded-full font-semibold hover:bg-black transition">
-                Reservar
-              </Link>
+                {msg.link3}</Link>
             </div>
 
           </div>
@@ -957,49 +934,46 @@ export default function EssaouiraPage() {
           <div className="text-center mb-16">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-500 font-semibold uppercase tracking-wider text-xs backdrop-blur-sm">
               <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
-              Centro de Ayuda
-            </span>
+              {msg.span17}</span>
             <h2 className="mt-6 text-4xl md:text-6xl font-bold tracking-tight bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-600 bg-clip-text text-transparent">
-              Preguntas Frecuentes
-            </h2>
+              {msg.h210}</h2>
             <p className="mt-5 text-lg text-neutral-500 max-w-2xl mx-auto leading-relaxed">
-              Resolvemos todas tus dudas para que solo te preocupes de disfrutar.
-            </p>
+              {msg.p17}</p>
           </div>
 
           <div className="space-y-4">
             {[
               {
-                q: "¿Hace mucho viento en Essaouira?",
-                a: "Essaouira es conocida como la 'Ciudad del Viento' por su brisa constante del Atlántico. Esto la hace muy fresca incluso en verano, pero puede ser ventosa. Recomendamos llevar una chaqueta ligera."
+                q: msg.q1,
+                a: msg.a1
               },
               {
-                q: "¿Se puede bañar en la playa?",
-                a: "Sí, hay varias playas. Sin embargo, las corrientes pueden ser fuertes. Es ideal para pasear, tomar el sol y deportes como el surf o kitesurf. Para baño tranquilo, mejor en zonas protegidas."
+                q: msg.q2,
+                a: msg.a2
               },
               {
-                q: "¿El pescado del almuerzo es fresco?",
-                a: "¡Totalmente fresco! Lo eliges directamente en el puerto y lo preparan al momento a la parrilla. Es una de las experiencias gastronómicas más auténticas de Marruecos."
+                q: msg.q3,
+                a: msg.a3
               },
               {
-                q: "¿Cuánto tiempo hay para compras?",
-                a: "Tendrás aproximadamente 2 horas de tiempo libre en el puerto y la medina. Tiempo suficiente para comprar artesanía de madera de tuya, aceite de argán o simplemente disfrutar del ambiente."
+                q: msg.q4,
+                a: msg.a4
               },
               {
-                q: "¿Es seguro caminar por la medina?",
-                a: "Totalmente seguro. Essaouira es una de las ciudades más tranquilas y seguras de Marruecos. La medina es pequeña, fácil de recorrer y muy acogedora."
+                q: msg.q5,
+                a: msg.a5
               },
               {
-                q: "¿Puedo ir con niños?",
-                a: "Sí, es una excursión perfecta para familias. El ambiente relajado, el puerto pesquero y las playas son ideales para niños. Solo ten en cuenta el trayecto de 2.5 horas."
+                q: msg.q6,
+                a: msg.a6
               },
               {
-                q: "¿Cuál es la política de cancelación?",
-                a: "Cancelación gratuita hasta 24 horas antes. Cancelaciones posteriores tienen un cargo del 50%."
+                q: msg.q7,
+                a: msg.a7
               },
               {
-                q: "¿Hay baños públicos en Essaouira?",
-                a: "Sí, hay baños en los restaurantes, cafés y algunos puntos públicos en la medina. Nuestro conductor te indicará dónde están."
+                q: msg.q8,
+                a: msg.a8
               },
             ].map((faq, index) => (
               <details
@@ -1034,10 +1008,9 @@ export default function EssaouiraPage() {
           </div>
 
           <div className="mt-16 text-center">
-            <p className="text-neutral-500 mb-4">¿Tienes más dudas?</p>
+            <p className="text-neutral-500 mb-4">{msg.p18}</p>
             <button className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-neutral-900 text-white font-semibold hover:bg-blue-500 transition-colors duration-300">
-              Contáctanos
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              {msg.button2}<svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
             </button>
@@ -1049,20 +1022,20 @@ export default function EssaouiraPage() {
       <section className="py-24 bg-gray-50">
         <div className="mx-auto max-w-7xl px-6 text-center">
 
-          <span className="text-blue-600 font-semibold uppercase tracking-wider text-sm">Esenciales</span>
-          <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">Lo más destacado</h2>
+          <span className="text-blue-600 font-semibold uppercase tracking-wider text-sm">{msg.span18}</span>
+          <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">{msg.h211}</h2>
 
           <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4">
 
             {[
-              { icon: Icon.Castle, title: "Murallas portuguesas" },
-              { icon: Icon.Waves, title: "Costa atlántica" },
-              { icon: Icon.Wind, title: "Ciudad del viento" },
-              { icon: Icon.Book, title: "Patrimonio UNESCO" },
-              { icon: Icon.Utensils, title: "Pescado fresco" },
-              { icon: Icon.MapPin, title: "180km de Marrakech" },
-              { icon: Icon.Sparkles, title: "Calles azules" },
-              { icon: Icon.Camera, title: "Fotografías únicas" },
+              { icon: Icon.Castle, title: msg.title4 },
+              { icon: Icon.Waves, title: msg.title5 },
+              { icon: Icon.Wind, title: msg.title6 },
+              { icon: Icon.Book, title: msg.title3 },
+              { icon: Icon.Utensils, title: msg.title7 },
+              { icon: Icon.MapPin, title: msg.title8 },
+              { icon: Icon.Sparkles, title: msg.title9 },
+              { icon: Icon.Camera, title: msg.title10 },
             ].map((item) => (
               <div key={item.title} className="group p-6 bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-lg hover:border-blue-200 hover:-translate-y-1 transition-all duration-300">
                 <div className="w-12 h-12 mx-auto rounded-xl bg-blue-50 flex items-center justify-center mb-3 group-hover:bg-blue-600 transition">
@@ -1090,19 +1063,17 @@ export default function EssaouiraPage() {
         <div className="relative text-center text-white max-w-3xl mx-auto px-6">
 
           <h2 className="text-4xl md:text-6xl font-bold tracking-tight">
-            Reserva tu visita a <span className="bg-gradient-to-r from-blue-400 to-teal-300 bg-clip-text text-transparent">Essaouira</span>
+            {msg.h212}{" "}<span className="bg-gradient-to-r from-blue-400 to-teal-300 bg-clip-text text-transparent">{msg.alt1}</span>
           </h2>
 
           <p className="mt-6 text-lg md:text-xl text-gray-200 leading-relaxed">
-            Descubre la perla del Atlántico y vive un día inolvidable.
-          </p>
+            {msg.p19}</p>
 
           <Link
             href="/contacto"
             className="mt-10 inline-flex items-center gap-2 bg-blue-600 px-10 py-5 rounded-full font-bold shadow-lg shadow-blue-600/40 hover:bg-blue-700 hover:shadow-blue-600/60 transition"
           >
-            Reservar ahora
-            <Icon.ArrowRight className="w-5 h-5" />
+            {msg.link4}<Icon.ArrowRight className="w-5 h-5" />
           </Link>
 
         </div>
@@ -1111,3 +1082,7 @@ export default function EssaouiraPage() {
     </main>
   );
 }
+
+// ===== Textos por idioma (locales/*/pages/excursions/essaouira.ts) =====
+type Messages = typeof messagesEs
+const MESSAGES: Record<Locale, Messages> = { es: messagesEs, en: messagesEn }

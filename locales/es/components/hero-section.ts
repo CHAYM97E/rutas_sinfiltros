@@ -1,0 +1,26 @@
+// Textos en español: components/hero-section.tsx
+// Generado a partir del texto original. Las claves deben coincidir con locales/en/components/hero-section.ts.
+export const es = {
+  ariaLabel1: "Sección principal - Descubre Marruecos",
+  alt1: "Descubre Marruecos - Paisaje del desierto",
+  span1: "RUTA",
+  span2: "SIN FILTROS",
+  span3: "Marruecos",
+  span4: "Te Espera",
+  span5: "TOURS PRIVADOS",
+  span6: "CIUDADES IMPERIALES",
+  span7: "EXPERIENCIAS ÚNICAS",
+  p1: "Descubre Marruecos auténtico con los mejores guías locales. Desde el Sahara hasta Marrakech y Fez, vive aventuras, cultura y confort en experiencias únicas.",
+  ariaLabel2: "Ver todos los tours disponibles",
+  span8: "Ver Tours",
+  ariaLabel3: "Empieza a planificar tu viaje",
+  span9: "Prepara Tu Viaje",
+  span10: "• 500+ reseñas",
+  span11: "15+ Destinos",
+  span12: "10+ Años de Experiencia",
+  p2: "Excelente",
+  p3: "4.9/5 • 500+ reseñas",
+  p4: "Destinos",
+  span13: "Ciudades",
+  span14: "Explora",
+}

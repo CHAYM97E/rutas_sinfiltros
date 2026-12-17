@@ -2,6 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useLocale, fmt, type Locale } from "@/lib/i18n"
+import { es as messagesEs } from "@/locales/es/pages/excursions/ait-ben-haddou"
+import { en as messagesEn } from "@/locales/en/pages/excursions/ait-ben-haddou"
 
 // ===== ICONOS SVG =====
 const Icon = {
@@ -151,6 +154,9 @@ const Icon = {
 };
 
 export default function AitBenHaddouPage() {
+  const __locale = useLocale()
+  const msg = MESSAGES[__locale]
+
   return (
     <main className="bg-white text-gray-900 antialiased">
 
@@ -158,7 +164,7 @@ export default function AitBenHaddouPage() {
       <section className="relative h-screen overflow-hidden">
         <Image
           src="/excursion/aitbenhadou/aitbenhaddou.webp"
-          alt="Ait Ben Haddou"
+          alt={msg.alt1}
           fill
           priority
           className="object-cover"
@@ -171,33 +177,28 @@ export default function AitBenHaddouPage() {
 
             <span className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 px-4 py-2 text-sm font-medium text-white">
               <Icon.Castle className="w-4 h-4 text-orange-400" />
-              Patrimonio UNESCO · Ruta del Desierto
-            </span>
+              {msg.span1}</span>
 
             <h1 className="mt-6 text-5xl md:text-7xl font-extrabold text-white tracking-tight leading-[1.05]">
-              Ait Ben <span className="bg-gradient-to-r from-orange-400 to-amber-300 bg-clip-text text-transparent">Haddou</span>
+              {msg.h11}{" "}<span className="bg-gradient-to-r from-orange-400 to-amber-300 bg-clip-text text-transparent">{msg.span2}</span>
             </h1>
 
             <p className="mt-6 max-w-2xl text-lg md:text-xl text-gray-200 leading-relaxed">
-              Explora el ksar fortificado más famoso de Marruecos, Patrimonio de la Humanidad por la UNESCO
-              y escenario de películas como Gladiator, Game of Thrones y Lawrence de Arabia.
-            </p>
+              {msg.p1}</p>
 
             <div className="mt-10 flex gap-4 flex-wrap">
               <Link
                 href="/contacto"
                 className="group inline-flex items-center gap-2 rounded-full bg-orange-500 px-8 py-4 font-semibold text-white shadow-lg shadow-orange-500/30 hover:bg-orange-600 hover:shadow-orange-500/50 transition"
               >
-                Reservar Ahora
-                <Icon.ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
+                {msg.link1}<Icon.ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
               </Link>
 
               <Link
                 href="/excursions"
                 className="rounded-full border border-white/40 backdrop-blur-sm px-8 py-4 font-semibold text-white hover:bg-white hover:text-black transition"
               >
-                Ver excursiones
-              </Link>
+                {msg.link2}</Link>
             </div>
 
           </div>
@@ -209,10 +210,10 @@ export default function AitBenHaddouPage() {
         <div className="mx-auto max-w-7xl px-6 grid grid-cols-2 md:grid-cols-4 gap-6">
 
           {[
-            { t: "1 Día", s: "Duración", icon: Icon.Clock },
-            { t: "08:00", s: "Salida", icon: Icon.Sun },
-            { t: "200km", s: "Desde Marrakech", icon: Icon.MapPin },
-            { t: "4.9", s: "Valoración", icon: Icon.Award },
+            { t: msg.t1, s: msg.s1, icon: Icon.Clock },
+            { t: "08:00", s: msg.s2, icon: Icon.Sun },
+            { t: "200km", s: msg.s3, icon: Icon.MapPin },
+            { t: "4.9", s: msg.s4, icon: Icon.Award },
           ].map((i) => (
             <div key={i.t} className="group relative rounded-2xl bg-white border border-gray-100 p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
               <div className="w-12 h-12 rounded-xl bg-orange-50 flex items-center justify-center mb-4 group-hover:bg-orange-500 transition">
@@ -231,29 +232,22 @@ export default function AitBenHaddouPage() {
         <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-2 gap-14 items-center">
 
           <div>
-            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">Sobre el destino</span>
+            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">{msg.span3}</span>
             <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">
-              Descubre Ait Ben Haddou
-            </h2>
+              {msg.h21}</h2>
 
             <p className="mt-6 text-lg text-gray-600 leading-8">
-              Ait Ben Haddou es un ksar (pueblo fortificado) de arquitectura de tierra situado
-              en la ruta ancestral entre Marrakech y el Sahara. Declarado Patrimonio de la Humanidad
-              por la UNESCO en 1987, es uno de los ejemplos mejor conservados de la arquitectura
-              de tierra del sur de Marruecos.
-            </p>
+              {msg.p2}</p>
 
             <p className="mt-4 text-lg text-gray-600 leading-8">
-              Sus torres almenadas y muros de adobe se elevan majestuosamente sobre el río Ounila,
-              creando un paisaje único que ha cautivado a cineastas de todo el mundo durante décadas.
-            </p>
+              {msg.p3}</p>
 
             <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
               {[
-                "Transporte ida y vuelta",
-                "Guía experto en historia",
-                "Almuerzo tradicional",
-                "Entrada al ksar incluida",
+                msg.text1,
+                msg.text2,
+                msg.text3,
+                msg.text4,
               ].map((t) => (
                 <div key={t} className="flex items-center gap-3 bg-white p-3 rounded-xl border border-gray-100">
                   <div className="w-8 h-8 rounded-lg bg-green-50 flex items-center justify-center flex-shrink-0">
@@ -268,7 +262,7 @@ export default function AitBenHaddouPage() {
           <div className="relative h-[500px] rounded-3xl overflow-hidden shadow-2xl">
             <Image
               src="/excursion/aitbenhadou/aitbenhaddouw.webp"
-              alt="Ait Ben Haddou panoramic view"
+              alt={msg.alt2}
               fill
               className="object-cover"
             />
@@ -282,30 +276,28 @@ export default function AitBenHaddouPage() {
       <section className="py-24">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center max-w-3xl mx-auto">
-            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">Un lugar legendario</span>
-            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">Historia, Arquitectura y Cine</h2>
+            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">{msg.span4}</span>
+            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">{msg.h22}</h2>
             <p className="mt-6 text-lg text-gray-600 leading-8">
-              Ait Ben Haddou es mucho más que un destino turístico. Es un testimonio vivo de la arquitectura
-              bereber ancestral, un escenario de Hollywood y un símbolo de la identidad cultural del sur de Marruecos.
-            </p>
+              {msg.p4}</p>
           </div>
 
           <div className="mt-16 grid md:grid-cols-3 gap-8">
             {[
               {
                 icon: Icon.Castle,
-                title: "Arquitectura de Tierra",
-                text: "Construido con adobe, paja y madera, el ksar es un ejemplo excepcional de la arquitectura tradicional del sur marroquí. Sus técnicas constructivas se han transmitido de generación en generación durante siglos.",
+                title: msg.title1,
+                text: msg.text5,
               },
               {
                 icon: Icon.Film,
-                title: "Escenario de Hollywood",
-                text: "Más de 20 películas y series han rodado aquí: Lawrence de Arabia (1962), Gladiator (2000), Game of Thrones, Kingdom of Heaven, La Momia y muchas más. Su silueta es inconfundible en la gran pantalla.",
+                title: msg.title2,
+                text: msg.text6,
               },
               {
                 icon: Icon.Book,
-                title: "Patrimonio UNESCO",
-                text: "Desde 1987, Ait Ben Haddou está inscrito en la lista del Patrimonio Mundial de la UNESCO. Es el ksar mejor conservado de la ruta caravanera que unía el Sahara con Marrakech a través del paso de Tizi n'Tichka.",
+                title: msg.title3,
+                text: msg.text7,
               },
             ].map((item) => (
               <div key={item.title} className="group relative bg-white border border-gray-100 p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300">
@@ -327,37 +319,29 @@ export default function AitBenHaddouPage() {
           <div className="relative h-[600px] rounded-3xl overflow-hidden shadow-2xl order-2 lg:order-1">
             <Image
               src="/excursion/aitbenhadou/aitbenhaddouy.webp"
-              alt="Experiencia en Ait Ben Haddou"
+              alt={msg.alt3}
               fill
               className="object-cover"
             />
           </div>
 
           <div className="order-1 lg:order-2">
-            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">La Experiencia</span>
+            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">{msg.span5}</span>
             <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">
-              Un Viaje en el Tiempo
-            </h2>
+              {msg.h23}</h2>
 
             <p className="mt-6 text-lg text-gray-600 leading-8">
-              Cruzar el puente sobre el río Ounila y adentrarse en Ait Ben Haddou es como
-              retroceder siglos en el tiempo. Sus callejuelas estrechas, sus graneros colectivos
-              (agadir) en la cima y sus casas decoradas con motivos geométricos te transportan
-              a la época de las caravanas de sal y oro.
-            </p>
+              {msg.p5}</p>
 
             <p className="mt-4 text-lg text-gray-600 leading-8">
-              Con nuestro guía experto descubrirás los secretos de la arquitectura de tierra,
-              la vida cotidiana de sus antiguos habitantes y las historias de las películas
-              que aquí se rodaron.
-            </p>
+              {msg.p6}</p>
 
             <div className="mt-8 grid grid-cols-2 gap-4">
               {[
-                { v: "6h", l: "Duración total" },
-                { v: "200km", l: "Desde Marrakech" },
-                { v: "UNESCO", l: "Patrimonio Mundial" },
-                { v: "Todo año", l: "Disponible" },
+                { v: "6h", l: msg.l1 },
+                { v: "200km", l: msg.s3 },
+                { v: "UNESCO", l: msg.l2 },
+                { v: msg.v1, l: msg.l3 },
               ].map((s) => (
                 <div key={s.l} className="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition">
                   <p className="text-2xl font-bold text-orange-500">{s.v}</p>
@@ -381,14 +365,11 @@ export default function AitBenHaddouPage() {
           <div className="text-center mb-24">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-600 font-semibold uppercase tracking-wider text-xs backdrop-blur-sm">
               <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
-              Paso a paso
-            </span>
+              {msg.span6}</span>
             <h2 className="mt-6 text-4xl md:text-6xl font-bold tracking-tight bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-600 bg-clip-text text-transparent">
-              Itinerario del Día
-            </h2>
+              {msg.h24}</h2>
             <p className="mt-5 text-lg text-neutral-500 max-w-2xl mx-auto leading-relaxed">
-              Una jornada completa desde Marrakech hasta el corazón del ksar milenario
-            </p>
+              {msg.p7}</p>
           </div>
 
           <div className="relative">
@@ -399,51 +380,51 @@ export default function AitBenHaddouPage() {
               {[
                 {
                   hora: "08:00",
-                  titulo: "Recogida en Marrakech",
-                  desc: "Te recogemos en tu hotel o riad. Comenzamos el viaje hacia el Alto Atlas cruzando el espectacular paso de Tizi n'Tichka (2.260m).",
-                  duration: "Inicio del viaje",
+                  titulo: msg.titulo1,
+                  desc: msg.desc1,
+                  duration: msg.duration1,
                   icon: <Icon.Bus className="w-10 h-10" />
                 },
                 {
                   hora: "10:30",
-                  titulo: "Parada en el paso de Tizi n'Tichka",
-                  desc: "Paramos en el punto más alto de la carretera para disfrutar de vistas panorámicas del Alto Atlas, tomar fotos y comprar recuerdos en los puestos locales.",
-                  duration: "30 min de parada",
+                  titulo: msg.titulo2,
+                  desc: msg.desc2,
+                  duration: msg.duration2,
                   icon: <Icon.Mountain className="w-10 h-10" />
                 },
                 {
                   hora: "11:30",
-                  titulo: "Llegada a Ait Ben Haddou",
-                  desc: "Llegamos al ksar. Desde el mirador panorámico en la otra orilla del río podrás apreciar la majestuosidad completa del conjunto fortificado.",
-                  duration: "15 min de mirador",
+                  titulo: msg.titulo3,
+                  desc: msg.desc3,
+                  duration: msg.duration3,
                   icon: <Icon.Eye className="w-10 h-10" />
                 },
                 {
                   hora: "12:00",
-                  titulo: "Visita guiada al ksar",
-                  desc: "Cruzamos el puente y entramos en el ksar con nuestro guía experto. Recorreremos las callejuelas, las casas decoradas, los graneros colectivos y aprenderemos sobre su historia milenaria.",
-                  duration: "2h de visita guiada",
+                  titulo: msg.titulo4,
+                  desc: msg.desc4,
+                  duration: msg.duration4,
                   icon: <Icon.Castle className="w-10 h-10" />
                 },
                 {
                   hora: "14:00",
-                  titulo: "Almuerzo tradicional",
-                  desc: "Disfruta de un auténtico tajine marroquí en un restaurante local con vistas al ksar. Saborea la gastronomía bereber tradicional mientras descansas.",
-                  duration: "1h de almuerzo",
+                  titulo: msg.text3,
+                  desc: msg.desc5,
+                  duration: msg.duration5,
                   icon: <Icon.Utensils className="w-10 h-10" />
                 },
                 {
                   hora: "15:30",
-                  titulo: "Tiempo libre y fotografías",
-                  desc: "Explora por tu cuenta, compra artesanía local en los talleres del ksar o busca los rincones perfectos para fotografías. Los escenarios de Gladiator están a tu alcance.",
-                  duration: "1h de tiempo libre",
+                  titulo: msg.titulo5,
+                  desc: msg.desc6,
+                  duration: msg.duration6,
                   icon: <Icon.Camera className="w-10 h-10" />
                 },
                 {
                   hora: "16:30",
-                  titulo: "Regreso a Marrakech",
-                  desc: "Iniciamos el viaje de regreso atravesando de nuevo el Alto Atlas. Llegada aproximada a tu hotel en Marrakech sobre las 19:30-20:00.",
-                  duration: "3.5h de regreso",
+                  titulo: msg.titulo6,
+                  desc: msg.desc7,
+                  duration: msg.duration7,
                   icon: <Icon.Bus className="w-10 h-10" />
                 },
               ].map((item, index) => (
@@ -481,7 +462,7 @@ export default function AitBenHaddouPage() {
                       <div className="hidden md:flex items-start justify-between gap-4 mb-4">
                         <div>
                           <span className="text-xs font-bold text-orange-500 tracking-widest uppercase mb-1 block">
-                            Paso {String(index + 1).padStart(2, '0')}
+                            {msg.span7}{" "}{String(index + 1).padStart(2, '0')}
                           </span>
                           <h3 className="text-2xl font-bold text-neutral-900 leading-tight group-hover:text-neutral-800 transition-colors">
                             {item.titulo}
@@ -499,7 +480,7 @@ export default function AitBenHaddouPage() {
                       {index < 6 && (
                         <div className="mt-6 flex items-center gap-2 text-orange-500 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-500">
                           <div className="h-px w-8 bg-orange-300" />
-                          <span className="text-xs font-bold uppercase tracking-wider">Continuar viaje</span>
+                          <span className="text-xs font-bold uppercase tracking-wider">{msg.span8}</span>
                           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
                           </svg>
@@ -518,8 +499,8 @@ export default function AitBenHaddouPage() {
       <section className="py-24 bg-gray-50">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center mb-16">
-            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">Detalles</span>
-            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">Qué Incluye la Experiencia</h2>
+            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">{msg.span9}</span>
+            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">{msg.h25}</h2>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
@@ -529,17 +510,17 @@ export default function AitBenHaddouPage() {
                 <div className="w-10 h-10 rounded-xl bg-green-50 flex items-center justify-center">
                   <Icon.Check className="w-5 h-5 text-green-600" />
                 </div>
-                <h3 className="text-2xl font-bold">Incluido</h3>
+                <h3 className="text-2xl font-bold">{msg.h31}</h3>
               </div>
               <ul className="space-y-3">
                 {[
-                  "Transporte ida y vuelta desde Marrakech",
-                  "Vehículo con aire acondicionado",
-                  "Guía experto en historia y cultura",
-                  "Almuerzo tradicional (tajine)",
-                  "Entrada al ksar de Ait Ben Haddou",
-                  "Parada en el paso de Tizi n'Tichka",
-                  "Seguro de viaje",
+                  msg.text8,
+                  msg.text9,
+                  msg.text10,
+                  msg.text11,
+                  msg.text12,
+                  msg.titulo2,
+                  msg.text13,
                 ].map((t) => (
                   <li key={t} className="flex items-start gap-3">
                     <div className="w-6 h-6 rounded-full bg-green-50 flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -556,15 +537,15 @@ export default function AitBenHaddouPage() {
                 <div className="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center">
                   <Icon.Alert className="w-5 h-5 text-orange-600" />
                 </div>
-                <h3 className="text-2xl font-bold">No incluido</h3>
+                <h3 className="text-2xl font-bold">{msg.h32}</h3>
               </div>
               <ul className="space-y-3">
                 {[
-                  "Propinas (opcionales)",
-                  "Bebidas alcohólicas",
-                  "Compras personales y artesanía",
-                  "Fotografías profesionales (opcional)",
-                  "Actividades adicionales",
+                  msg.text14,
+                  msg.text15,
+                  msg.text16,
+                  msg.text17,
+                  msg.text18,
                 ].map((t) => (
                   <li key={t} className="flex items-start gap-3">
                     <div className="w-6 h-6 rounded-full bg-orange-50 flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -591,26 +572,23 @@ export default function AitBenHaddouPage() {
           <div className="text-center mb-16">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-500 font-semibold uppercase tracking-wider text-xs">
               <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
-              Preparativos
-            </span>
+              {msg.span10}</span>
             <h2 className="mt-5 text-4xl md:text-6xl font-bold tracking-tight bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-600 bg-clip-text text-transparent">
-              Qué Llevar
-            </h2>
+              {msg.h26}</h2>
             <p className="mt-4 text-neutral-500 max-w-xl mx-auto">
-              Todo lo que necesitas para disfrutar al máximo de la visita.
-            </p>
+              {msg.p8}</p>
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
             {[
-              { icon: Icon.Shoe, item: "Calzado cómodo" },
-              { icon: Icon.Sun, item: "Gafas de sol" },
-              { icon: Icon.Camera, item: "Cámara fotográfica" },
-              { icon: Icon.Wallet, item: "Dinero en efectivo" },
-              { icon: Icon.Droplet, item: "Botella de agua" },
-              { icon: Icon.Compass, item: "Protector solar" },
-              { icon: Icon.Jacket, item: "Sombrero o gorra" },
-              { icon: Icon.Sparkles, item: "Ropa ligera" },
+              { icon: Icon.Shoe, item: msg.item1 },
+              { icon: Icon.Sun, item: msg.item2 },
+              { icon: Icon.Camera, item: msg.item3 },
+              { icon: Icon.Wallet, item: msg.item4 },
+              { icon: Icon.Droplet, item: msg.item5 },
+              { icon: Icon.Compass, item: msg.item6 },
+              { icon: Icon.Jacket, item: msg.item7 },
+              { icon: Icon.Sparkles, item: msg.item8 },
             ].map((item, index) => (
               <div key={index} className="group relative">
                 <div className="absolute -inset-0.5 bg-gradient-to-br from-orange-500/0 via-orange-500/0 to-amber-500/0 rounded-2xl blur opacity-0 group-hover:opacity-100 transition duration-500 group-hover:duration-300" />
@@ -630,7 +608,7 @@ export default function AitBenHaddouPage() {
                   </h3>
 
                   <div className="mt-4 flex items-center gap-2 text-orange-500 opacity-0 group-hover:opacity-100 translate-x-[-8px] group-hover:translate-x-0 transition-all duration-500">
-                    <span className="text-xs font-semibold uppercase tracking-wider">Listo</span>
+                    <span className="text-xs font-semibold uppercase tracking-wider">{msg.span11}</span>
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                     </svg>
@@ -646,8 +624,8 @@ export default function AitBenHaddouPage() {
       <section className="py-24 bg-gray-50">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center mb-16">
-            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">Galería</span>
-            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">Galería de Fotos</h2>
+            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">{msg.span12}</span>
+            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">{msg.h27}</h2>
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -664,7 +642,7 @@ export default function AitBenHaddouPage() {
               <div key={index} className="group relative h-64 rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500">
                 <Image
                   src={src}
-                  alt={`Ait Ben Haddou ${index + 1}`}
+                  alt={fmt(msg.alt4, index + 1)}
                   fill
                   className="object-cover group-hover:scale-110 transition duration-700"
                 />
@@ -685,32 +663,30 @@ export default function AitBenHaddouPage() {
           <div className="text-center mb-20">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white shadow-md border border-orange-100 mb-6">
               <span className="flex h-2 w-2 rounded-full bg-orange-500 animate-pulse"></span>
-              <span className="text-orange-600 font-semibold uppercase tracking-wider text-xs">Testimonios Verificados</span>
+              <span className="text-orange-600 font-semibold uppercase tracking-wider text-xs">{msg.span13}</span>
             </div>
             <h2 className="text-5xl md:text-6xl font-bold tracking-tight text-gray-900 mb-6">
-              Lo que dicen nuestros{' '}
+              {msg.h28}{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600">
-                viajeros
-              </span>
+                {msg.span14}</span>
             </h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
-              Experiencias reales de personas que han visitado Ait Ben Haddou con nosotros.
-            </p>
+              {msg.p9}</p>
 
             <div className="mt-10 flex justify-center gap-8 md:gap-16">
               <div className="text-center">
                 <div className="text-4xl font-bold text-gray-900">2,500+</div>
-                <div className="text-sm text-gray-500 mt-1">Viajeros felices</div>
+                <div className="text-sm text-gray-500 mt-1">{msg.div1}</div>
               </div>
               <div className="w-px bg-gray-300"></div>
               <div className="text-center">
                 <div className="text-4xl font-bold text-gray-900">4.9/5</div>
-                <div className="text-sm text-gray-500 mt-1">Valoración media</div>
+                <div className="text-sm text-gray-500 mt-1">{msg.div2}</div>
               </div>
               <div className="w-px bg-gray-300"></div>
               <div className="text-center">
                 <div className="text-4xl font-bold text-gray-900">98%</div>
-                <div className="text-sm text-gray-500 mt-1">Recomendaciones</div>
+                <div className="text-sm text-gray-500 mt-1">{msg.div3}</div>
               </div>
             </div>
           </div>
@@ -718,57 +694,57 @@ export default function AitBenHaddouPage() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
   { 
-    nombre: "Víctor Salas", 
-    pais: "España", 
+    nombre: msg.nombre1, 
+    pais: msg.pais1, 
     avatar: "VS",
-    texto: "El ksar de Ait Ben Haddou parece sacado de otra época. Subir hasta lo alto y contemplar todo el valle es impresionante. Se entiende perfectamente por qué es Patrimonio de la Humanidad.", 
+    texto: msg.texto1, 
     rating: 5,
-    fecha: "Hace 2 semanas",
+    fecha: msg.fecha1,
     destacado: true
   },
   { 
-    nombre: "Irene Cabrera", 
-    pais: "España", 
+    nombre: msg.nombre2, 
+    pais: msg.pais1, 
     avatar: "IC",
-    texto: "Una excursión espectacular atravesando el Atlas. El pueblo fortificado es precioso y las vistas desde la colina son de película, literalmente. El guía nos contó un montón de curiosidades sobre los rodajes de cine.", 
+    texto: msg.texto2, 
     rating: 5,
-    fecha: "Hace 1 mes",
+    fecha: msg.fecha2,
     destacado: false
   },
   { 
-    nombre: "Álvaro Prieto", 
-    pais: "España", 
+    nombre: msg.nombre3, 
+    pais: msg.pais1, 
     avatar: "AP",
-    texto: "Ait Ben Haddou es una maravilla. Las casas de adobe, las callejuelas y el ambiente tradicional te transportan a otro tiempo. El té en la terraza con vistas al ksar fue un momento inolvidable.", 
+    texto: msg.texto3, 
     rating: 5,
-    fecha: "Hace 3 semanas",
+    fecha: msg.fecha3,
     destacado: true
   },
   { 
-    nombre: "Carla Soto", 
-    pais: "España", 
+    nombre: msg.nombre4, 
+    pais: msg.pais1, 
     avatar: "CS",
-    texto: "El paso de Tizi n'Tichka ya es una experiencia en sí mismo, y llegar a Ait Ben Haddou es lo mejor del día. Un lugar único, perfecto para la fotografía y para conocer la historia bereber.", 
+    texto: msg.texto4, 
     rating: 5,
-    fecha: "Hace 1 semana",
+    fecha: msg.fecha4,
     destacado: false
   },
   { 
-    nombre: "Rubén Vargas", 
-    pais: "España", 
+    nombre: msg.nombre5, 
+    pais: msg.pais1, 
     avatar: "RV",
-    texto: "Visita imprescindible si estás en Marrakech. El ksar es impresionante y pasear por sus calles estrechas es como entrar en un decorado de cine. La organización del tour fue perfecta.", 
+    texto: msg.texto5, 
     rating: 5,
-    fecha: "Hace 2 meses",
+    fecha: msg.fecha5,
     destacado: true
   },
   { 
-    nombre: "Paula Medina", 
-    pais: "España", 
+    nombre: msg.nombre6, 
+    pais: msg.pais1, 
     avatar: "PM",
-    texto: "Un día completo y muy bien aprovechado. Los paisajes del Atlas, la arquitectura de barro del ksar y la amabilidad de la gente local hicieron que la experiencia fuera redonda. ¡Volveremos!", 
+    texto: msg.texto6, 
     rating: 5,
-    fecha: "Hace 3 días",
+    fecha: msg.fecha6,
     destacado: false
   }
 ].map((t, index) => (
@@ -786,8 +762,7 @@ export default function AitBenHaddouPage() {
                       <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
                         <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                       </svg>
-                      Recomendado
-                    </span>
+                      {msg.span15}</span>
                   </div>
                 )}
 
@@ -847,10 +822,9 @@ export default function AitBenHaddouPage() {
           </div>
 
           <div className="mt-16 text-center">
-            <p className="text-gray-600 mb-6">¿Listo para vivir tu propia aventura?</p>
+            <p className="text-gray-600 mb-6">{msg.p10}</p>
             <button className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-orange-500 to-amber-500 text-white font-semibold rounded-full shadow-lg shadow-orange-500/30 hover:shadow-xl hover:shadow-orange-500/40 hover:-translate-y-1 transition-all duration-300">
-              Reserva tu experiencia
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              {msg.button1}<svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
             </button>
@@ -862,22 +836,22 @@ export default function AitBenHaddouPage() {
       <section className="py-24 bg-gray-50">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center mb-16">
-            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">Tarifas</span>
-            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">Precios y Opciones</h2>
+            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">{msg.span16}</span>
+            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">{msg.h29}</h2>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
 
             <div className="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl transition">
-              <h3 className="text-2xl font-bold mb-2">Individual</h3>
-              <p className="text-gray-600 mb-6">Para viajeros solos</p>
+              <h3 className="text-2xl font-bold mb-2">{msg.h33}</h3>
+              <p className="text-gray-600 mb-6">{msg.p11}</p>
               <div className="flex items-baseline gap-1 mb-2">
                 <p className="text-5xl font-bold text-gray-900">55</p>
                 <p className="text-xl text-gray-500">€</p>
               </div>
-              <p className="text-gray-500 mb-6">por persona</p>
+              <p className="text-gray-500 mb-6">{msg.p12}</p>
               <ul className="space-y-2 text-gray-700 mb-8">
-                {["Grupo compartido", "Guía experto", "Almuerzo incluido"].map((l) => (
+                {[msg.text19, msg.text20, msg.text21].map((l) => (
                   <li key={l} className="flex items-center gap-2">
                     <Icon.Check className="w-4 h-4 text-green-600" />
                     <span>{l}</span>
@@ -885,23 +859,21 @@ export default function AitBenHaddouPage() {
                 ))}
               </ul>
               <Link href="/contacto" className="block text-center bg-gray-900 text-white py-3 rounded-full font-semibold hover:bg-black transition">
-                Reservar
-              </Link>
+                {msg.link3}</Link>
             </div>
 
             <div className="relative bg-gradient-to-br from-orange-500 to-orange-600 p-8 rounded-3xl shadow-2xl shadow-orange-500/30 md:scale-105">
               <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-white text-orange-600 text-xs font-bold px-4 py-1.5 rounded-full shadow">
-                MÁS POPULAR
-              </div>
-              <h3 className="text-2xl font-bold mb-2 text-white">Pareja</h3>
-              <p className="text-orange-100 mb-6">Para 2 personas</p>
+                {msg.div4}</div>
+              <h3 className="text-2xl font-bold mb-2 text-white">{msg.h34}</h3>
+              <p className="text-orange-100 mb-6">{msg.p13}</p>
               <div className="flex items-baseline gap-1 mb-2">
                 <p className="text-5xl font-bold text-white">100</p>
                 <p className="text-xl text-orange-100">€</p>
               </div>
-              <p className="text-orange-100 mb-6">por pareja</p>
+              <p className="text-orange-100 mb-6">{msg.p14}</p>
               <ul className="space-y-2 text-white mb-8">
-                {["Todo lo del individual", "Ahorra 10€", "Atención personalizada"].map((l) => (
+                {[msg.text22, msg.text23, msg.text24].map((l) => (
                   <li key={l} className="flex items-center gap-2">
                     <Icon.Check className="w-4 h-4 text-white" />
                     <span>{l}</span>
@@ -909,20 +881,19 @@ export default function AitBenHaddouPage() {
                 ))}
               </ul>
               <Link href="/contacto" className="block text-center bg-white text-orange-600 py-3 rounded-full font-bold hover:bg-gray-100 transition">
-                Reservar
-              </Link>
+                {msg.link3}</Link>
             </div>
 
             <div className="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl transition">
-              <h3 className="text-2xl font-bold mb-2">Privado</h3>
-              <p className="text-gray-600 mb-6">Experiencia exclusiva</p>
+              <h3 className="text-2xl font-bold mb-2">{msg.h35}</h3>
+              <p className="text-gray-600 mb-6">{msg.p15}</p>
               <div className="flex items-baseline gap-1 mb-2">
                 <p className="text-5xl font-bold text-gray-900">180</p>
                 <p className="text-xl text-gray-500">€</p>
               </div>
-              <p className="text-gray-500 mb-6">hasta 6 personas</p>
+              <p className="text-gray-500 mb-6">{msg.p16}</p>
               <ul className="space-y-2 text-gray-700 mb-8">
-                {["Vehículo privado", "Horario flexible", "Guía privado"].map((l) => (
+                {[msg.text25, msg.text26, msg.text27].map((l) => (
                   <li key={l} className="flex items-center gap-2">
                     <Icon.Check className="w-4 h-4 text-green-600" />
                     <span>{l}</span>
@@ -930,8 +901,7 @@ export default function AitBenHaddouPage() {
                 ))}
               </ul>
               <Link href="/contacto" className="block text-center bg-gray-900 text-white py-3 rounded-full font-semibold hover:bg-black transition">
-                Reservar
-              </Link>
+                {msg.link3}</Link>
             </div>
 
           </div>
@@ -949,49 +919,46 @@ export default function AitBenHaddouPage() {
           <div className="text-center mb-16">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-500 font-semibold uppercase tracking-wider text-xs backdrop-blur-sm">
               <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
-              Centro de Ayuda
-            </span>
+              {msg.span17}</span>
             <h2 className="mt-6 text-4xl md:text-6xl font-bold tracking-tight bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-600 bg-clip-text text-transparent">
-              Preguntas Frecuentes
-            </h2>
+              {msg.h210}</h2>
             <p className="mt-5 text-lg text-neutral-500 max-w-2xl mx-auto leading-relaxed">
-              Resolvemos todas tus dudas para que solo te preocupes de disfrutar.
-            </p>
+              {msg.p17}</p>
           </div>
 
           <div className="space-y-4">
             {[
               {
-                q: "¿Cuánto tiempo se tarda en llegar desde Marrakech?",
-                a: "El trayecto dura aproximadamente 3.5 horas atravesando el espectacular paso de montaña Tizi n'Tichka a 2.260 metros de altitud. El viaje en sí ya es una experiencia con vistas increíbles del Alto Atlas."
+                q: msg.q1,
+                a: msg.a1
               },
               {
-                q: "¿Se puede subir a la cima del ksar?",
-                a: "Sí, se puede subir hasta los graneros colectivos (agadir) en la cima del ksar. Las vistas desde arriba son espectaculares. La subida es moderada y nuestro guía te acompañará."
+                q: msg.q2,
+                a: msg.a2
               },
               {
-                q: "¿Es seguro recorrer el ksar?",
-                a: "Totalmente. Ait Ben Haddou es un sitio turístico muy seguro. Algunas zonas están en restauración pero las áreas principales están bien mantenidas. Nuestro guía conoce cada rincón."
+                q: msg.q3,
+                a: msg.a3
               },
               {
-                q: "¿Qué películas se rodaron aquí?",
-                a: "Más de 20 producciones: Lawrence de Arabia (1962), Jesucristo Superstar (1973), La Joya del Nilo (1985), La Última Tentación de Cristo (1988), La Momia (1999), Gladiator (2000), Reino de los Cielos (2005), y series como Game of Thrones."
+                q: msg.q4,
+                a: msg.a4
               },
               {
-                q: "¿Hay opciones vegetarianas en el almuerzo?",
-                a: "Sí, ofrecemos opciones vegetarianas y veganas. Por favor, indícanos tus preferencias alimentarias al reservar para preparar tu almuerzo."
+                q: msg.q5,
+                a: msg.a5
               },
               {
-                q: "¿Puedo ir con niños?",
-                a: "Sí, la excursión es apta para niños. Es una experiencia educativa y cultural fantástica para toda la familia. Solo hay que tener en cuenta que el trayecto en coche es largo."
+                q: msg.q6,
+                a: msg.a6
               },
               {
-                q: "¿Cuál es la política de cancelación?",
-                a: "Cancelación gratuita hasta 24 horas antes. Cancelaciones posteriores tienen un cargo del 50%."
+                q: msg.q7,
+                a: msg.a7
               },
               {
-                q: "¿Hay baños y servicios en Ait Ben Haddou?",
-                a: "Sí, hay servicios básicos en la entrada del ksar y en los restaurantes cercanos. Dentro del ksar antiguo no hay servicios modernos."
+                q: msg.q8,
+                a: msg.a8
               },
             ].map((faq, index) => (
               <details
@@ -1026,10 +993,9 @@ export default function AitBenHaddouPage() {
           </div>
 
           <div className="mt-16 text-center">
-            <p className="text-neutral-500 mb-4">¿Tienes más dudas?</p>
+            <p className="text-neutral-500 mb-4">{msg.p18}</p>
             <button className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-neutral-900 text-white font-semibold hover:bg-orange-500 transition-colors duration-300">
-              Contáctanos
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              {msg.button2}<svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
             </button>
@@ -1041,20 +1007,20 @@ export default function AitBenHaddouPage() {
       <section className="py-24 bg-gray-50">
         <div className="mx-auto max-w-7xl px-6 text-center">
 
-          <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">Esenciales</span>
-          <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">Lo más destacado</h2>
+          <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">{msg.span18}</span>
+          <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">{msg.h211}</h2>
 
           <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4">
 
             {[
-              { icon: Icon.Castle, title: "Ksar milenario" },
-              { icon: Icon.Film, title: "Escenario de cine" },
-              { icon: Icon.Mountain, title: "Paso del Atlas" },
-              { icon: Icon.Award, title: "Patrimonio UNESCO" },
-              { icon: Icon.Compass, title: "Ruta caravanera" },
-              { icon: Icon.MapPin, title: "200km de Marrakech" },
-              { icon: Icon.Sparkles, title: "Arquitectura única" },
-              { icon: Icon.Camera, title: "Fotografías épicas" },
+              { icon: Icon.Castle, title: msg.title4 },
+              { icon: Icon.Film, title: msg.title5 },
+              { icon: Icon.Mountain, title: msg.title6 },
+              { icon: Icon.Award, title: msg.title3 },
+              { icon: Icon.Compass, title: msg.title7 },
+              { icon: Icon.MapPin, title: msg.title8 },
+              { icon: Icon.Sparkles, title: msg.title9 },
+              { icon: Icon.Camera, title: msg.title10 },
             ].map((item) => (
               <div key={item.title} className="group p-6 bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-lg hover:border-orange-200 hover:-translate-y-1 transition-all duration-300">
                 <div className="w-12 h-12 mx-auto rounded-xl bg-orange-50 flex items-center justify-center mb-3 group-hover:bg-orange-500 transition">
@@ -1082,19 +1048,17 @@ export default function AitBenHaddouPage() {
         <div className="relative text-center text-white max-w-3xl mx-auto px-6">
 
           <h2 className="text-4xl md:text-6xl font-bold tracking-tight">
-            Reserva tu visita a <span className="bg-gradient-to-r from-orange-400 to-amber-300 bg-clip-text text-transparent">Ait Ben Haddou</span>
+            {msg.h212}{" "}<span className="bg-gradient-to-r from-orange-400 to-amber-300 bg-clip-text text-transparent">{msg.alt1}</span>
           </h2>
 
           <p className="mt-6 text-lg md:text-xl text-gray-200 leading-relaxed">
-            Viaja en el tiempo y descubre el ksar más famoso de Marruecos.
-          </p>
+            {msg.p19}</p>
 
           <Link
             href="/contacto"
             className="mt-10 inline-flex items-center gap-2 bg-orange-500 px-10 py-5 rounded-full font-bold shadow-lg shadow-orange-500/40 hover:bg-orange-600 hover:shadow-orange-500/60 transition"
           >
-            Reservar ahora
-            <Icon.ArrowRight className="w-5 h-5" />
+            {msg.link4}<Icon.ArrowRight className="w-5 h-5" />
           </Link>
 
         </div>
@@ -1103,3 +1067,7 @@ export default function AitBenHaddouPage() {
     </main>
   );
 }
+
+// ===== Textos por idioma (locales/*/pages/excursions/ait-ben-haddou.ts) =====
+type Messages = typeof messagesEs
+const MESSAGES: Record<Locale, Messages> = { es: messagesEs, en: messagesEn }

@@ -2,6 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useLocale, fmt, type Locale } from "@/lib/i18n"
+import { es as messagesEs } from "@/locales/es/pages/excursions/meknes"
+import { en as messagesEn } from "@/locales/en/pages/excursions/meknes"
 
 // ===== ICONOS SVG =====
 const Icon = {
@@ -165,6 +168,9 @@ const Icon = {
 };
 
 export default function MeknesPage() {
+  const __locale = useLocale()
+  const msg = MESSAGES[__locale]
+
   return (
     <main className="bg-white text-gray-900 antialiased">
 
@@ -172,7 +178,7 @@ export default function MeknesPage() {
       <section className="relative h-screen overflow-hidden">
         <Image
           src="/excursion/meknes/meknes.webp"
-          alt="Ciudad de Meknes"
+          alt={msg.alt1}
           fill
           priority
           className="object-cover"
@@ -185,33 +191,28 @@ export default function MeknesPage() {
 
             <span className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 px-4 py-2 text-sm font-medium text-white">
               <Icon.Crown className="w-4 h-4 text-orange-400" />
-              Ciudad Imperial · Patrimonio UNESCO
-            </span>
+              {msg.span1}</span>
 
             <h1 className="mt-6 text-5xl md:text-7xl font-extrabold text-white tracking-tight leading-[1.05]">
-              Ciudad de <span className="bg-gradient-to-r from-orange-400 to-amber-300 bg-clip-text text-transparent">Meknes</span>
+              {msg.h11}{" "}<span className="bg-gradient-to-r from-orange-400 to-amber-300 bg-clip-text text-transparent">{msg.span2}</span>
             </h1>
 
             <p className="mt-6 max-w-2xl text-lg md:text-xl text-gray-200 leading-relaxed">
-              Descubre Meknes, una de las ciudades imperiales de Marruecos,
-              famosa por sus puertas históricas, murallas y patrimonio cultural único.
-            </p>
+              {msg.p1}</p>
 
             <div className="mt-10 flex gap-4 flex-wrap">
               <Link
                 href="/contacto"
                 className="group inline-flex items-center gap-2 rounded-full bg-orange-500 px-8 py-4 font-semibold text-white shadow-lg shadow-orange-500/30 hover:bg-orange-600 hover:shadow-orange-500/50 transition"
               >
-                Reservar Ahora
-                <Icon.ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
+                {msg.link1}<Icon.ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
               </Link>
 
               <Link
                 href="/excursions"
                 className="rounded-full border border-white/40 backdrop-blur-sm px-8 py-4 font-semibold text-white hover:bg-white hover:text-black transition"
               >
-                Ver excursiones
-              </Link>
+                {msg.link2}</Link>
             </div>
 
           </div>
@@ -223,10 +224,10 @@ export default function MeknesPage() {
         <div className="mx-auto max-w-7xl px-6 grid grid-cols-2 md:grid-cols-4 gap-6">
 
           {[
-            { t: "1 Día", s: "Duración", icon: Icon.Clock },
-            { t: "9:00", s: "Salida", icon: Icon.Clock },
-            { t: "Imperial", s: "Categoría", icon: Icon.Crown },
-            { t: "4.7", s: "Valoración", icon: Icon.Award },
+            { t: msg.t1, s: msg.s1, icon: Icon.Clock },
+            { t: "9:00", s: msg.s2, icon: Icon.Clock },
+            { t: msg.t2, s: msg.s3, icon: Icon.Crown },
+            { t: "4.7", s: msg.s4, icon: Icon.Award },
           ].map((i) => (
             <div key={i.t} className="group relative rounded-2xl bg-white border border-gray-100 p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
               <div className="w-12 h-12 rounded-xl bg-orange-50 flex items-center justify-center mb-4 group-hover:bg-orange-500 transition">
@@ -245,27 +246,22 @@ export default function MeknesPage() {
         <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-2 gap-14 items-center">
 
           <div>
-            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">Sobre el destino</span>
+            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">{msg.span3}</span>
             <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">
-              Descubre la Ciudad Imperial de Meknes
-            </h2>
+              {msg.h21}</h2>
 
             <p className="mt-6 text-lg text-gray-600 leading-8">
-              Meknes es una de las cuatro ciudades imperiales de Marruecos,
-              conocida por su historia rica y su arquitectura impresionante.
-            </p>
+              {msg.p2}</p>
 
             <p className="mt-4 text-lg text-gray-600 leading-8">
-              Fue capital durante el reinado de Moulay Ismail y conserva
-              monumentos históricos como Bab Mansour y la Medina antigua.
-            </p>
+              {msg.p3}</p>
 
             <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
               {[
-                "Transporte ida y vuelta",
-                "Guía local profesional",
-                "Visita medina histórica",
-                "Monumentos imperiales",
+                msg.text1,
+                msg.text2,
+                msg.text3,
+                msg.text4,
               ].map((t) => (
                 <div key={t} className="flex items-center gap-3 bg-white p-3 rounded-xl border border-gray-100">
                   <div className="w-8 h-8 rounded-lg bg-green-50 flex items-center justify-center flex-shrink-0">
@@ -280,7 +276,7 @@ export default function MeknesPage() {
           <div className="relative h-[500px] rounded-3xl overflow-hidden shadow-2xl">
             <Image
               src="/excursion/meknes/meknes2.webp"
-              alt="Meknes view"
+              alt={msg.alt2}
               fill
               className="object-cover"
             />
@@ -294,31 +290,28 @@ export default function MeknesPage() {
       <section className="py-24">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center max-w-3xl mx-auto">
-            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">Patrimonio histórico</span>
-            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">Historia y Legado Imperial</h2>
+            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">{msg.span4}</span>
+            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">{msg.h22}</h2>
             <p className="mt-6 text-lg text-gray-600 leading-8">
-              Meknes fue la capital del imperio bajo el sultán Moulay Ismail (1672-1727), 
-              quien transformó la ciudad en una fortaleza monumental. Su legado arquitectónico 
-              y cultural la convirtió en Patrimonio de la Humanidad por la UNESCO en 1996.
-            </p>
+              {msg.p4}</p>
           </div>
 
           <div className="mt-16 grid md:grid-cols-3 gap-8">
             {[
               {
                 icon: Icon.Gate,
-                title: "Bab Mansour",
-                text: "Considerada la puerta más bella y monumental de Marruecos y del norte de África. Construida en 1732, es una obra maestra de la arquitectura alauita con sus columnas de mármol y azulejos decorados.",
+                title: msg.title1,
+                text: msg.text5,
               },
               {
                 icon: Icon.Building,
-                title: "Medina Histórica",
-                text: "La medina de Meknes, declarada Patrimonio UNESCO, conserva su autenticidad con zocos tradicionales, mezquitas centenarias y una arquitectura que refleja siglos de historia marroquí.",
+                title: msg.title2,
+                text: msg.text6,
               },
               {
                 icon: Icon.Scroll,
-                title: "Moulay Ismail",
-                text: "El sultán que convirtió Meknes en capital imperial. Su reinado de 55 años fue uno de los más largos de la historia, y dejó monumentos impresionantes que aún hoy asombran a los visitantes.",
+                title: msg.title3,
+                text: msg.text7,
               },
             ].map((item) => (
               <div key={item.title} className="group relative bg-white border border-gray-100 p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300">
@@ -340,36 +333,29 @@ export default function MeknesPage() {
           <div className="relative h-[600px] rounded-3xl overflow-hidden shadow-2xl order-2 lg:order-1">
             <Image
               src="/excursion/meknes/meknes1.webp"
-              alt="Monumentos de Meknes"
+              alt={msg.alt3}
               fill
               className="object-cover"
             />
           </div>
 
           <div className="order-1 lg:order-2">
-            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">Monumentos</span>
+            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">{msg.span5}</span>
             <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">
-              Tesoros Imperiales
-            </h2>
+              {msg.h23}</h2>
 
             <p className="mt-6 text-lg text-gray-600 leading-8">
-              Meknes alberga algunos de los monumentos más impresionantes de Marruecos. 
-              Desde las enormes establas reales hasta el majestuoso mausoleo de Moulay Ismail, 
-              cada rincón cuenta una historia de grandeza y poder imperial.
-            </p>
+              {msg.p5}</p>
 
             <p className="mt-4 text-lg text-gray-600 leading-8">
-              Los graneros de Heri es-Souani, con sus arcos monumentales, son testimonio 
-              de la ingeniería hidráulica del siglo XVII, mientras que el mausoleo de 
-              Moulay Ismail ofrece una de las experiencias espirituales más hermosas del país.
-            </p>
+              {msg.p6}</p>
 
             <div className="mt-8 grid grid-cols-2 gap-4">
               {[
-                { v: "1672", l: "Inicio del reinado" },
-                { v: "40km", l: "Murallas" },
-                { v: "1732", l: "Bab Mansour" },
-                { v: "1996", l: "Patrimonio UNESCO" },
+                { v: "1672", l: msg.l1 },
+                { v: "40km", l: msg.l2 },
+                { v: "1732", l: msg.title1 },
+                { v: "1996", l: msg.l3 },
               ].map((s) => (
                 <div key={s.l} className="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition">
                   <p className="text-2xl font-bold text-orange-500">{s.v}</p>
@@ -395,14 +381,11 @@ export default function MeknesPage() {
     <div className="text-center mb-24">
       <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-600 font-semibold uppercase tracking-wider text-xs backdrop-blur-sm">
         <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
-        Paso a paso
-      </span>
+        {msg.span6}</span>
       <h2 className="mt-6 text-4xl md:text-6xl font-bold tracking-tight bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-600 bg-clip-text text-transparent">
-        Itinerario Completo del Día
-      </h2>
+        {msg.h24}</h2>
       <p className="mt-5 text-lg text-neutral-500 max-w-2xl mx-auto leading-relaxed">
-        Un viaje a través de la historia imperial de Marruecos
-      </p>
+        {msg.p7}</p>
     </div>
 
     {/* Timeline Container */}
@@ -415,9 +398,9 @@ export default function MeknesPage() {
         {[
           { 
             hora: "09:00", 
-            titulo: "Recogida en Marrakech", 
-            desc: "Salida desde tu hotel o riad en vehículo cómodo con aire acondicionado. Comenzamos el viaje hacia Meknes atravesando paisajes espectaculares.",
-            duration: "2.5h de trayecto",
+            titulo: msg.titulo1, 
+            desc: msg.desc1,
+            duration: msg.duration1,
             icon: (
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" />
@@ -429,9 +412,9 @@ export default function MeknesPage() {
           },
           { 
             hora: "11:30", 
-            titulo: "Llegada a Meknes", 
-            desc: "Entrada a la ciudad imperial y primera impresión de sus imponentes murallas. Parada para fotos panorámicas de la ciudad.",
-            duration: "30 min de bienvenida",
+            titulo: msg.titulo2, 
+            desc: msg.desc2,
+            duration: msg.duration2,
             icon: (
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M3 21h18" />
@@ -443,9 +426,9 @@ export default function MeknesPage() {
           },
           { 
             hora: "12:00", 
-            titulo: "Visita a Bab Mansour", 
-            desc: "Descubrimos la puerta más monumental de Marruecos, construida en 1732. El guía explica la historia, arquitectura y detalles decorativos de esta joya.",
-            duration: "45 min de visita",
+            titulo: msg.titulo3, 
+            desc: msg.desc3,
+            duration: msg.duration3,
             icon: (
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M3 21h18" />
@@ -458,9 +441,9 @@ export default function MeknesPage() {
           },
           { 
             hora: "12:45", 
-            titulo: "Mausoleo de Moulay Ismail", 
-            desc: "Visita al mausoleo del sultán que convirtió Meknes en capital. Una de las pocas mezquitas abiertas a no musulmanes, con arquitectura impresionante.",
-            duration: "45 min de visita",
+            titulo: msg.titulo4, 
+            desc: msg.desc4,
+            duration: msg.duration3,
             icon: (
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 2L2 7l10 5 10-5-10-5z" />
@@ -471,9 +454,9 @@ export default function MeknesPage() {
           },
           { 
             hora: "13:30", 
-            titulo: "Graneros y establas reales", 
-            desc: "Exploramos Heri es-Souani, los enormes graneros y establas donde Moulay Ismail guardaba provisiones y sus 12.000 caballos.",
-            duration: "1h de exploración",
+            titulo: msg.titulo5, 
+            desc: msg.desc5,
+            duration: msg.duration4,
             icon: (
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M3 21h18" />
@@ -486,9 +469,9 @@ export default function MeknesPage() {
           },
           { 
             hora: "14:30", 
-            titulo: "Almuerzo en la Medina", 
-            desc: "Degustación de un auténtico tajine marroquí en un restaurante tradicional dentro de la medina histórica. Ambiente auténtico y sabores locales.",
-            duration: "1h de almuerzo",
+            titulo: msg.titulo6, 
+            desc: msg.desc6,
+            duration: msg.duration5,
             icon: (
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
@@ -499,9 +482,9 @@ export default function MeknesPage() {
           },
           { 
             hora: "15:30", 
-            titulo: "Medina y zocos tradicionales", 
-            desc: "Paseo por la medina patrimonio UNESCO, explorando los zocos, plazas y rincones históricos. Oportunidad para comprar artesanía local.",
-            duration: "1h de paseo",
+            titulo: msg.titulo7, 
+            desc: msg.desc7,
+            duration: msg.duration6,
             icon: (
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="9" cy="21" r="1" />
@@ -512,9 +495,9 @@ export default function MeknesPage() {
           },
           { 
             hora: "16:30", 
-            titulo: "Place El Hedim", 
-            desc: "Visita a la plaza principal de Meknes, equivalente a la Jemaa el-Fna de Marrakech pero con un ambiente más tranquilo y auténtico.",
-            duration: "30 min de visita",
+            titulo: msg.titulo8, 
+            desc: msg.desc8,
+            duration: msg.duration7,
             icon: (
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="3" y="3" width="18" height="18" rx="2" />
@@ -525,9 +508,9 @@ export default function MeknesPage() {
           },
           { 
             hora: "17:00", 
-            titulo: "Regreso a Marrakech", 
-            desc: "Viaje de vuelta con llegada aproximada a las 21:00. Regreso a tu hotel con recuerdos inolvidables de la ciudad imperial.",
-            duration: "4h de regreso",
+            titulo: msg.titulo9, 
+            desc: msg.desc9,
+            duration: msg.duration8,
             icon: (
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 10v2" />
@@ -582,7 +565,7 @@ export default function MeknesPage() {
                 <div className="hidden md:flex items-start justify-between gap-4 mb-4">
                   <div>
                     <span className="text-xs font-bold text-orange-500 tracking-widest uppercase mb-1 block">
-                      Paso {String(index + 1).padStart(2, '0')}
+                      {msg.span7}{" "}{String(index + 1).padStart(2, '0')}
                     </span>
                     <h3 className="text-2xl font-bold text-neutral-900 leading-tight group-hover:text-neutral-800 transition-colors">
                       {item.titulo}
@@ -603,7 +586,7 @@ export default function MeknesPage() {
                 {index < 8 && (
                   <div className="mt-6 flex items-center gap-2 text-orange-500 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-500">
                     <div className="h-px w-8 bg-orange-300" />
-                    <span className="text-xs font-bold uppercase tracking-wider">Continuar viaje</span>
+                    <span className="text-xs font-bold uppercase tracking-wider">{msg.span8}</span>
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
                     </svg>
@@ -621,8 +604,8 @@ export default function MeknesPage() {
       <section className="py-24 bg-gray-50">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center mb-16">
-            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">Detalles</span>
-            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">Qué Incluye la Excursión</h2>
+            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">{msg.span9}</span>
+            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">{msg.h25}</h2>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
@@ -632,17 +615,17 @@ export default function MeknesPage() {
                 <div className="w-10 h-10 rounded-xl bg-green-50 flex items-center justify-center">
                   <Icon.Check className="w-5 h-5 text-green-600" />
                 </div>
-                <h3 className="text-2xl font-bold">Incluido</h3>
+                <h3 className="text-2xl font-bold">{msg.h31}</h3>
               </div>
               <ul className="space-y-3">
                 {[
-                  "Transporte ida y vuelta desde Marrakech",
-                  "Guía local profesional en español",
-                  "Almuerzo tradicional marroquí",
-                  "Visita guiada a todos los monumentos",
-                  "Entrada al mausoleo de Moulay Ismail",
-                  "Recorrido por la medina histórica",
-                  "Seguro de viaje",
+                  msg.text8,
+                  msg.text9,
+                  msg.text10,
+                  msg.text11,
+                  msg.text12,
+                  msg.text13,
+                  msg.text14,
                 ].map((t) => (
                   <li key={t} className="flex items-start gap-3">
                     <div className="w-6 h-6 rounded-full bg-green-50 flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -659,15 +642,15 @@ export default function MeknesPage() {
                 <div className="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center">
                   <Icon.Alert className="w-5 h-5 text-orange-600" />
                 </div>
-                <h3 className="text-2xl font-bold">No incluido</h3>
+                <h3 className="text-2xl font-bold">{msg.h32}</h3>
               </div>
               <ul className="space-y-3">
                 {[
-                  "Propinas (opcionales)",
-                  "Compras personales y artesanía",
-                  "Bebidas adicionales",
-                  "Entradas a museos adicionales",
-                  "Actividades opcionales",
+                  msg.text15,
+                  msg.text16,
+                  msg.text17,
+                  msg.text18,
+                  msg.text19,
                 ].map((t) => (
                   <li key={t} className="flex items-start gap-3">
                     <div className="w-6 h-6 rounded-full bg-orange-50 flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -696,27 +679,24 @@ export default function MeknesPage() {
     <div className="text-center mb-20">
       <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-500 font-semibold uppercase tracking-wider text-xs">
         <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
-        Preparativos
-      </span>
+        {msg.span10}</span>
       <h2 className="mt-5 text-4xl md:text-6xl font-bold tracking-tight bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-600 bg-clip-text text-transparent">
-        Qué Llevar
-      </h2>
+        {msg.h26}</h2>
       <p className="mt-4 text-neutral-500 max-w-xl mx-auto">
-        Todo lo que necesitas para disfrutar al máximo de la experiencia.
-      </p>
+        {msg.p8}</p>
     </div>
 
     {/* Grid de items */}
     <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
       {[
-        { icon: Icon.Shoe, item: "Calzado cómodo", desc: "Para caminar sin parar" },
-        { icon: Icon.Jacket, item: "Chaqueta ligera", desc: "Las noches refrescan" },
-        { icon: Icon.Camera, item: "Cámara fotográfica", desc: "Captura cada momento" },
-        { icon: Icon.Wallet, item: "Dinero en efectivo", desc: "Para imprevistos" },
-        { icon: Icon.Sun, item: "Gafas de sol", desc: "Protege tu mirada" },
-        { icon: Icon.Droplet, item: "Botella de agua", desc: "Mantente hidratado" },
-        { icon: Icon.Compass, item: "Protector solar", desc: "Cuida tu piel" },
-        { icon: Icon.Sparkles, item: "Ropa cómoda", desc: "Muévete con libertad" },
+        { icon: Icon.Shoe, item: msg.item1, desc: msg.desc10 },
+        { icon: Icon.Jacket, item: msg.item2, desc: msg.desc11 },
+        { icon: Icon.Camera, item: msg.item3, desc: msg.desc12 },
+        { icon: Icon.Wallet, item: msg.item4, desc: msg.desc13 },
+        { icon: Icon.Sun, item: msg.item5, desc: msg.desc14 },
+        { icon: Icon.Droplet, item: msg.item6, desc: msg.desc15 },
+        { icon: Icon.Compass, item: msg.item7, desc: msg.desc16 },
+        { icon: Icon.Sparkles, item: msg.item8, desc: msg.desc17 },
       ].map((item, index) => (
         <div
           key={index}
@@ -747,7 +727,7 @@ export default function MeknesPage() {
 
             {/* Flecha decorativa */}
             <div className="mt-4 flex items-center gap-2 text-orange-500 opacity-0 group-hover:opacity-100 translate-x-[-8px] group-hover:translate-x-0 transition-all duration-500">
-              <span className="text-xs font-semibold uppercase tracking-wider">Listo</span>
+              <span className="text-xs font-semibold uppercase tracking-wider">{msg.span11}</span>
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
               </svg>
@@ -762,8 +742,8 @@ export default function MeknesPage() {
       <section className="py-24 bg-gray-50">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center mb-16">
-            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">Galería</span>
-            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">Galería de Fotos</h2>
+            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">{msg.span12}</span>
+            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">{msg.h27}</h2>
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -776,7 +756,7 @@ export default function MeknesPage() {
               <div key={index} className="group relative h-64 rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500">
                 <Image
                   src={src}
-                  alt={`Meknes ${index + 1}`}
+                  alt={fmt(msg.alt4, index + 1)}
                   fill
                   className="object-cover group-hover:scale-110 transition duration-700"
                 />
@@ -791,65 +771,65 @@ export default function MeknesPage() {
 <section className="py-24">
   <div className="mx-auto max-w-7xl px-6">
     <div className="text-center mb-16">
-      <span className="text-purple-500 font-semibold uppercase tracking-wider text-sm">Opiniones</span>
-      <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">Lo que dicen nuestros viajeros</h2>
+      <span className="text-purple-500 font-semibold uppercase tracking-wider text-sm">{msg.span13}</span>
+      <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">{msg.h28}</h2>
     </div>
 
     {/* Grid de Testimonios - 6 reseñas Meknes */}
     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
       {[
   { 
-    nombre: "Gonzalo Vázquez", 
-    pais: "España", 
+    nombre: msg.nombre1, 
+    pais: msg.pais1, 
     avatar: "GV",
-    texto: "La visita a Meknes fue una gran sorpresa. Bab Mansour es impresionante y la medina tiene mucho encanto. Es una ciudad tranquila y con mucha historia, perfecta para descubrir sin prisas.", 
+    texto: msg.texto1, 
     rating: 5,
-    fecha: "Hace 2 semanas",
+    fecha: msg.fecha1,
     destacado: true
   },
   { 
-    nombre: "Teresa Flores", 
-    pais: "España", 
+    nombre: msg.nombre2, 
+    pais: msg.pais1, 
     avatar: "TF",
-    texto: "Me encantó el mausoleo de Moulay Ismail y la explicación del guía fue muy interesante. Meknes es una ciudad elegante y menos masificada. Sin duda, merece mucho la pena.", 
+    texto: msg.texto2, 
     rating: 5,
-    fecha: "Hace 1 mes",
+    fecha: msg.fecha2,
     destacado: false
   },
   { 
-    nombre: "Emilio Sanz", 
-    pais: "España", 
+    nombre: msg.nombre3, 
+    pais: msg.pais1, 
     avatar: "ES",
-    texto: "Una excursión muy completa desde Marrakech. Los monumentos, las murallas y el ambiente local me parecieron auténticos. También disfrutamos del tiempo libre para pasear por los zocos.", 
+    texto: msg.texto3, 
     rating: 5,
-    fecha: "Hace 3 semanas",
+    fecha: msg.fecha3,
     destacado: true
   },
   { 
-    nombre: "Beatriz Nieto", 
-    pais: "España", 
+    nombre: msg.nombre4, 
+    pais: msg.pais1, 
     avatar: "BN",
-    texto: "Meknes me sorprendió por su historia y su arquitectura. La plaza y las puertas monumentales son preciosas. El tour estuvo muy bien organizado y el guía fue muy amable.", 
+    texto: msg.texto4, 
     rating: 5,
-    fecha: "Hace 1 semana",
+    fecha: msg.fecha4,
     destacado: false
   },
   { 
-    nombre: "Hugo Lozano", 
-    pais: "España", 
+    nombre: msg.nombre5, 
+    pais: msg.pais1, 
     avatar: "HL",
-    texto: "Si te gusta la historia, Meknes es imprescindible. La ciudad imperial tiene rincones preciosos y un ambiente muy agradable. Fue una visita diferente y muy enriquecedora.", 
+    texto: msg.texto5, 
     rating: 5,
-    fecha: "Hace 2 meses",
+    fecha: msg.fecha5,
     destacado: true
   },
   { 
-    nombre: "Clara Montero", 
-    pais: "España", 
+    nombre: msg.nombre6, 
+    pais: msg.pais1, 
     avatar: "CM",
-    texto: "Pasamos un día estupendo conociendo Meknes. Todo estaba muy bien planificado, el transporte fue cómodo y la visita guiada muy clara. La ciudad tiene mucho encanto y es muy fotogénica.", 
+    texto: msg.texto6, 
     rating: 5,
-    fecha: "Hace 3 días",
+    fecha: msg.fecha6,
     destacado: false
   }
 ].map((t, index) => (
@@ -868,8 +848,7 @@ export default function MeknesPage() {
                 <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
                   <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                 </svg>
-                Recomendado
-              </span>
+                {msg.span14}</span>
             </div>
           )}
 
@@ -936,13 +915,12 @@ export default function MeknesPage() {
 
    {/* CTA Final */}
 <div className="mt-16 text-center">
-  <p className="text-gray-600 mb-6">¿Listo para explorar la ciudad imperial de Meknes?</p>
+  <p className="text-gray-600 mb-6">{msg.p9}</p>
   <a 
     href="/excursions/meknes" 
     className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-purple-500 to-indigo-600 text-white font-semibold rounded-full shadow-lg shadow-purple-500/30 hover:shadow-xl hover:shadow-purple-500/40 hover:-translate-y-1 transition-all duration-300 cursor-pointer"
   >
-    Descubre Meknes
-    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    {msg.a1}<svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
     </svg>
   </a>
@@ -955,22 +933,22 @@ export default function MeknesPage() {
       <section className="py-24 bg-gray-50">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center mb-16">
-            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">Tarifas</span>
-            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">Precios y Opciones</h2>
+            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">{msg.span15}</span>
+            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">{msg.h29}</h2>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
 
             <div className="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl transition">
-              <h3 className="text-2xl font-bold mb-2">Individual</h3>
-              <p className="text-gray-600 mb-6">Para viajeros solos</p>
+              <h3 className="text-2xl font-bold mb-2">{msg.h33}</h3>
+              <p className="text-gray-600 mb-6">{msg.p10}</p>
               <div className="flex items-baseline gap-1 mb-2">
                 <p className="text-5xl font-bold text-gray-900">60</p>
                 <p className="text-xl text-gray-500">€</p>
               </div>
-              <p className="text-gray-500 mb-6">por persona</p>
+              <p className="text-gray-500 mb-6">{msg.p11}</p>
               <ul className="space-y-2 text-gray-700 mb-8">
-                {["Grupo compartido", "Guía en español", "Almuerzo incluido"].map((l) => (
+                {[msg.text20, msg.text21, msg.text22].map((l) => (
                   <li key={l} className="flex items-center gap-2">
                     <Icon.Check className="w-4 h-4 text-green-600" />
                     <span>{l}</span>
@@ -978,23 +956,21 @@ export default function MeknesPage() {
                 ))}
               </ul>
               <Link href="/contacto" className="block text-center bg-gray-900 text-white py-3 rounded-full font-semibold hover:bg-black transition">
-                Reservar
-              </Link>
+                {msg.link3}</Link>
             </div>
 
             <div className="relative bg-gradient-to-br from-orange-500 to-orange-600 p-8 rounded-3xl shadow-2xl shadow-orange-500/30 md:scale-105">
               <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-white text-orange-600 text-xs font-bold px-4 py-1.5 rounded-full shadow">
-                MÁS POPULAR
-              </div>
-              <h3 className="text-2xl font-bold mb-2 text-white">Pareja</h3>
-              <p className="text-orange-100 mb-6">Para 2 personas</p>
+                {msg.div1}</div>
+              <h3 className="text-2xl font-bold mb-2 text-white">{msg.h34}</h3>
+              <p className="text-orange-100 mb-6">{msg.p12}</p>
               <div className="flex items-baseline gap-1 mb-2">
                 <p className="text-5xl font-bold text-white">110</p>
                 <p className="text-xl text-orange-100">€</p>
               </div>
-              <p className="text-orange-100 mb-6">por pareja</p>
+              <p className="text-orange-100 mb-6">{msg.p13}</p>
               <ul className="space-y-2 text-white mb-8">
-                {["Todo lo del individual", "Ahorra 10€", "Atención personalizada"].map((l) => (
+                {[msg.text23, msg.text24, msg.text25].map((l) => (
                   <li key={l} className="flex items-center gap-2">
                     <Icon.Check className="w-4 h-4 text-white" />
                     <span>{l}</span>
@@ -1002,20 +978,19 @@ export default function MeknesPage() {
                 ))}
               </ul>
               <Link href="/contacto" className="block text-center bg-white text-orange-600 py-3 rounded-full font-bold hover:bg-gray-100 transition">
-                Reservar
-              </Link>
+                {msg.link3}</Link>
             </div>
 
             <div className="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl transition">
-              <h3 className="text-2xl font-bold mb-2">Privado</h3>
-              <p className="text-gray-600 mb-6">Tour exclusivo</p>
+              <h3 className="text-2xl font-bold mb-2">{msg.h35}</h3>
+              <p className="text-gray-600 mb-6">{msg.p14}</p>
               <div className="flex items-baseline gap-1 mb-2">
                 <p className="text-5xl font-bold text-gray-900">200</p>
                 <p className="text-xl text-gray-500">€</p>
               </div>
-              <p className="text-gray-500 mb-6">hasta 6 personas</p>
+              <p className="text-gray-500 mb-6">{msg.p15}</p>
               <ul className="space-y-2 text-gray-700 mb-8">
-                {["Vehículo privado", "Horario flexible", "Itinerario personalizable"].map((l) => (
+                {[msg.text26, msg.text27, msg.text28].map((l) => (
                   <li key={l} className="flex items-center gap-2">
                     <Icon.Check className="w-4 h-4 text-green-600" />
                     <span>{l}</span>
@@ -1023,8 +998,7 @@ export default function MeknesPage() {
                 ))}
               </ul>
               <Link href="/contacto" className="block text-center bg-gray-900 text-white py-3 rounded-full font-semibold hover:bg-black transition">
-                Reservar
-              </Link>
+                {msg.link3}</Link>
             </div>
 
           </div>
@@ -1044,27 +1018,24 @@ export default function MeknesPage() {
     <div className="text-center mb-20">
       <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-500 font-semibold uppercase tracking-wider text-xs backdrop-blur-sm">
         <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
-        Dudas
-      </span>
+        {msg.span16}</span>
       <h2 className="mt-6 text-4xl md:text-6xl font-bold tracking-tight bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-600 bg-clip-text text-transparent">
-        Preguntas Frecuentes
-      </h2>
+        {msg.h210}</h2>
       <p className="mt-5 text-lg text-neutral-500 max-w-2xl mx-auto leading-relaxed">
-        Resolvemos todas tus dudas para que disfrutes de la experiencia imperial sin preocupaciones.
-      </p>
+        {msg.p16}</p>
     </div>
 
     {/* Lista de FAQs */}
     <div className="space-y-4">
       {[
-        { q: "Es muy largo el viaje desde Marrakech?", a: "El viaje dura aproximadamente 2.5 horas desde Marrakech hasta Meknes. El trayecto es cómodo y ofrecemos paradas para descansar y tomar fotos en el camino." },
-        { q: "Se puede entrar al mausoleo siendo no musulmán?", a: "Sí, el mausoleo de Moulay Ismail es una de las pocas mezquitas de Marruecos abiertas a visitantes no musulmanes. Es una experiencia única y muy respetuosa." },
-        { q: "Es seguro caminar por la medina?", a: "Sí, la medina de Meknes es segura y mucho menos turística que otras ciudades. Con el guía local, podrás explorar los zocos con total tranquilidad y descubrir rincones auténticos." },
-        { q: "Puedo ir con niños?", a: "Sí, la excursión es apta para niños. Es una experiencia educativa donde aprenderán sobre la historia imperial de Marruecos. Los monumentos les impresionarán." },
-        { q: "Qué pasa si llueve?", a: "La excursión se realiza incluso con lluvia ligera. En caso de condiciones meteorológicas extremas, te ofrecemos cambio de fecha o reembolso completo." },
-        { q: "Hay opciones vegetarianas en el almuerzo?", a: "Sí, ofrecemos opciones vegetarianas y veganas. Por favor, indícanos tus preferencias alimentarias al reservar." },
-        { q: "Cuál es la política de cancelación?", a: "Cancelación gratuita hasta 24 horas antes. Cancelaciones posteriores tienen un cargo del 50%." },
-        { q: "Meknes es menos turística que otras ciudades?", a: "Exactamente. Meknes es mucho más auténtica y menos masificada que Marrakech o Fès. Ofrece una experiencia más tranquila y genuina del Marruecos imperial." },
+        { q: msg.q1, a: msg.a2 },
+        { q: msg.q2, a: msg.a3 },
+        { q: msg.q3, a: msg.a4 },
+        { q: msg.q4, a: msg.a5 },
+        { q: msg.q5, a: msg.a6 },
+        { q: msg.q6, a: msg.a7 },
+        { q: msg.q7, a: msg.a8 },
+        { q: msg.q8, a: msg.a9 },
       ].map((faq, index) => (
         <details
           key={index}
@@ -1117,20 +1088,20 @@ export default function MeknesPage() {
       <section className="py-24 bg-gray-50">
         <div className="mx-auto max-w-7xl px-6 text-center">
 
-          <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">Esenciales</span>
-          <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">Lo más destacado</h2>
+          <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">{msg.span17}</span>
+          <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">{msg.h211}</h2>
 
           <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4">
 
             {[
-              { icon: Icon.Gate, title: "Bab Mansour" },
-              { icon: Icon.Building, title: "Medina histórica" },
-              { icon: Icon.Crown, title: "Ciudad imperial" },
-              { icon: Icon.Landmark, title: "Arquitectura marroquí" },
-              { icon: Icon.Scroll, title: "Historia rica" },
-              { icon: Icon.Eye, title: "Murallas antiguas" },
-              { icon: Icon.User, title: "Cultura local" },
-              { icon: Icon.Sparkles, title: "Experiencia cultural" },
+              { icon: Icon.Gate, title: msg.title1 },
+              { icon: Icon.Building, title: msg.title4 },
+              { icon: Icon.Crown, title: msg.title5 },
+              { icon: Icon.Landmark, title: msg.title6 },
+              { icon: Icon.Scroll, title: msg.title7 },
+              { icon: Icon.Eye, title: msg.title8 },
+              { icon: Icon.User, title: msg.title9 },
+              { icon: Icon.Sparkles, title: msg.title10 },
             ].map((item) => (
               <div key={item.title} className="group p-6 bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-lg hover:border-orange-200 hover:-translate-y-1 transition-all duration-300">
                 <div className="w-12 h-12 mx-auto rounded-xl bg-orange-50 flex items-center justify-center mb-3 group-hover:bg-orange-500 transition">
@@ -1158,19 +1129,17 @@ export default function MeknesPage() {
         <div className="relative text-center text-white max-w-3xl mx-auto px-6">
 
           <h2 className="text-4xl md:text-6xl font-bold tracking-tight">
-            Reserva tu excursión a <span className="bg-gradient-to-r from-orange-400 to-amber-300 bg-clip-text text-transparent">Meknes</span>
+            {msg.h212}{" "}<span className="bg-gradient-to-r from-orange-400 to-amber-300 bg-clip-text text-transparent">{msg.span2}</span>
           </h2>
 
           <p className="mt-6 text-lg md:text-xl text-gray-200 leading-relaxed">
-            Descubre la historia de una ciudad imperial única en Marruecos.
-          </p>
+            {msg.p17}</p>
 
           <Link
             href="/contacto"
             className="mt-10 inline-flex items-center gap-2 bg-orange-500 px-10 py-5 rounded-full font-bold shadow-lg shadow-orange-500/40 hover:bg-orange-600 hover:shadow-orange-500/60 transition"
           >
-            Reservar ahora
-            <Icon.ArrowRight className="w-5 h-5" />
+            {msg.link4}<Icon.ArrowRight className="w-5 h-5" />
           </Link>
 
         </div>
@@ -1179,3 +1148,7 @@ export default function MeknesPage() {
     </main>
   );
 }
+
+// ===== Textos por idioma (locales/*/pages/excursions/meknes.ts) =====
+type Messages = typeof messagesEs
+const MESSAGES: Record<Locale, Messages> = { es: messagesEs, en: messagesEn }

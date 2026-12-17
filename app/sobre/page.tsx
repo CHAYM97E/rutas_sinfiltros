@@ -24,229 +24,11 @@ import {
   Route,
   Sun,
 } from "lucide-react"
+import { useLocale, type Locale } from "@/lib/i18n"
+import { es as messagesEs } from "@/locales/es/pages/sobre"
+import { en as messagesEn } from "@/locales/en/pages/sobre"
 
 const WHATSAPP = "https://wa.me/212682986510"
-
-const values = [
-  {
-    icon: ShieldCheck,
-    number: "01",
-    title: "Confianza y tranquilidad",
-    text: "Organizamos cada etapa con atención personalizada, comunicación clara y un equipo local que conoce las rutas.",
-  },
-  {
-    icon: Globe2,
-    number: "02",
-    title: "Marruecos auténtico",
-    text: "Descubre las tradiciones, los paisajes y la vida cotidiana a través de una mirada local.",
-  },
-  {
-    icon: Sparkles,
-    number: "03",
-    title: "Viajes a tu medida",
-    text: "Adaptamos las rutas a tus fechas, tus intereses y tu ritmo para que cada viaje tenga su propia personalidad.",
-  },
-  {
-    icon: Mountain,
-    number: "04",
-    title: "Raíces amazigh",
-    text: "Compartimos la cultura, la hospitalidad y las historias de nuestra tierra con respeto y cercanía.",
-  },
-]
-
-const services = [
-  {
-    icon: Sun,
-    title: "Aventuras en el Sahara",
-    text: "Explora las dunas de Merzouga, contempla la puesta de sol y descubre la magia de una noche en el desierto.",
-    image: "/excursion/merzouga/merzouga3.webp",
-    number: "01",
-  },
-  {
-    icon: Compass,
-    title: "Rutas privadas",
-    text: "Recorre Marruecos con itinerarios flexibles, paradas panorámicas y tiempo para disfrutar de cada lugar.",
-    image: "/excursion/hero exu.webp",
-    number: "02",
-  },
-  {
-    icon: Globe2,
-    title: "Ciudades y cultura",
-    text: "Descubre medinas históricas, zocos, arquitectura tradicional y la diversidad de las ciudades imperiales.",
-    image: "/excursion/meknes/meknes2.webp",
-    number: "03",
-  },
-  {
-    icon: Mountain,
-    title: "Naturaleza y Atlas",
-    text: "Conoce valles, montañas, pueblos tradicionales y paisajes que muestran otra cara de Marruecos.",
-    image: "/excursion/azrou/azrou1.webp",
-    number: "04",
-  },
-  {
-    icon: Heart,
-    title: "Escapadas especiales",
-    text: "Creamos propuestas para parejas, familias y viajeros que buscan compartir momentos inolvidables.",
-    image: "/excursion/agafay/agafay3.webp",
-    number: "05",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Transporte privado",
-    text: "Organizamos desplazamientos privados para que disfrutes del recorrido con comodidad y flexibilidad.",
-    image: "/tourpic/Privatecar.webp",
-    number: "06",
-  },
-]
-
-const milestones = [
-  {
-    year: "2014",
-    title: "Nuestras raíces",
-    text: "La historia comienza en Merzouga, entre el paisaje del Sahara y la cultura amazigh.",
-  },
-  {
-    year: "2018",
-    title: "Compartimos nuestra tierra",
-    text: "Empezamos a recibir viajeros y a descubrir juntos los lugares que hacen especial a Marruecos.",
-  },
-  {
-    year: "2020",
-    title: "Nace Ruta Sin Filtros",
-    text: "Tomamos forma como proyecto para ofrecer una manera más cercana y personal de viajar.",
-  },
-  {
-    year: "Hoy",
-    title: "Seguimos explorando",
-    text: "Continuamos creando rutas personalizadas y compartiendo nuestra pasión por Marruecos.",
-  },
-]
-
-const team = [
-  {
-    name: "Ibrahim",
-    role: "Fundador y guía principal",
-    initials: "IB",
-    image: "",
-    text: "Nacido en Merzouga, apasionado por compartir la cultura, la hospitalidad y los paisajes de su tierra.",
-  },
-  {
-    name: "Youssef",
-    role: "Guía del Sahara",
-    initials: "YO",
-    image: "",
-    text: "Conoce el entorno del desierto y ayuda a los viajeros a descubrirlo desde una perspectiva local.",
-  },
-  {
-    name: "Mohamed",
-    role: "Coordinación de viajes",
-    initials: "MO",
-    image: "",
-    text: "Colabora en la organización de rutas para que cada etapa del viaje tenga sentido.",
-  },
-]
-
-const gallery = [
-  {
-    src: "/excursion/agafay/agafay3.webp",
-    alt: "Paisajes del desierto de Agafay",
-    label: "El desierto",
-    size: "large",
-  },
-  {
-    src: "/excursion/ouzoud/ouzoud5.webp",
-    alt: "Cascadas de Ouzoud",
-    label: "Naturaleza",
-    size: "small",
-  },
-  {
-    src: "/excursion/chefchaouen/chefchaouen3.webp",
-    alt: "Calles azules de Chefchaouen",
-    label: "Cultura",
-    size: "small",
-  },
-  {
-    src: "/excursion/merzouga/merzouga3.webp",
-    alt: "Dunas del Sahara en Merzouga",
-    label: "Sahara",
-    size: "wide",
-  },
-]
-
-const faqs = [
-  {
-    q: "¿Qué es Ruta Sin Filtros?",
-    a: "Somos un proyecto de viajes centrado en descubrir Marruecos a través de experiencias locales, rutas privadas y una atención cercana.",
-  },
-  {
-    q: "¿Organizáis viajes privados y personalizados?",
-    a: "Sí, podemos preparar una propuesta adaptada a tus fechas, el número de viajeros, tus intereses y el tiempo disponible. Los servicios concretos se confirman antes de reservar.",
-  },
-  {
-    q: "¿Desde qué ciudades podemos empezar?",
-    a: "Las posibilidades dependen de la ruta elegida. Podemos estudiar salidas desde destinos como Marrakech, Fez, Casablanca o Tánger, según el itinerario.",
-  },
-  {
-    q: "¿Cuánto dura un viaje por Marruecos?",
-    a: "Hay escapadas cortas y circuitos de varios días. Si quieres combinar ciudades, montañas y el Sahara, conviene reservar tiempo suficiente para disfrutar de los trayectos.",
-  },
-  {
-    q: "¿Cómo puedo solicitar un presupuesto?",
-    a: "Puedes escribirnos por WhatsApp o desde la página de contacto. Indícanos tus fechas, el número de personas y los lugares que te gustaría visitar.",
-  },
-]
-
-function FadeIn({
-  children,
-  delay = 0,
-  className = "",
-}: {
-  children: ReactNode
-  delay?: number
-  className?: string
-}) {
-  const ref = useRef<HTMLDivElement>(null)
-  const [visible, setVisible] = useState(false)
-
-  useEffect(() => {
-    const element = ref.current
-    if (!element) return
-
-    if (!("IntersectionObserver" in window)) {
-  return
-}
-
-    let timer: ReturnType<typeof setTimeout> | undefined
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          timer = setTimeout(() => setVisible(true), delay)
-          observer.disconnect()
-        }
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
-    )
-
-    observer.observe(element)
-
-    return () => {
-      observer.disconnect()
-      if (timer) clearTimeout(timer)
-    }
-  }, [delay])
-
-  return (
-    <div
-      ref={ref}
-      className={`transition-all duration-700 ease-out ${
-        visible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
-      } ${className}`}
-    >
-      {children}
-    </div>
-  )
-}
 
 function SectionHeading({
   eyebrow,
@@ -297,6 +79,10 @@ function SectionHeading({
 }
 
 export default function AboutPage() {
+  const __locale = useLocale()
+  const msg = MESSAGES[__locale]
+  const { FadeIn, values, services, milestones, gallery, team, faqs } = CONTENT[__locale]
+
   const [openFaq, setOpenFaq] = useState<number | null>(0)
 
   return (
@@ -305,7 +91,7 @@ export default function AboutPage() {
       <section className="relative flex min-h-[720px] items-center overflow-hidden bg-[#30271e] md:min-h-[850px]">
         <Image
           src="/images/atlas-mountains.webp"
-          alt="Paisajes de las montañas del Atlas en Marruecos"
+          alt={msg.alt5}
           fill
           priority
           sizes="100vw"
@@ -319,24 +105,19 @@ export default function AboutPage() {
           <FadeIn delay={100}>
             <div className="mb-8 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.32em] text-orange-200 md:text-xs">
               <span className="h-px w-10 bg-orange-300" />
-              Una forma diferente de viajar
-            </div>
+              {msg.div1}</div>
           </FadeIn>
 
           <FadeIn delay={200}>
             <h1 className="max-w-5xl font-serif text-6xl font-normal leading-[0.98] tracking-tight text-white sm:text-7xl md:text-8xl lg:text-[110px]">
-              Marruecos
-              <br />
-              <span className="italic text-orange-200">Sin Filtros.</span>
+              {msg.h11}<br />
+              <span className="italic text-orange-200">{msg.span1}</span>
             </h1>
           </FadeIn>
 
           <FadeIn delay={350}>
             <p className="mt-8 max-w-2xl text-base leading-8 text-white/75 sm:text-lg md:text-xl">
-              Somos un equipo local con raíces en Merzouga. Compartimos la
-              cultura amazigh, los paisajes y la hospitalidad de Marruecos a
-              través de viajes personales, auténticos y llenos de significado.
-            </p>
+              {msg.p1}</p>
           </FadeIn>
 
           <FadeIn delay={450}>
@@ -345,8 +126,7 @@ export default function AboutPage() {
                 href="/contacto"
                 className="group inline-flex min-h-14 items-center justify-center gap-3 bg-[#d98b45] px-8 text-sm font-semibold text-white transition-colors hover:bg-[#bd7130]"
               >
-                Diseña tu viaje
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                {msg.link1}<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
 
               <a
@@ -356,29 +136,25 @@ export default function AboutPage() {
                 className="inline-flex min-h-14 items-center justify-center gap-3 border border-white/35 bg-white/5 px-8 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:bg-white/15"
               >
                 <Phone className="h-4 w-4" />
-                Hablemos por WhatsApp
-              </a>
+                {msg.a6}</a>
             </div>
           </FadeIn>
 
           <div className="mt-16 flex flex-wrap gap-x-8 gap-y-4 border-t border-white/20 pt-7 text-xs tracking-wide text-white/70 sm:gap-x-12">
             <span className="flex items-center gap-2">
               <MapPin className="h-4 w-4 text-orange-200" />
-              Raíces en Merzouga
-            </span>
+              {msg.span2}</span>
             <span className="flex items-center gap-2">
               <Compass className="h-4 w-4 text-orange-200" />
-              Rutas personalizadas
-            </span>
+              {msg.span3}</span>
             <span className="flex items-center gap-2">
               <Heart className="h-4 w-4 text-orange-200" />
-              Hospitalidad local
-            </span>
+              {msg.span4}</span>
           </div>
         </div>
 
         <div className="absolute bottom-8 right-6 hidden items-center gap-3 text-[9px] uppercase tracking-[0.3em] text-white/60 md:flex md:right-12">
-          <span>Conoce nuestra historia</span>
+          <span>{msg.span5}</span>
           <div className="h-10 w-px bg-white/40" />
         </div>
       </section>
@@ -390,7 +166,7 @@ export default function AboutPage() {
             <div className="relative aspect-[4/5] overflow-hidden bg-stone-200">
               <Image
                 src="/images/ibra.webp"
-                alt="Ibrahim, fundador de Ruta Sin Filtros"
+                alt={msg.alt6}
                 fill
                 sizes="(max-width: 1024px) 100vw, 42vw"
                 className="object-cover transition-transform duration-1000 hover:scale-105"
@@ -400,11 +176,9 @@ export default function AboutPage() {
             <div className="absolute -bottom-6 right-3 max-w-[260px] bg-[#29251f] p-6 text-white shadow-xl sm:-right-6 sm:p-8">
               <Quote className="mb-4 h-6 w-6 text-orange-300" />
               <p className="font-serif text-xl italic leading-snug sm:text-2xl">
-                No vendemos viajes, creamos recuerdos.
-              </p>
+                {msg.p2}</p>
               <p className="mt-4 text-[9px] uppercase tracking-[0.2em] text-white/50">
-                Ibrahim · Fundador
-              </p>
+                {msg.p3}</p>
             </div>
 
             <div className="absolute -left-3 -top-3 -z-10 h-full w-full border border-[#d8b58e] sm:-left-5 sm:-top-5" />
@@ -412,54 +186,40 @@ export default function AboutPage() {
 
           <FadeIn delay={150} className="lg:col-span-7">
             <SectionHeading
-              eyebrow="Nuestra historia"
-              title="Un viaje que empieza"
-              accent="en casa."
-              description="Antes de ser una ruta, Marruecos es nuestro hogar."
+              eyebrow={msg.eyebrow1}
+              title={msg.title15}
+              accent={msg.accent1}
+              description={msg.description1}
             />
 
             <div className="mt-8 space-y-5 text-base leading-8 text-stone-600">
               <p>
-                Ruta Sin Filtros nace de una conexión real con Merzouga y el
-                sur de Marruecos. Crecimos rodeados de paisajes desérticos,
-                tradiciones amazigh y una cultura donde recibir al viajero es
-                mucho más que ofrecer un servicio.
-              </p>
+                {msg.p4}</p>
               <p>
-                Queremos que conozcas el país más allá de las fotografías:
-                sus personas, sus sabores, sus caminos y las pequeñas
-                experiencias que terminan convirtiéndose en los mejores
-                recuerdos.
-              </p>
+                {msg.p5}</p>
               <p>
-                Por eso damos importancia a escuchar lo que buscas, diseñar
-                itinerarios con sentido y compartir nuestra tierra con
-                cercanía, respeto y atención a los detalles.
-              </p>
+                {msg.p6}</p>
             </div>
 
             <Link
               href="/tours"
               className="group mt-9 inline-flex items-center gap-3 border-b border-[#b66a32] pb-2 text-sm font-semibold text-[#8c512b] transition-colors hover:text-[#bd7130]"
             >
-              Explora nuestros viajes
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              {msg.link2}<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
 
             <div className="mt-12 grid grid-cols-2 gap-6 border-t border-stone-200 pt-8">
               <div>
                 <Heart className="mb-4 h-6 w-6 text-[#b66a32]" />
-                <h3 className="font-serif text-xl">Trato cercano</h3>
+                <h3 className="font-serif text-xl">{msg.h31}</h3>
                 <p className="mt-2 text-sm leading-6 text-stone-500">
-                  Escuchamos tus ideas y tus preferencias.
-                </p>
+                  {msg.p7}</p>
               </div>
               <div>
                 <Compass className="mb-4 h-6 w-6 text-[#b66a32]" />
-                <h3 className="font-serif text-xl">Rutas con sentido</h3>
+                <h3 className="font-serif text-xl">{msg.h32}</h3>
                 <p className="mt-2 text-sm leading-6 text-stone-500">
-                  Más tiempo para descubrir, no solo para desplazarte.
-                </p>
+                  {msg.p8}</p>
               </div>
             </div>
           </FadeIn>
@@ -471,10 +231,10 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl">
           <FadeIn>
             <SectionHeading
-              eyebrow="Nuestra filosofía"
-              title="Viajar es mucho más"
-              accent="que llegar."
-              description="Creemos en descubrir con curiosidad, viajar con respeto y dejar espacio para que cada lugar nos sorprenda."
+              eyebrow={msg.eyebrow2}
+              title={msg.title16}
+              accent={msg.accent2}
+              description={msg.description2}
               light
             />
           </FadeIn>
@@ -507,17 +267,16 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl">
           <FadeIn className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
             <SectionHeading
-              eyebrow="Qué hacemos"
-              title="Experiencias creadas"
-              accent="para ti."
-              description="Distintas formas de descubrir Marruecos, con itinerarios que pueden adaptarse a tus intereses y al tiempo que tienes."
+              eyebrow={msg.eyebrow3}
+              title={msg.title17}
+              accent={msg.accent3}
+              description={msg.description3}
             />
             <Link
               href="/tours"
               className="group inline-flex shrink-0 items-center gap-2 self-start border-b border-stone-300 pb-2 text-sm font-semibold transition-colors hover:border-[#b66a32] md:self-auto"
             >
-              Ver los tours
-              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+              {msg.link3}<ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
             </Link>
           </FadeIn>
 
@@ -558,10 +317,10 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-12 lg:gap-20">
           <FadeIn className="lg:col-span-4">
             <SectionHeading
-              eyebrow="Nuestro recorrido"
-              title="Una historia"
-              accent="en movimiento."
-              description="Un proyecto que evoluciona con cada ruta, cada encuentro y cada viajero que descubre Marruecos con nosotros."
+              eyebrow={msg.eyebrow4}
+              title={msg.title18}
+              accent={msg.accent4}
+              description={msg.description4}
             />
           </FadeIn>
 
@@ -599,17 +358,16 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl">
           <FadeIn className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <SectionHeading
-              eyebrow="Marruecos en imágenes"
-              title="Lugares que se"
-              accent="quedan contigo."
-              description="Una pequeña muestra de los paisajes y destinos que inspiran nuestras rutas."
+              eyebrow={msg.eyebrow5}
+              title={msg.title19}
+              accent={msg.accent5}
+              description={msg.description5}
             />
             <Link
               href="/excursions"
               className="group inline-flex items-center gap-2 self-start text-sm font-semibold text-[#8c512b] md:self-auto"
             >
-              Descubre más lugares
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              {msg.link4}<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </FadeIn>
 
@@ -666,10 +424,10 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl">
           <FadeIn>
             <SectionHeading
-              eyebrow="Personas detrás de la ruta"
-              title="Un equipo local,"
-              accent="una misma pasión."
-              description="Personas que conocen la tierra, valoran sus tradiciones y trabajan para que descubras Marruecos de una forma más cercana."
+              eyebrow={msg.eyebrow6}
+              title={msg.title20}
+              accent={msg.accent6}
+              description={msg.description6}
             />
           </FadeIn>
 
@@ -714,10 +472,10 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12 lg:gap-20">
           <FadeIn className="lg:col-span-4">
             <SectionHeading
-              eyebrow="Preguntas frecuentes"
-              title="Antes de"
-              accent="empezar."
-              description="Aquí encontrarás algunas respuestas para preparar tu próxima aventura por Marruecos."
+              eyebrow={msg.eyebrow7}
+              title={msg.title21}
+              accent={msg.accent7}
+              description={msg.description7}
             />
 
             <a
@@ -727,8 +485,7 @@ export default function AboutPage() {
               className="mt-8 inline-flex items-center gap-3 text-sm font-semibold text-[#8c512b] hover:text-[#bd7130]"
             >
               <Phone className="h-4 w-4" />
-              ¿Tienes otra pregunta?
-              <ArrowUpRight className="h-4 w-4" />
+              {msg.a7}<ArrowUpRight className="h-4 w-4" />
             </a>
           </FadeIn>
 
@@ -785,7 +542,7 @@ export default function AboutPage() {
       <section className="relative isolate overflow-hidden bg-[#29251f] px-5 py-28 text-white sm:px-8 md:px-12 md:py-40">
         <Image
           src="/images/hero-desert.webp"
-          alt="Paisaje del Sahara al atardecer"
+          alt={msg.alt7}
           fill
           sizes="100vw"
           className="-z-20 object-cover opacity-30"
@@ -795,28 +552,23 @@ export default function AboutPage() {
         <FadeIn className="relative mx-auto max-w-5xl text-center">
           <p className="mb-7 flex items-center justify-center gap-3 text-[10px] font-semibold uppercase tracking-[0.32em] text-orange-200">
             <span className="h-px w-8 bg-orange-200" />
-            Tu historia puede empezar aquí
-            <span className="h-px w-8 bg-orange-200" />
+            {msg.p9}<span className="h-px w-8 bg-orange-200" />
           </p>
 
           <h2 className="font-serif text-5xl font-normal leading-[1.08] sm:text-6xl md:text-8xl">
-            Marruecos te espera.
-            <br />
-            <span className="italic text-orange-200">¿Nos vamos?</span>
+            {msg.h21}<br />
+            <span className="italic text-orange-200">{msg.span6}</span>
           </h2>
 
           <p className="mx-auto mt-7 max-w-2xl text-base leading-8 text-white/65 sm:text-lg">
-            Cuéntanos qué te gustaría descubrir. Juntos podemos dar forma a
-            una ruta que se adapte a ti y a tu manera de viajar.
-          </p>
+            {msg.p10}</p>
 
           <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
             <Link
               href="/contacto"
               className="group inline-flex min-h-14 items-center justify-center gap-3 bg-[#d98b45] px-9 text-sm font-semibold text-white transition-colors hover:bg-[#bd7130]"
             >
-              Hablemos de tu viaje
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              {msg.link5}<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
 
             <a
@@ -826,16 +578,253 @@ export default function AboutPage() {
               className="inline-flex min-h-14 items-center justify-center gap-3 border border-white/30 px-9 text-sm font-medium text-white transition-colors hover:bg-white/10"
             >
               <Phone className="h-4 w-4" />
-              Contactar por WhatsApp
-            </a>
+              {msg.a8}</a>
           </div>
 
           <div className="mt-12 flex items-center justify-center gap-2 text-xs text-white/50">
             <MapPin className="h-4 w-4" />
-            Merzouga · Marruecos
-          </div>
+            {msg.div2}</div>
         </FadeIn>
       </section>
     </main>
   )
 }
+
+
+// ===== Textos por idioma (locales/*/pages/sobre.ts) =====
+type Messages = typeof messagesEs
+const MESSAGES: Record<Locale, Messages> = { es: messagesEs, en: messagesEn }
+
+function buildContent(msg: Messages) {
+  
+  const values = [
+    {
+      icon: ShieldCheck,
+      number: "01",
+      title: msg.title1,
+      text: msg.text1,
+    },
+    {
+      icon: Globe2,
+      number: "02",
+      title: msg.title2,
+      text: msg.text2,
+    },
+    {
+      icon: Sparkles,
+      number: "03",
+      title: msg.title3,
+      text: msg.text3,
+    },
+    {
+      icon: Mountain,
+      number: "04",
+      title: msg.title4,
+      text: msg.text4,
+    },
+  ]
+  
+  
+  const services = [
+    {
+      icon: Sun,
+      title: msg.title5,
+      text: msg.text5,
+      image: "/excursion/merzouga/merzouga3.webp",
+      number: "01",
+    },
+    {
+      icon: Compass,
+      title: msg.title6,
+      text: msg.text6,
+      image: "/excursion/hero exu.webp",
+      number: "02",
+    },
+    {
+      icon: Globe2,
+      title: msg.title7,
+      text: msg.text7,
+      image: "/excursion/meknes/meknes2.webp",
+      number: "03",
+    },
+    {
+      icon: Mountain,
+      title: msg.title8,
+      text: msg.text8,
+      image: "/excursion/azrou/azrou1.webp",
+      number: "04",
+    },
+    {
+      icon: Heart,
+      title: msg.title9,
+      text: msg.text9,
+      image: "/excursion/agafay/agafay3.webp",
+      number: "05",
+    },
+    {
+      icon: ShieldCheck,
+      title: msg.title10,
+      text: msg.text10,
+      image: "/tourpic/Privatecar.webp",
+      number: "06",
+    },
+  ]
+  
+  
+  const milestones = [
+    {
+      year: "2014",
+      title: msg.title11,
+      text: msg.text11,
+    },
+    {
+      year: "2018",
+      title: msg.title12,
+      text: msg.text12,
+    },
+    {
+      year: "2020",
+      title: msg.title13,
+      text: msg.text13,
+    },
+    {
+      year: msg.year1,
+      title: msg.title14,
+      text: msg.text14,
+    },
+  ]
+  
+  
+  const team = [
+    {
+      name: "Ibrahim",
+      role: msg.litRole1,
+      initials: "IB",
+      image: "",
+      text: msg.text15,
+    },
+    {
+      name: "Youssef",
+      role: msg.litRole2,
+      initials: "YO",
+      image: "",
+      text: msg.text16,
+    },
+    {
+      name: "Mohamed",
+      role: msg.litRole3,
+      initials: "MO",
+      image: "",
+      text: msg.text17,
+    },
+  ]
+  
+  
+  const gallery = [
+    {
+      src: "/excursion/agafay/agafay3.webp",
+      alt: msg.alt1,
+      label: msg.label1,
+      size: "large",
+    },
+    {
+      src: "/excursion/ouzoud/ouzoud5.webp",
+      alt: msg.alt2,
+      label: msg.label2,
+      size: "small",
+    },
+    {
+      src: "/excursion/chefchaouen/chefchaouen3.webp",
+      alt: msg.alt3,
+      label: msg.label3,
+      size: "small",
+    },
+    {
+      src: "/excursion/merzouga/merzouga3.webp",
+      alt: msg.alt4,
+      label: msg.label4,
+      size: "wide",
+    },
+  ]
+  
+  
+  const faqs = [
+    {
+      q: msg.q1,
+      a: msg.a1,
+    },
+    {
+      q: msg.q2,
+      a: msg.a2,
+    },
+    {
+      q: msg.q3,
+      a: msg.a3,
+    },
+    {
+      q: msg.q4,
+      a: msg.a4,
+    },
+    {
+      q: msg.q5,
+      a: msg.a5,
+    },
+  ]
+  
+  
+  function FadeIn({
+    children,
+    delay = 0,
+    className = "",
+  }: {
+    children: ReactNode
+    delay?: number
+    className?: string
+  }) {
+    const ref = useRef<HTMLDivElement>(null)
+    const [visible, setVisible] = useState(false)
+  
+    useEffect(() => {
+      const element = ref.current
+      if (!element) return
+  
+      if (!("IntersectionObserver" in window)) {
+    return
+  }
+  
+      let timer: ReturnType<typeof setTimeout> | undefined
+  
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            timer = setTimeout(() => setVisible(true), delay)
+            observer.disconnect()
+          }
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+      )
+  
+      observer.observe(element)
+  
+      return () => {
+        observer.disconnect()
+        if (timer) clearTimeout(timer)
+      }
+    }, [delay])
+  
+    return (
+      <div
+        ref={ref}
+        className={`transition-all duration-700 ease-out ${
+          visible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
+        } ${className}`}
+      >
+        {children}
+      </div>
+    )
+  }
+
+  return { values, services, milestones, team, gallery, faqs, FadeIn }
+}
+type Content = ReturnType<typeof buildContent>
+const CONTENT: Record<Locale, Content> = { es: buildContent(MESSAGES.es), en: buildContent(MESSAGES.en) }

@@ -2,6 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useLocale, fmt, type Locale } from "@/lib/i18n"
+import { es as messagesEs } from "@/locales/es/pages/excursions/imlil"
+import { en as messagesEn } from "@/locales/en/pages/excursions/imlil"
 
 // ===== ICONOS SVG =====
 const Icon = {
@@ -164,6 +167,9 @@ const Icon = {
 };
 
 export default function ImlilPage() {
+  const __locale = useLocale()
+  const msg = MESSAGES[__locale]
+
   return (
     <main className="bg-white text-gray-900 antialiased">
 
@@ -171,7 +177,7 @@ export default function ImlilPage() {
       <section className="relative h-screen overflow-hidden">
         <Image
           src="/excursion/imlil/imlila.webp"
-          alt="Imlil Atlas Mountains"
+          alt={msg.alt1}
           fill
           priority
           className="object-cover"
@@ -184,34 +190,28 @@ export default function ImlilPage() {
 
             <span className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 px-4 py-2 text-sm font-medium text-white">
               <Icon.Mountain className="w-4 h-4 text-teal-400" />
-              Puerta de los Atlas · Ruta de Toubkal
-            </span>
+              {msg.span1}</span>
 
             <h1 className="mt-6 text-5xl md:text-7xl font-extrabold text-white tracking-tight leading-[1.05]">
-              Imlil<span className="bg-gradient-to-r from-teal-400 to-cyan-300 bg-clip-text text-transparent"> </span>
+              {msg.h11}<span className="bg-gradient-to-r from-teal-400 to-cyan-300 bg-clip-text text-transparent"> </span>
             </h1>
 
             <p className="mt-6 max-w-2xl text-lg md:text-xl text-gray-200 leading-relaxed">
-              Descubre el encanto de la montaña marroquí. Explora el pueblo bereber de Imlil, 
-              camina entre valles verdes, contempla las cascadas y disfruta de vistas panorámicas 
-              de las montañas del Atlas desde este refugio natural.
-            </p>
+              {msg.p1}</p>
 
             <div className="mt-10 flex gap-4 flex-wrap">
               <Link
                 href="/contacto"
                 className="group inline-flex items-center gap-2 rounded-full bg-teal-600 px-8 py-4 font-semibold text-white shadow-lg shadow-teal-600/30 hover:bg-teal-700 hover:shadow-teal-600/50 transition"
               >
-                Reservar Ahora
-                <Icon.ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
+                {msg.link1}<Icon.ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
               </Link>
 
               <Link
                 href="/excursions"
                 className="rounded-full border border-white/40 backdrop-blur-sm px-8 py-4 font-semibold text-white hover:bg-white hover:text-black transition"
               >
-                Ver excursiones
-              </Link>
+                {msg.link2}</Link>
             </div>
 
           </div>
@@ -223,10 +223,10 @@ export default function ImlilPage() {
         <div className="mx-auto max-w-7xl px-6 grid grid-cols-2 md:grid-cols-4 gap-6">
 
           {[
-            { t: "1 Día", s: "Duración", icon: Icon.Clock },
-            { t: "08:00", s: "Salida", icon: Icon.Sun },
-            { t: "35km", s: "Desde Marrakech", icon: Icon.MapPin },
-            { t: "4.8", s: "Valoración", icon: Icon.Award },
+            { t: msg.t1, s: msg.s1, icon: Icon.Clock },
+            { t: "08:00", s: msg.s2, icon: Icon.Sun },
+            { t: "35km", s: msg.s3, icon: Icon.MapPin },
+            { t: "4.8", s: msg.s4, icon: Icon.Award },
           ].map((i) => (
             <div key={i.t} className="group relative rounded-2xl bg-white border border-gray-100 p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
               <div className="w-12 h-12 rounded-xl bg-teal-50 flex items-center justify-center mb-4 group-hover:bg-teal-600 transition">
@@ -245,29 +245,22 @@ export default function ImlilPage() {
         <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-2 gap-14 items-center">
 
           <div>
-            <span className="text-teal-600 font-semibold uppercase tracking-wider text-sm">Sobre el destino</span>
+            <span className="text-teal-600 font-semibold uppercase tracking-wider text-sm">{msg.span2}</span>
             <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">
-              Descubre Imlil
-            </h2>
+              {msg.h21}</h2>
 
             <p className="mt-6 text-lg text-gray-600 leading-8">
-              Imlil, situado a 1,800 metros de altitud en el corazón del Parque Nacional Toubkal, 
-              es un auténtico refugio de montaña. Este pequeño pueblo bereber, rodeado de valles verdes 
-              y cascadas, ofrece una experiencia de inmersión en la naturaleza lejos del bullicio de las ciudades.
-            </p>
+              {msg.p2}</p>
 
             <p className="mt-4 text-lg text-gray-600 leading-8">
-              Durante tu visita, caminarás por senderos tradicionales, descubrirás la cultura bereber, 
-              disfrutarás de vistas panorámicas de las montañas del Atlas y podrás visitar las impresionantes 
-              cascadas de Imlil. Es un destino ideal para amantes de la naturaleza y los senderismo.
-            </p>
+              {msg.p3}</p>
 
             <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
               {[
-                "Transporte ida y vuelta",
-                "Guía local bereber",
-                "Caminata por valles verdes",
-                "Visita a cascadas",
+                msg.text1,
+                msg.text2,
+                msg.text3,
+                msg.text4,
               ].map((t) => (
                 <div key={t} className="flex items-center gap-3 bg-white p-3 rounded-xl border border-gray-100">
                   <div className="w-8 h-8 rounded-lg bg-green-50 flex items-center justify-center flex-shrink-0">
@@ -282,7 +275,7 @@ export default function ImlilPage() {
           <div className="relative h-[500px] rounded-3xl overflow-hidden shadow-2xl">
             <Image
               src="/excursion/imlil/imlil4.webp"
-              alt="Imlil panoramic view"
+              alt={msg.alt2}
               fill
               className="object-cover"
             />
@@ -296,30 +289,28 @@ export default function ImlilPage() {
       <section className="py-24">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center max-w-3xl mx-auto">
-            <span className="text-teal-600 font-semibold uppercase tracking-wider text-sm">Un refugio en las montañas</span>
-            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">Naturaleza, Cultura y Aventura</h2>
+            <span className="text-teal-600 font-semibold uppercase tracking-wider text-sm">{msg.span3}</span>
+            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">{msg.h22}</h2>
             <p className="mt-6 text-lg text-gray-600 leading-8">
-              Imlil es el punto de partida ideal para explorar las montañas del Atlas. 
-              Un lugar donde la naturaleza y la cultura bereber se funden en armonía.
-            </p>
+              {msg.p4}</p>
           </div>
 
           <div className="mt-16 grid md:grid-cols-3 gap-8">
             {[
               {
                 icon: Icon.Mountain,
-                title: "Valle del Imlil",
-                text: "Un valle exuberante rodeado de montañas, con ríos cristalinos y campos de cultivo que te harán sentir en contacto con la naturaleza. Senderos tradicionales te guiarán a través de este paisaje idílico.",
+                title: msg.title1,
+                text: msg.text5,
               },
               {
                 icon: Icon.Compass,
-                title: "Cascadas de Imlil",
-                text: "Las cascadas son el corazón del valle. La caminata hasta ellas es una experiencia inolvidable, con oportunidades para refrescarse en las aguas frías y disfrutar de vistas panorámicas de las montañas.",
+                title: msg.title2,
+                text: msg.text6,
               },
               {
                 icon: Icon.Eye,
-                title: "Cultura Bereber",
-                text: "Imlil es un pueblo bereber auténtico. Conocerás a la comunidad local, aprenderás sobre sus tradiciones y podrás probar la auténtica cocina bereber en un entorno natural y acogedor.",
+                title: msg.title3,
+                text: msg.text7,
               },
             ].map((item) => (
               <div key={item.title} className="group relative bg-white border border-gray-100 p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300">
@@ -341,36 +332,29 @@ export default function ImlilPage() {
           <div className="relative h-[600px] rounded-3xl overflow-hidden shadow-2xl order-2 lg:order-1">
             <Image
               src="/excursion/imlil/imlily.webp"
-              alt="Experiencia en Imlil"
+              alt={msg.alt3}
               fill
               className="object-cover"
             />
           </div>
 
           <div className="order-1 lg:order-2">
-            <span className="text-teal-600 font-semibold uppercase tracking-wider text-sm">La Experiencia</span>
+            <span className="text-teal-600 font-semibold uppercase tracking-wider text-sm">{msg.span4}</span>
             <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">
-              Senderismo y Naturaleza
-            </h2>
+              {msg.h23}</h2>
 
             <p className="mt-6 text-lg text-gray-600 leading-8">
-              El viaje comienza con una conducción de 1.5 horas desde Marrakech hacia el norte, 
-              cruzando los valles verdes del Atlas. Al llegar a Imlil, te sumergirás en la naturaleza 
-              con una caminata guiada a través de senderos tradicionales.
-            </p>
+              {msg.p5}</p>
 
             <p className="mt-4 text-lg text-gray-600 leading-8">
-              Recorrerás el valle, visitarás las cascadas, disfrutarás de vistas panorámicas de las montañas 
-              y aprenderás sobre la cultura bereber con tu guía local. La caminata es accesible para 
-              la mayoría de los niveles de forma física y se adapta a tu ritmo.
-            </p>
+              {msg.p6}</p>
 
             <div className="mt-8 grid grid-cols-2 gap-4">
               {[
-                { v: "1 Día", l: "Duración total" },
-                { v: "35km", l: "Desde Marrakech" },
-                { v: "1.800m", l: "Altitud" },
-                { v: "Todo año", l: "Disponible" },
+                { v: msg.t1, l: msg.l1 },
+                { v: "35km", l: msg.s3 },
+                { v: msg.litV1, l: msg.l2 },
+                { v: msg.v1, l: msg.l3 },
               ].map((s) => (
                 <div key={s.l} className="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition">
                   <p className="text-2xl font-bold text-teal-600">{s.v}</p>
@@ -394,14 +378,11 @@ export default function ImlilPage() {
           <div className="text-center mb-24">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-500/10 border border-teal-500/20 text-teal-600 font-semibold uppercase tracking-wider text-xs backdrop-blur-sm">
               <span className="w-1.5 h-1.5 rounded-full bg-teal-500 animate-pulse" />
-              Paso a paso
-            </span>
+              {msg.span5}</span>
             <h2 className="mt-6 text-4xl md:text-6xl font-bold tracking-tight bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-600 bg-clip-text text-transparent">
-              Itinerario del Día
-            </h2>
+              {msg.h24}</h2>
             <p className="mt-5 text-lg text-neutral-500 max-w-2xl mx-auto leading-relaxed">
-              Un día completo explorando las montañas del Atlas y el pueblo bereber de Imlil.
-            </p>
+              {msg.p7}</p>
           </div>
 
           <div className="relative">
@@ -412,51 +393,51 @@ export default function ImlilPage() {
               {[
                 {
                   hora: "08:00",
-                  titulo: "Salida desde Marrakech",
-                  desc: "Te recogemos en tu hotel o riad. Comenzamos el viaje hacia el norte cruzando los valles verdes del Atlas, con paradas para disfrutar de las vistas panorámicas.",
-                  duration: "Inicio del viaje",
+                  titulo: msg.titulo1,
+                  desc: msg.desc1,
+                  duration: msg.duration1,
                   icon: <Icon.Bus className="w-10 h-10" />
                 },
                 {
                   hora: "09:30",
-                  titulo: "Llegada a Imlil",
-                  desc: "Llegamos al pueblo bereber de Imlil, a 1.800 metros de altitud. Te presentamos a tu guía local bereber que te acompañará durante toda la caminata.",
-                  duration: "Bienvenida",
+                  titulo: msg.titulo2,
+                  desc: msg.desc2,
+                  duration: msg.duration2,
                   icon: <Icon.Eye className="w-10 h-10" />
                 },
                 {
                   hora: "10:00",
-                  titulo: "Caminata por el valle",
-                  desc: "Comenzamos nuestra caminata por los senderos tradicionales, rodeados de campos de cultivo, ríos cristalinos y montañas del Atlas. Aprenderás sobre la flora y fauna local.",
-                  duration: "1.5h de senderismo",
+                  titulo: msg.titulo3,
+                  desc: msg.desc3,
+                  duration: msg.duration3,
                   icon: <Icon.Mountain className="w-10 h-10" />
                 },
                 {
                   hora: "11:30",
-                  titulo: "Visita a las cascadas",
-                  desc: "Llegamos a las impresionantes cascadas de Imlil. Disfrutamos del paisaje, nos refrescamos en las aguas frías y tomamos fotos en este entorno mágico.",
-                  duration: "45 min de visita",
+                  titulo: msg.titulo4,
+                  desc: msg.desc4,
+                  duration: msg.duration4,
                   icon: <Icon.Droplet className="w-10 h-10" />
                 },
                 {
                   hora: "12:15",
-                  titulo: "Almuerzo bereber",
-                  desc: "Disfrutamos de un almuerzo tradicional bereber en un refugio local, preparado con productos frescos de la región. Aprenderás sobre las tradiciones culinarias bereberes.",
-                  duration: "1h de almuerzo",
+                  titulo: msg.titulo5,
+                  desc: msg.desc5,
+                  duration: msg.duration5,
                   icon: <Icon.Utensils className="w-10 h-10" />
                 },
                 {
                   hora: "13:15",
-                  titulo: "Exploración del pueblo",
-                  desc: "Recorremos el pueblo bereber de Imlil, visitamos casas tradicionales, aprendemos sobre la cultura local y conocemos a los habitantes del lugar.",
-                  duration: "1h de exploración",
+                  titulo: msg.titulo6,
+                  desc: msg.desc6,
+                  duration: msg.duration6,
                   icon: <Icon.Compass className="w-10 h-10" />
                 },
                 {
                   hora: "14:15",
-                  titulo: "Tiempo libre y regreso",
-                  desc: "Tiempo libre para caminar por el pueblo, comprar recuerdos artesanales o descansar antes de emprender el viaje de regreso a Marrakech.",
-                  duration: "Regreso aprox. 17:00",
+                  titulo: msg.titulo7,
+                  desc: msg.desc7,
+                  duration: msg.duration7,
                   icon: <Icon.Camera className="w-10 h-10" />
                 },
               ].map((item, index) => (
@@ -494,7 +475,7 @@ export default function ImlilPage() {
                       <div className="hidden md:flex items-start justify-between gap-4 mb-4">
                         <div>
                           <span className="text-xs font-bold text-teal-600 tracking-widest uppercase mb-1 block">
-                            Paso {String(index + 1).padStart(2, '0')}
+                            {msg.span6}{" "}{String(index + 1).padStart(2, '0')}
                           </span>
                           <h3 className="text-2xl font-bold text-neutral-900 leading-tight group-hover:text-neutral-800 transition-colors">
                             {item.titulo}
@@ -512,7 +493,7 @@ export default function ImlilPage() {
                       {index < 6 && (
                         <div className="mt-6 flex items-center gap-2 text-teal-600 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-500">
                           <div className="h-px w-8 bg-teal-300" />
-                          <span className="text-xs font-bold uppercase tracking-wider">Continuar viaje</span>
+                          <span className="text-xs font-bold uppercase tracking-wider">{msg.span7}</span>
                           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
                           </svg>
@@ -531,8 +512,8 @@ export default function ImlilPage() {
       <section className="py-24 bg-gray-50">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center mb-16">
-            <span className="text-teal-600 font-semibold uppercase tracking-wider text-sm">Detalles</span>
-            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">Qué Incluye la Experiencia</h2>
+            <span className="text-teal-600 font-semibold uppercase tracking-wider text-sm">{msg.span8}</span>
+            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">{msg.h25}</h2>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
@@ -542,17 +523,17 @@ export default function ImlilPage() {
                 <div className="w-10 h-10 rounded-xl bg-green-50 flex items-center justify-center">
                   <Icon.Check className="w-5 h-5 text-green-600" />
                 </div>
-                <h3 className="text-2xl font-bold">Incluido</h3>
+                <h3 className="text-2xl font-bold">{msg.h31}</h3>
               </div>
               <ul className="space-y-3">
                 {[
-                  "Transporte ida y vuelta desde Marrakech",
-                  "Vehículo privado con aire acondicionado",
-                  "Guía local bereber de habla hispana",
-                  "Caminata guiada por valles verdes",
-                  "Visita a las cascadas",
-                  "Almuerzo tradicional bereber",
-                  "Seguro de viaje",
+                  msg.text8,
+                  msg.text9,
+                  msg.text10,
+                  msg.text11,
+                  msg.titulo4,
+                  msg.text12,
+                  msg.text13,
                 ].map((t) => (
                   <li key={t} className="flex items-start gap-3">
                     <div className="w-6 h-6 rounded-full bg-green-50 flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -569,15 +550,15 @@ export default function ImlilPage() {
                 <div className="w-10 h-10 rounded-xl bg-teal-50 flex items-center justify-center">
                   <Icon.Alert className="w-5 h-5 text-teal-600" />
                 </div>
-                <h3 className="text-2xl font-bold">No incluido</h3>
+                <h3 className="text-2xl font-bold">{msg.h32}</h3>
               </div>
               <ul className="space-y-3">
                 {[
-                  "Bebidas durante la caminata",
-                  "Propinas (opcionales)",
-                  "Bebidas y extras no mencionados",
-                  "Compras personales y recuerdos",
-                  "Actividades adicionales (si se desea)",
+                  msg.text14,
+                  msg.text15,
+                  msg.text16,
+                  msg.text17,
+                  msg.text18,
                 ].map((t) => (
                   <li key={t} className="flex items-start gap-3">
                     <div className="w-6 h-6 rounded-full bg-teal-50 flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -604,26 +585,23 @@ export default function ImlilPage() {
           <div className="text-center mb-16">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-500/10 border border-teal-500/20 text-teal-600 font-semibold uppercase tracking-wider text-xs">
               <span className="w-1.5 h-1.5 rounded-full bg-teal-500 animate-pulse" />
-              Preparativos
-            </span>
+              {msg.span9}</span>
             <h2 className="mt-5 text-4xl md:text-6xl font-bold tracking-tight bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-600 bg-clip-text text-transparent">
-              Qué Llevar
-            </h2>
+              {msg.h26}</h2>
             <p className="mt-4 text-neutral-500 max-w-xl mx-auto">
-              Todo lo que necesitas para disfrutar al máximo de tu experiencia en las montañas.
-            </p>
+              {msg.p8}</p>
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
             {[
-              { icon: Icon.Shoe, item: "Zapatos de senderismo" },
-              { icon: Icon.Sun, item: "Gafas de sol" },
-              { icon: Icon.Camera, item: "Cámara fotográfica" },
-              { icon: Icon.Wallet, item: "Dinero en efectivo" },
-              { icon: Icon.Droplet, item: "Botella de agua" },
-              { icon: Icon.Jacket, item: "Chaqueta impermeable" },
-              { icon: Icon.Sparkles, item: "Gorra o sombrero" },
-              { icon: Icon.Compass, item: "Mochila pequeña" },
+              { icon: Icon.Shoe, item: msg.item1 },
+              { icon: Icon.Sun, item: msg.item2 },
+              { icon: Icon.Camera, item: msg.item3 },
+              { icon: Icon.Wallet, item: msg.item4 },
+              { icon: Icon.Droplet, item: msg.item5 },
+              { icon: Icon.Jacket, item: msg.item6 },
+              { icon: Icon.Sparkles, item: msg.item7 },
+              { icon: Icon.Compass, item: msg.item8 },
             ].map((item, index) => (
               <div key={index} className="group relative">
                 <div className="absolute -inset-0.5 bg-gradient-to-br from-teal-500/0 via-teal-500/0 to-cyan-500/0 rounded-2xl blur opacity-0 group-hover:opacity-100 transition duration-500 group-hover:duration-300" />
@@ -643,7 +621,7 @@ export default function ImlilPage() {
                   </h3>
 
                   <div className="mt-4 flex items-center gap-2 text-teal-600 opacity-0 group-hover:opacity-100 translate-x-[-8px] group-hover:translate-x-0 transition-all duration-500">
-                    <span className="text-xs font-semibold uppercase tracking-wider">Listo</span>
+                    <span className="text-xs font-semibold uppercase tracking-wider">{msg.span10}</span>
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                     </svg>
@@ -659,8 +637,8 @@ export default function ImlilPage() {
       <section className="py-24 bg-gray-50">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center mb-16">
-            <span className="text-teal-600 font-semibold uppercase tracking-wider text-sm">Galería</span>
-            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">Galería de Fotos</h2>
+            <span className="text-teal-600 font-semibold uppercase tracking-wider text-sm">{msg.span11}</span>
+            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">{msg.h27}</h2>
           </div>
 
 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -677,7 +655,7 @@ export default function ImlilPage() {
               <div key={index} className="group relative h-64 rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500">
                 <Image
                   src={src}
-                  alt={`Imlil ${index + 1}`}
+                  alt={fmt(msg.alt4, index + 1)}
                   fill
                   className="object-cover group-hover:scale-110 transition duration-700"
                 />
@@ -698,32 +676,30 @@ export default function ImlilPage() {
           <div className="text-center mb-20">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white shadow-md border border-teal-100 mb-6">
               <span className="flex h-2 w-2 rounded-full bg-teal-500 animate-pulse"></span>
-              <span className="text-teal-600 font-semibold uppercase tracking-wider text-xs">Testimonios Verificados</span>
+              <span className="text-teal-600 font-semibold uppercase tracking-wider text-xs">{msg.span12}</span>
             </div>
             <h2 className="text-5xl md:text-6xl font-bold tracking-tight text-gray-900 mb-6">
-              Lo que dicen nuestros{' '}
+              {msg.h28}{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-500 via-cyan-500 to-emerald-500">
-                viajeros
-              </span>
+                {msg.span13}</span>
             </h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
-              Experiencias reales de personas que han disfrutado de las montañas del Atlas con nosotros.
-            </p>
+              {msg.p9}</p>
 
             <div className="mt-10 flex justify-center gap-8 md:gap-16">
               <div className="text-center">
                 <div className="text-4xl font-bold text-gray-900">2,400+</div>
-                <div className="text-sm text-gray-500 mt-1">Viajeros felices</div>
+                <div className="text-sm text-gray-500 mt-1">{msg.div1}</div>
               </div>
               <div className="w-px bg-gray-300"></div>
               <div className="text-center">
                 <div className="text-4xl font-bold text-gray-900">4.8/5</div>
-                <div className="text-sm text-gray-500 mt-1">Valoración media</div>
+                <div className="text-sm text-gray-500 mt-1">{msg.div2}</div>
               </div>
               <div className="w-px bg-gray-300"></div>
               <div className="text-center">
                 <div className="text-4xl font-bold text-gray-900">97%</div>
-                <div className="text-sm text-gray-500 mt-1">Recomendaciones</div>
+                <div className="text-sm text-gray-500 mt-1">{msg.div3}</div>
               </div>
             </div>
           </div>
@@ -731,57 +707,57 @@ export default function ImlilPage() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
     {[
   { 
-    nombre: "Lorena Hidalgo", 
-    pais: "España", 
+    nombre: msg.nombre1, 
+    pais: msg.pais1, 
     avatar: "LH",
-    texto: "Imlil es un oasis de tranquilidad en el Alto Atlas. La caminata entre nogales hasta la cascada es preciosa y las vistas del valle, impresionantes. El té bereber con vistas a las montañas, inolvidable.", 
+    texto: msg.texto1, 
     rating: 5,
-    fecha: "Hace 2 semanas",
+    fecha: msg.fecha1,
     destacado: true
   },
   { 
-    nombre: "Pedro Zamora", 
-    pais: "España", 
+    nombre: msg.nombre2, 
+    pais: msg.pais1, 
     avatar: "PZ",
-    texto: "Perfecta para escapar del calor de Marrakech. El pueblo es auténtico, la gente amable y el paseo hasta Sidi Chamharouch, espectacular. Una experiencia de montaña de verdad.", 
+    texto: msg.texto2, 
     rating: 5,
-    fecha: "Hace 1 mes",
+    fecha: msg.fecha2,
     destacado: false
   },
   { 
-    nombre: "Cristina Ferrer", 
-    pais: "España", 
+    nombre: msg.nombre3, 
+    pais: msg.pais1, 
     avatar: "CF",
-    texto: "Hicimos la ruta con guía local y fue acertadísimo: nos enseñó las aldeas bereberes, los cultivos en terrazas y la vida del Atlas. El almuerzo casero en una casa tradicional, delicioso.", 
+    texto: msg.texto3, 
     rating: 5,
-    fecha: "Hace 3 semanas",
+    fecha: msg.fecha3,
     destacado: true
   },
   { 
-    nombre: "Samuel Tapia", 
-    pais: "España", 
+    nombre: msg.nombre4, 
+    pais: msg.pais1, 
     avatar: "ST",
-    texto: "Un paisaje de postal con el Toubkal de fondo. El aire fresco, el sonido del río y la hospitalidad bereber hacen de Imlil una excursión redonda. Muy recomendable para amantes del senderismo.", 
+    texto: msg.texto4, 
     rating: 5,
-    fecha: "Hace 1 semana",
+    fecha: msg.fecha4,
     destacado: false
   },
   { 
-    nombre: "Ángela Valverde", 
-    pais: "España", 
+    nombre: msg.nombre5, 
+    pais: msg.pais1, 
     avatar: "AV",
-    texto: "Imlil me enamoró. Las calles empinadas del pueblo, los huertos de nogales y las vistas desde la terraza del café son una pasada. Se nota que el turismo aquí es respetuoso y auténtico.", 
+    texto: msg.texto5, 
     rating: 5,
-    fecha: "Hace 2 meses",
+    fecha: msg.fecha5,
     destacado: true
   },
   { 
-    nombre: "Joaquín Navas", 
-    pais: "España", 
+    nombre: msg.nombre6, 
+    pais: msg.pais1, 
     avatar: "JN",
-    texto: "Fuimos con niños y disfrutaron muchísimo del paseo en mula y de la cascada. Es una excursión sencilla, bonita y muy bien organizada. Ideal para conocer el Atlas en un día.", 
+    texto: msg.texto6, 
     rating: 5,
-    fecha: "Hace 3 días",
+    fecha: msg.fecha6,
     destacado: false
   }
 ].map((t, index) => (
@@ -799,8 +775,7 @@ export default function ImlilPage() {
                       <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
                         <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                       </svg>
-                      Recomendado
-                    </span>
+                      {msg.span14}</span>
                   </div>
                 )}
 
@@ -861,10 +836,9 @@ export default function ImlilPage() {
           </div>
 
           <div className="mt-16 text-center">
-            <p className="text-gray-600 mb-6">¿Listo para vivir tu propia aventura en las montañas?</p>
+            <p className="text-gray-600 mb-6">{msg.p10}</p>
             <button className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-teal-500 to-cyan-500 text-white font-semibold rounded-full shadow-lg shadow-teal-500/30 hover:shadow-xl hover:shadow-teal-500/40 hover:-translate-y-1 transition-all duration-300">
-              Reserva tu experiencia
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              {msg.button1}<svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
             </button>
@@ -876,22 +850,22 @@ export default function ImlilPage() {
       <section className="py-24 bg-gray-50">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center mb-16">
-            <span className="text-teal-600 font-semibold uppercase tracking-wider text-sm">Tarifas</span>
-            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">Precios y Opciones</h2>
+            <span className="text-teal-600 font-semibold uppercase tracking-wider text-sm">{msg.span15}</span>
+            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">{msg.h29}</h2>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
 
             <div className="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl transition">
-              <h3 className="text-2xl font-bold mb-2">Individual</h3>
-              <p className="text-gray-600 mb-6">Para viajeros solos</p>
+              <h3 className="text-2xl font-bold mb-2">{msg.h33}</h3>
+              <p className="text-gray-600 mb-6">{msg.p11}</p>
               <div className="flex items-baseline gap-1 mb-2">
                 <p className="text-5xl font-bold text-gray-900">55</p>
                 <p className="text-xl text-gray-500">€</p>
               </div>
-              <p className="text-gray-500 mb-6">por persona</p>
+              <p className="text-gray-500 mb-6">{msg.p12}</p>
               <ul className="space-y-2 text-gray-700 mb-8">
-                {["Grupo compartido", "Guía local bereber", "Almuerzo incluido"].map((l) => (
+                {[msg.text19, msg.text2, msg.text20].map((l) => (
                   <li key={l} className="flex items-center gap-2">
                     <Icon.Check className="w-4 h-4 text-green-600" />
                     <span>{l}</span>
@@ -899,23 +873,21 @@ export default function ImlilPage() {
                 ))}
               </ul>
               <Link href="/contacto" className="block text-center bg-gray-900 text-white py-3 rounded-full font-semibold hover:bg-black transition">
-                Reservar
-              </Link>
+                {msg.link3}</Link>
             </div>
 
             <div className="relative bg-gradient-to-br from-teal-500 to-cyan-500 p-8 rounded-3xl shadow-2xl shadow-teal-500/30 md:scale-105">
               <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-white text-teal-600 text-xs font-bold px-4 py-1.5 rounded-full shadow">
-                MÁS POPULAR
-              </div>
-              <h3 className="text-2xl font-bold mb-2 text-white">Pareja</h3>
-              <p className="text-teal-100 mb-6">Para 2 personas</p>
+                {msg.div4}</div>
+              <h3 className="text-2xl font-bold mb-2 text-white">{msg.h34}</h3>
+              <p className="text-teal-100 mb-6">{msg.p13}</p>
               <div className="flex items-baseline gap-1 mb-2">
                 <p className="text-5xl font-bold text-white">95</p>
                 <p className="text-xl text-teal-100">€</p>
               </div>
-              <p className="text-teal-100 mb-6">por pareja</p>
+              <p className="text-teal-100 mb-6">{msg.p14}</p>
               <ul className="space-y-2 text-white mb-8">
-                {["Todo lo del individual", "Ahorra 15€", "Atención personalizada"].map((l) => (
+                {[msg.text21, msg.text22, msg.text23].map((l) => (
                   <li key={l} className="flex items-center gap-2">
                     <Icon.Check className="w-4 h-4 text-white" />
                     <span>{l}</span>
@@ -923,20 +895,19 @@ export default function ImlilPage() {
                 ))}
               </ul>
               <Link href="/contacto" className="block text-center bg-white text-teal-600 py-3 rounded-full font-bold hover:bg-gray-100 transition">
-                Reservar
-              </Link>
+                {msg.link3}</Link>
             </div>
 
             <div className="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl transition">
-              <h3 className="text-2xl font-bold mb-2">Privado</h3>
-              <p className="text-gray-600 mb-6">Experiencia exclusiva</p>
+              <h3 className="text-2xl font-bold mb-2">{msg.h35}</h3>
+              <p className="text-gray-600 mb-6">{msg.p15}</p>
               <div className="flex items-baseline gap-1 mb-2">
                 <p className="text-5xl font-bold text-gray-900">160</p>
                 <p className="text-xl text-gray-500">€</p>
               </div>
-              <p className="text-gray-500 mb-6">hasta 6 personas</p>
+              <p className="text-gray-500 mb-6">{msg.p16}</p>
               <ul className="space-y-2 text-gray-700 mb-8">
-                {["Vehículo privado", "Horario flexible", "Guía privado"].map((l) => (
+                {[msg.text24, msg.text25, msg.text26].map((l) => (
                   <li key={l} className="flex items-center gap-2">
                     <Icon.Check className="w-4 h-4 text-green-600" />
                     <span>{l}</span>
@@ -944,8 +915,7 @@ export default function ImlilPage() {
                 ))}
               </ul>
               <Link href="/contacto" className="block text-center bg-gray-900 text-white py-3 rounded-full font-semibold hover:bg-black transition">
-                Reservar
-              </Link>
+                {msg.link3}</Link>
             </div>
 
           </div>
@@ -963,45 +933,42 @@ export default function ImlilPage() {
           <div className="text-center mb-16">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-500/10 border border-teal-500/20 text-teal-600 font-semibold uppercase tracking-wider text-xs backdrop-blur-sm">
               <span className="w-1.5 h-1.5 rounded-full bg-teal-500 animate-pulse" />
-              Centro de Ayuda
-            </span>
+              {msg.span16}</span>
             <h2 className="mt-6 text-4xl md:text-6xl font-bold tracking-tight bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-600 bg-clip-text text-transparent">
-              Preguntas Frecuentes
-            </h2>
+              {msg.h210}</h2>
             <p className="mt-5 text-lg text-neutral-500 max-w-2xl mx-auto leading-relaxed">
-              Resolvemos todas tus dudas para que solo te preocupes de disfrutar de las montañas.
-            </p>
+              {msg.p17}</p>
           </div>
 
           <div className="space-y-4">
             {[
               {
-                q: "¿Es necesario tener experiencia de senderismo?",
-                a: "No, la caminata es accesible para la mayoría de los niveles de forma física. Es una ruta suave y bien marcada, con paradas regulares. Nuestro guía te acompañará en todo momento y adaptará el ritmo a tu comodidad."
+                q: msg.q1,
+                a: msg.a1
               },
               {
-                q: "¿Qué ropa debo llevar?",
-                a: "Recomendamos ropa cómoda y transpirable, calzado de senderismo, chaqueta impermeable (especialmente en invierno), gorra o sombrero y gafas de sol. En verano, las temperaturas son agradables, pero en invierno pueden bajar por debajo de 0°C en las montañas."
+                q: msg.q2,
+                a: msg.a2
               },
               {
-                q: "¿Hay duchas o baños en Imlil?",
-                a: "No hay instalaciones de ducha en el pueblo, pero el viaje es de un día. En el recorrido, te ofreceremos agua para refrescarte. Si deseas una experiencia de más días, hay opciones de alojamiento con duchas en el pueblo."
+                q: msg.q3,
+                a: msg.a3
               },
               {
-                q: "¿Es seguro caminar en las montañas?",
-                a: "Sí, es totalmente seguro. Nuestro guía local bereber conoce perfectamente los senderos y te acompañará en todo momento. Además, el recorrido es de ida y vuelta por el mismo sendero, sin desvíos peligrosos."
+                q: msg.q4,
+                a: msg.a4
               },
               {
-                q: "¿Puedo ir con niños?",
-                a: "Sí, es una excursión apta para familias. Los niños suelen disfrutar mucho de la caminata y las cascadas. Solo ten en cuenta que el trayecto en coche dura 1.5 horas y la caminata es de aproximadamente 3 horas."
+                q: msg.q5,
+                a: msg.a5
               },
               {
-                q: "¿Cuál es la mejor época para visitar Imlil?",
-                a: "La mejor época es de marzo a octubre, cuando las montañas están libres de nieve y las temperaturas son agradables. En invierno, es posible visitar pero hay que tener en cuenta que puede haber nieve y las temperaturas pueden ser bajas."
+                q: msg.q6,
+                a: msg.a6
               },
               {
-                q: "¿Cuál es la política de cancelación?",
-                a: "Cancelación gratuita hasta 24 horas antes. Cancelaciones posteriores tienen un cargo del 50%."
+                q: msg.q7,
+                a: msg.a7
               },
             ].map((faq, index) => (
               <details
@@ -1036,13 +1003,12 @@ export default function ImlilPage() {
           </div>
 
           <div className="mt-16 text-center">
-            <p className="text-neutral-500 mb-4">¿Tienes más dudas?</p>
+            <p className="text-neutral-500 mb-4">{msg.p18}</p>
             <Link 
               href="/contacto" 
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-neutral-900 text-white font-semibold hover:bg-teal-600 transition-colors duration-300"
             >
-              Contáctanos
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              {msg.link4}<svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
             </Link>
@@ -1054,20 +1020,20 @@ export default function ImlilPage() {
       <section className="py-24 bg-gray-50">
         <div className="mx-auto max-w-7xl px-6 text-center">
 
-          <span className="text-teal-600 font-semibold uppercase tracking-wider text-sm">Esenciales</span>
-          <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">Lo más destacado</h2>
+          <span className="text-teal-600 font-semibold uppercase tracking-wider text-sm">{msg.span17}</span>
+          <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">{msg.h211}</h2>
 
           <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4">
 
             {[
-              { icon: Icon.Mountain, title: "Valle del Imlil" },
-              { icon: Icon.Droplet, title: "Cascadas" },
-              { icon: Icon.Compass, title: "Cultura bereber" },
-              { icon: Icon.Book, title: "Ruta de Toubkal" },
-              { icon: Icon.Camera, title: "Fotografías únicas" },
-              { icon: Icon.MapPin, title: "35km de Marrakech" },
-              { icon: Icon.Sparkles, title: "Vistas panorámicas" },
-              { icon: Icon.Wind, title: "Aire fresco" },
+              { icon: Icon.Mountain, title: msg.title1 },
+              { icon: Icon.Droplet, title: msg.title4 },
+              { icon: Icon.Compass, title: msg.title5 },
+              { icon: Icon.Book, title: msg.title6 },
+              { icon: Icon.Camera, title: msg.title7 },
+              { icon: Icon.MapPin, title: msg.title8 },
+              { icon: Icon.Sparkles, title: msg.title9 },
+              { icon: Icon.Wind, title: msg.title10 },
             ].map((item) => (
               <div key={item.title} className="group p-6 bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-lg hover:border-teal-200 hover:-translate-y-1 transition-all duration-300">
                 <div className="w-12 h-12 mx-auto rounded-xl bg-teal-50 flex items-center justify-center mb-3 group-hover:bg-teal-600 transition">
@@ -1095,19 +1061,17 @@ export default function ImlilPage() {
         <div className="relative text-center text-white max-w-3xl mx-auto px-6">
 
           <h2 className="text-4xl md:text-6xl font-bold tracking-tight">
-            Reserva tu visita a <span className="bg-gradient-to-r from-teal-400 to-cyan-300 bg-clip-text text-transparent">Imlil</span>
+            {msg.h212}{" "}<span className="bg-gradient-to-r from-teal-400 to-cyan-300 bg-clip-text text-transparent">{msg.h11}</span>
           </h2>
 
           <p className="mt-6 text-lg md:text-xl text-gray-200 leading-relaxed">
-            Descubre las montañas del Atlas y vive una experiencia de senderismo inolvidable.
-          </p>
+            {msg.p19}</p>
 
           <Link
             href="/contacto"
             className="mt-10 inline-flex items-center gap-2 bg-teal-600 px-10 py-5 rounded-full font-bold shadow-lg shadow-teal-600/40 hover:bg-teal-700 hover:shadow-teal-600/60 transition"
           >
-            Reservar ahora
-            <Icon.ArrowRight className="w-5 h-5" />
+            {msg.link5}<Icon.ArrowRight className="w-5 h-5" />
           </Link>
 
         </div>
@@ -1116,3 +1080,7 @@ export default function ImlilPage() {
     </main>
   );
 }
+
+// ===== Textos por idioma (locales/*/pages/excursions/imlil.ts) =====
+type Messages = typeof messagesEs
+const MESSAGES: Record<Locale, Messages> = { es: messagesEs, en: messagesEn }

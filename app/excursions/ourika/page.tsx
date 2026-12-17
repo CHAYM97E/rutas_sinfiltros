@@ -2,6 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useLocale, fmt, type Locale } from "@/lib/i18n"
+import { es as messagesEs } from "@/locales/es/pages/excursions/ourika"
+import { en as messagesEn } from "@/locales/en/pages/excursions/ourika"
 
 // ===== ICONOS SVG (reemplazan emojis) =====
 const Icon = {
@@ -126,6 +129,9 @@ const Icon = {
 };
 
 export default function OurikaPage() {
+  const __locale = useLocale()
+  const msg = MESSAGES[__locale]
+
   return (
     <main className="bg-white text-gray-900 antialiased">
 
@@ -133,7 +139,7 @@ export default function OurikaPage() {
       <section className="relative h-screen overflow-hidden">
         <Image
           src="/excursion/OURIKA/ourika8.webp"
-          alt="Valle de Ourika"
+          alt={msg.alt1}
           fill
           priority
           className="object-cover"
@@ -146,25 +152,21 @@ export default function OurikaPage() {
 
             <span className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 px-4 py-2 text-sm font-medium text-white">
               <Icon.MapPin className="w-4 h-4 text-orange-400" />
-              Alto Atlas · Marrakech
-            </span>
+              {msg.span1}</span>
 
             <h1 className="mt-6 text-5xl md:text-7xl font-extrabold text-white tracking-tight leading-[1.05]">
-              Valle de <span className="bg-gradient-to-r from-orange-400 to-amber-300 bg-clip-text text-transparent">Ourika</span>
+              {msg.h11}{" "}<span className="bg-gradient-to-r from-orange-400 to-amber-300 bg-clip-text text-transparent">{msg.span2}</span>
             </h1>
 
             <p className="mt-6 max-w-2xl text-lg md:text-xl text-gray-200 leading-relaxed">
-              Descubre el Valle de Ourika, uno de los lugares naturales más bonitos
-              cerca de Marrakech, con cascadas, pueblos bereberes y montañas del Atlas.
-            </p>
+              {msg.p1}</p>
 
             <div className="mt-10 flex flex-wrap gap-4">
               <Link
                 href="/contacto"
                 className="group inline-flex items-center gap-2 rounded-full bg-orange-500 px-8 py-4 font-semibold text-white shadow-lg shadow-orange-500/30 hover:bg-orange-600 hover:shadow-orange-500/50 transition"
               >
-                Reservar Ahora
-                <svg className="w-4 h-4 group-hover:translate-x-1 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                {msg.link1}<svg className="w-4 h-4 group-hover:translate-x-1 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M5 12h14M13 5l7 7-7 7" />
                 </svg>
               </Link>
@@ -173,8 +175,7 @@ export default function OurikaPage() {
                 href="/excursions"
                 className="rounded-full border border-white/40 backdrop-blur-sm px-8 py-4 font-semibold text-white hover:bg-white hover:text-black transition"
               >
-                Ver excursiones
-              </Link>
+                {msg.link2}</Link>
             </div>
 
           </div>
@@ -186,10 +187,10 @@ export default function OurikaPage() {
         <div className="mx-auto max-w-7xl px-6 grid grid-cols-2 md:grid-cols-4 gap-6">
 
           {[
-            { t: "1 Día", s: "Duración", icon: Icon.Clock },
-            { t: "8:30", s: "Salida", icon: Icon.Clock },
-            { t: "Atlas", s: "Destino", icon: Icon.MapPin },
-            { t: "4.9", s: "Valoración", icon: Icon.Award },
+            { t: msg.t1, s: msg.s1, icon: Icon.Clock },
+            { t: "8:30", s: msg.s2, icon: Icon.Clock },
+            { t: msg.t2, s: msg.s3, icon: Icon.MapPin },
+            { t: "4.9", s: msg.s4, icon: Icon.Award },
           ].map((i) => (
             <div key={i.t} className="group relative rounded-2xl bg-white border border-gray-100 p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
               <div className="w-12 h-12 rounded-xl bg-orange-50 flex items-center justify-center mb-4 group-hover:bg-orange-500 transition">
@@ -208,26 +209,22 @@ export default function OurikaPage() {
         <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-2 gap-14 items-center">
 
           <div>
-            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">Sobre el destino</span>
+            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">{msg.span3}</span>
             <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">
-              Descubre el Valle de Ourika
-            </h2>
+              {msg.h21}</h2>
 
             <p className="mt-6 text-lg text-gray-600 leading-8">
-              El Valle de Ourika es uno de los destinos más visitados desde Marrakech.
-              Es famoso por sus cascadas, naturaleza verde y pueblos bereberes auténticos.
-            </p>
+              {msg.p2}</p>
 
             <p className="mt-4 text-lg text-gray-600 leading-8">
-              Una escapada perfecta para disfrutar de la naturaleza del Alto Atlas en un solo día.
-            </p>
+              {msg.p3}</p>
 
             <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
               {[
-                "Transporte ida y vuelta",
-                "Guía local profesional",
-                "Cascadas de Setti Fatma",
-                "Visita pueblos bereberes",
+                msg.text1,
+                msg.text2,
+                msg.text3,
+                msg.text4,
               ].map((t) => (
                 <div key={t} className="flex items-center gap-3 bg-white p-3 rounded-xl border border-gray-100">
                   <div className="w-8 h-8 rounded-lg bg-green-50 flex items-center justify-center flex-shrink-0">
@@ -242,7 +239,7 @@ export default function OurikaPage() {
           <div className="relative h-[500px] rounded-3xl overflow-hidden shadow-2xl">
             <Image
               src="/excursion/OURIKA/ourika.webp"
-              alt="Ourika valley"
+              alt={msg.alt2}
               fill
               className="object-cover"
             />
@@ -256,31 +253,28 @@ export default function OurikaPage() {
       <section className="py-24">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center max-w-3xl mx-auto">
-            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">Patrimonio</span>
-            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">Historia y Cultura Bereber</h2>
+            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">{msg.span4}</span>
+            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">{msg.h22}</h2>
             <p className="mt-6 text-lg text-gray-600 leading-8">
-              El Valle de Ourika ha sido hogar de comunidades bereberes durante siglos.
-              Estas comunidades han preservado sus tradiciones, idioma y arquitectura única,
-              ofreciendo a los visitantes una ventana auténtica a la cultura amazigh.
-            </p>
+              {msg.p4}</p>
           </div>
 
           <div className="mt-16 grid md:grid-cols-3 gap-8">
             {[
               {
                 icon: Icon.Mountain,
-                title: "Arquitectura Tradicional",
-                text: "Casas de adobe y piedra construidas con técnicas ancestrales que se han transmitido de generación en generación, perfectamente adaptadas al clima de montaña.",
+                title: msg.title1,
+                text: msg.text5,
               },
               {
                 icon: Icon.Palette,
-                title: "Artesanía Local",
-                text: "Alfombras tejidas a mano, joyería de plata bereber y cerámica tradicional. Los artesanos locales mantienen vivas técnicas centenarias.",
+                title: msg.title2,
+                text: msg.text6,
               },
               {
                 icon: Icon.Utensils,
-                title: "Gastronomía Auténtica",
-                text: "Tajines cocinados lentamente, cuscús tradicional y té de menta preparado con hierbas frescas de las montañas. Sabores únicos de la región.",
+                title: msg.title3,
+                text: msg.text7,
               },
             ].map((item) => (
               <div key={item.title} className="group relative bg-white border border-gray-100 p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300">
@@ -302,36 +296,29 @@ export default function OurikaPage() {
           <div className="relative h-[600px] rounded-3xl overflow-hidden shadow-2xl order-2 lg:order-1">
             <Image
               src="/images/cascadas.webp"
-              alt="Cascadas de Setti Fatma"
+              alt={msg.text3}
               fill
               className="object-cover"
             />
           </div>
 
           <div className="order-1 lg:order-2">
-            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">Naturaleza</span>
+            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">{msg.span5}</span>
             <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">
-              Cascadas de Setti Fatma
-            </h2>
+              {msg.text3}</h2>
 
             <p className="mt-6 text-lg text-gray-600 leading-8">
-              Las cascadas de Setti Fatma son el corazón del Valle de Ourika.
-              Este sistema de 7 cascadas escalonadas se encuentra a 1,300 metros de altitud
-              y ofrece un espectáculo natural impresionante.
-            </p>
+              {msg.p5}</p>
 
             <p className="mt-4 text-lg text-gray-600 leading-8">
-              El sendero que lleva a las cascadas es una experiencia en sí misma,
-              rodeado de vegetación exuberante, huertos de manzanos y vistas panorámicas
-              del valle. La caminata dura aproximadamente 45 minutos hasta la primera cascada.
-            </p>
+              {msg.p6}</p>
 
             <div className="mt-8 grid grid-cols-2 gap-4">
               {[
-                { v: "7", l: "Cascadas" },
-                { v: "1,300m", l: "Altitud" },
-                { v: "45min", l: "Sendero" },
-                { v: "Todo año", l: "Accesible" },
+                { v: "7", l: msg.l1 },
+                { v: "1,300m", l: msg.l2 },
+                { v: "45min", l: msg.l3 },
+                { v: msg.v1, l: msg.l4 },
               ].map((s) => (
                 <div key={s.l} className="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition">
                   <p className="text-2xl font-bold text-orange-500">{s.v}</p>
@@ -357,14 +344,11 @@ export default function OurikaPage() {
     <div className="text-center mb-24">
       <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-600 font-semibold uppercase tracking-wider text-xs backdrop-blur-sm">
         <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
-        Paso a paso
-      </span>
+        {msg.span6}</span>
       <h2 className="mt-6 text-4xl md:text-6xl font-bold tracking-tight bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-600 bg-clip-text text-transparent">
-        Itinerario Completo del Día
-      </h2>
+        {msg.h23}</h2>
       <p className="mt-5 text-lg text-neutral-500 max-w-2xl mx-auto leading-relaxed">
-        Un día lleno de experiencias auténticas en el corazón del Atlas
-      </p>
+        {msg.p7}</p>
     </div>
 
     {/* Timeline Container */}
@@ -377,9 +361,9 @@ export default function OurikaPage() {
         {[
           { 
             hora: "08:30", 
-            titulo: "Recogida en Marrakech", 
-            desc: "Te recogemos en tu hotel o riad en el centro de Marrakech en vehículo cómodo con aire acondicionado.",
-            duration: "1h de trayecto",
+            titulo: msg.titulo1, 
+            desc: msg.desc1,
+            duration: msg.duration1,
             icon: (
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" />
@@ -391,9 +375,9 @@ export default function OurikaPage() {
           },
           { 
             hora: "09:30", 
-            titulo: "Parada en Argán", 
-            desc: "Paramos en una cooperativa local para ver cómo se produce el aceite de argán, producto emblemático de Marruecos.",
-            duration: "1h de visita",
+            titulo: msg.titulo2, 
+            desc: msg.desc2,
+            duration: msg.duration2,
             icon: (
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 22v-7" />
@@ -405,9 +389,9 @@ export default function OurikaPage() {
           },
           { 
             hora: "10:30", 
-            titulo: "Vistas panorámicas del Atlas", 
-            desc: "Paramos en un mirador natural para disfrutar de vistas espectaculares de las montañas del Alto Atlas y tomar fotos.",
-            duration: "1h de mirador",
+            titulo: msg.titulo3, 
+            desc: msg.desc3,
+            duration: msg.duration3,
             icon: (
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M3 21h18" />
@@ -419,9 +403,9 @@ export default function OurikaPage() {
           },
           { 
             hora: "11:30", 
-            titulo: "Pueblo bereber tradicional", 
-            desc: "Visitamos un pueblo auténtico donde conocerás la vida cotidiana de las familias bereberes, sus casas y costumbres.",
-            duration: "1.5h de visita",
+            titulo: msg.titulo4, 
+            desc: msg.desc4,
+            duration: msg.duration4,
             icon: (
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M3 21h18" />
@@ -434,9 +418,9 @@ export default function OurikaPage() {
           },
           { 
             hora: "13:00", 
-            titulo: "Cascadas de Setti Fatma", 
-            desc: "Caminata hasta las cascadas (opcional según nivel de dificultad). Tiempo libre para explorar y disfrutar del entorno natural.",
-            duration: "2h de trekking",
+            titulo: msg.text3, 
+            desc: msg.desc5,
+            duration: msg.duration5,
             icon: (
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 2v4" />
@@ -453,9 +437,9 @@ export default function OurikaPage() {
           },
           { 
             hora: "15:00", 
-            titulo: "Almuerzo tradicional bereber", 
-            desc: "Degustamos un auténtico tajine preparado por una familia local, con ingredientes frescos de la región.",
-            duration: "1.5h de almuerzo",
+            titulo: msg.titulo5, 
+            desc: msg.desc6,
+            duration: msg.duration6,
             icon: (
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
@@ -466,9 +450,9 @@ export default function OurikaPage() {
           },
           { 
             hora: "16:30", 
-            titulo: "Tiempo libre en el valle", 
-            desc: "Oportunidad para comprar artesanía local, tomar té de menta o simplemente relajarse junto al río.",
-            duration: "1h de relax",
+            titulo: msg.titulo6, 
+            desc: msg.desc7,
+            duration: msg.duration7,
             icon: (
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="12" cy="12" r="10" />
@@ -478,9 +462,9 @@ export default function OurikaPage() {
           },
           { 
             hora: "17:30", 
-            titulo: "Regreso a Marrakech", 
-            desc: "Viaje de regreso con paradas adicionales para fotos si el tiempo lo permite. Llegada aproximada a las 19:00.",
-            duration: "1.5h de regreso",
+            titulo: msg.titulo7, 
+            desc: msg.desc8,
+            duration: msg.duration8,
             icon: (
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 10v2" />
@@ -535,7 +519,7 @@ export default function OurikaPage() {
                 <div className="hidden md:flex items-start justify-between gap-4 mb-4">
                   <div>
                     <span className="text-xs font-bold text-orange-500 tracking-widest uppercase mb-1 block">
-                      Paso {String(index + 1).padStart(2, '0')}
+                      {msg.span7}{" "}{String(index + 1).padStart(2, '0')}
                     </span>
                     <h3 className="text-2xl font-bold text-neutral-900 leading-tight group-hover:text-neutral-800 transition-colors">
                       {item.titulo}
@@ -556,7 +540,7 @@ export default function OurikaPage() {
                 {index < 7 && (
                   <div className="mt-6 flex items-center gap-2 text-orange-500 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-500">
                     <div className="h-px w-8 bg-orange-300" />
-                    <span className="text-xs font-bold uppercase tracking-wider">Continuar viaje</span>
+                    <span className="text-xs font-bold uppercase tracking-wider">{msg.span8}</span>
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
                     </svg>
@@ -574,8 +558,8 @@ export default function OurikaPage() {
       <section className="py-24 bg-gray-50">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center mb-16">
-            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">Detalles</span>
-            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">Qué Incluye la Excursión</h2>
+            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">{msg.span9}</span>
+            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">{msg.h24}</h2>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
@@ -585,16 +569,16 @@ export default function OurikaPage() {
                 <div className="w-10 h-10 rounded-xl bg-green-50 flex items-center justify-center">
                   <Icon.Check className="w-5 h-5 text-green-600" />
                 </div>
-                <h3 className="text-2xl font-bold">Incluido</h3>
+                <h3 className="text-2xl font-bold">{msg.h31}</h3>
               </div>
               <ul className="space-y-3">
                 {[
-                  "Transporte ida y vuelta desde Marrakech",
-                  "Guía local profesional en español",
-                  "Almuerzo tradicional bereber",
-                  "Visita a cooperativa de argán",
-                  "Té de menta y dulces tradicionales",
-                  "Seguro de viaje",
+                  msg.text8,
+                  msg.text9,
+                  msg.titulo5,
+                  msg.text10,
+                  msg.text11,
+                  msg.text12,
                 ].map((t) => (
                   <li key={t} className="flex items-start gap-3">
                     <div className="w-6 h-6 rounded-full bg-green-50 flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -611,14 +595,14 @@ export default function OurikaPage() {
                 <div className="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center">
                   <Icon.Alert className="w-5 h-5 text-orange-600" />
                 </div>
-                <h3 className="text-2xl font-bold">No incluido</h3>
+                <h3 className="text-2xl font-bold">{msg.h32}</h3>
               </div>
               <ul className="space-y-3">
                 {[
-                  "Propinas (opcionales)",
-                  "Compras personales y artesanía",
-                  "Bebidas adicionales",
-                  "Entrada a museos o sitios adicionales",
+                  msg.text13,
+                  msg.text14,
+                  msg.text15,
+                  msg.text16,
                 ].map((t) => (
                   <li key={t} className="flex items-start gap-3">
                     <div className="w-6 h-6 rounded-full bg-orange-50 flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -647,57 +631,54 @@ export default function OurikaPage() {
     <div className="text-center mb-20">
       <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-500 font-semibold uppercase tracking-wider text-xs backdrop-blur-sm">
         <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
-        Preparativos
-      </span>
+        {msg.span10}</span>
       <h2 className="mt-6 text-4xl md:text-6xl font-bold tracking-tight bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-600 bg-clip-text text-transparent">
-        Qué Llevar
-      </h2>
+        {msg.h25}</h2>
       <p className="mt-5 text-lg text-neutral-500 max-w-2xl mx-auto leading-relaxed">
-        Todo lo esencial para que tu aventura en el desierto sea perfecta.
-      </p>
+        {msg.p8}</p>
     </div>
 
     {/* Grid de items */}
     <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
       {[
         { 
-          title: "Calzado cómodo", 
-          desc: "Para caminar sin parar",
+          title: msg.title4, 
+          desc: msg.desc9,
           icon: <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" /></svg> // Zapato/Move
         },
         { 
-          title: "Sombrero o gorra", 
-          desc: "Protección solar esencial",
+          title: msg.title5, 
+          desc: msg.desc10,
           icon: <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" /></svg> // Sol/Sombrero
         },
         { 
-          title: "Gafas de sol", 
-          desc: "Protege tu mirada",
+          title: msg.title6, 
+          desc: msg.desc11,
           icon: <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" /><path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg> // Gafas
         },
         { 
-          title: "Protector solar", 
-          desc: "Cuida tu piel todo el día",
+          title: msg.title7, 
+          desc: msg.desc12,
           icon: <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" /></svg> // Sol
         },
         { 
-          title: "Cámara fotográfica", 
-          desc: "Captura momentos únicos",
+          title: msg.title8, 
+          desc: msg.desc13,
           icon: <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" /><path strokeLinecap="round" strokeLinejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" /></svg> // Cámara
         },
         { 
-          title: "Botella de agua", 
-          desc: "Mantente hidratado",
+          title: msg.title9, 
+          desc: msg.desc14,
           icon: <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" /></svg> // Agua
         },
         { 
-          title: "Chaqueta ligera", 
-          desc: "Para las noches frescas",
+          title: msg.title10, 
+          desc: msg.desc15,
           icon: <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" /></svg> // Chaqueta
         },
         { 
-          title: "Dinero en efectivo", 
-          desc: "Para compras locales",
+          title: msg.title11, 
+          desc: msg.desc16,
           icon: <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M21 12a2.25 2.25 0 00-2.25-2.25H15a3 3 0 11-6 0H5.25A2.25 2.25 0 003 12m18 0v6a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 18v-6m18 0V9M3 12V9m18 0a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 9m18 0V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v3" /></svg> // Wallet
         },
       ].map((item, index) => (
@@ -738,8 +719,8 @@ export default function OurikaPage() {
       <section className="py-24 bg-gray-50">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center mb-16">
-            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">Galería</span>
-            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">Galería de Fotos</h2>
+            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">{msg.span11}</span>
+            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">{msg.h26}</h2>
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -753,7 +734,7 @@ export default function OurikaPage() {
               <div key={index} className="group relative h-64 rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500">
                 <Image
                   src={src}
-                  alt={`Ourika ${index + 1}`}
+                  alt={fmt(msg.alt3, index + 1)}
                   fill
                   className="object-cover group-hover:scale-110 transition duration-700"
                 />
@@ -768,57 +749,57 @@ export default function OurikaPage() {
 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
   {[
     { 
-       nombre: "María López", 
-    pais: "España", 
+       nombre: msg.nombre1, 
+    pais: msg.pais1, 
     avatar: "ML",
-    texto: "¡Las cascadas de Ourika son magníficas! La caminata por las montañas del Atlas fue espectacular. El almuerzo tradicional en casa de un habitante estaba delicioso y era auténtico.", 
+    texto: msg.texto1, 
     rating: 5,
-    fecha: "Hace 2 semanas",
+    fecha: msg.fecha1,
     destacado: true
   },
   { 
-    nombre: "Javier Pérez", 
-    pais: "España", 
+    nombre: msg.nombre2, 
+    pais: msg.pais1, 
     avatar: "JP",
-    texto: "¡Increíble excursión de un día desde Marrakech! El valle de Ourika es impresionante, con paisajes verdes y cascadas. Nuestro guía estaba muy bien informado y la visita al pueblo bereber fue lo más destacado.", 
+    texto: msg.texto2, 
     rating: 5,
-    fecha: "Hace 1 mes",
+    fecha: msg.fecha2,
     destacado: false
   },
   { 
-    nombre: "Ana García", 
-    pais: "España", 
+    nombre: msg.nombre3, 
+    pais: msg.pais1, 
     avatar: "AG",
-    texto: "Una excursión inolvidable. Las vistas de las montañas son impresionantes y el ambiente en el valle es muy tranquilo. Perfecto para escapar del bullicio de Marrakech. Muy recomendable.", 
+    texto: msg.texto3, 
     rating: 5,
-    fecha: "Hace 3 semanas",
+    fecha: msg.fecha3,
     destacado: true
   },
   { 
-    nombre: "Lucía Fernández", 
-    pais: "España", 
+    nombre: msg.nombre4, 
+    pais: msg.pais1, 
     avatar: "LF",
-    texto: "¡Experiencia maravillosa! Las cascadas son preciosas y la ruta de senderismo es accesible para todos. El almuerzo con vistas a las montañas fue fantástico. ¡Sin duda volveré!", 
+    texto: msg.texto4, 
     rating: 5,
-    fecha: "Hace 1 semana",
+    fecha: msg.fecha4,
     destacado: false
   },
   { 
-    nombre: "Pablo Sánchez", 
-    pais: "España", 
+    nombre: msg.nombre5, 
+    pais: msg.pais1, 
     avatar: "PS",
-    texto: "¡Un valle precioso! Las cascadas son impresionantes y la caminata por las montañas fue perfecta. La visita al pueblo bereber fue muy educativa. ¡Una excursión de un día perfecta!", 
+    texto: msg.texto5, 
     rating: 5,
-    fecha: "Hace 2 meses",
+    fecha: msg.fecha5,
     destacado: true
   },
   { 
-    nombre: "Carmen Ruiz", 
-    pais: "España", 
+    nombre: msg.nombre6, 
+    pais: msg.pais1, 
     avatar: "CR",
-    texto: "¡El valle de Ourika es un lugar mágico! Las cascadas son preciosas y el ambiente es refrescante. Una excursión perfecta para familias. La organización fue excelente y el guía muy profesional. ¡Lo recomiendo encarecidamente!", 
+    texto: msg.texto6, 
     rating: 5,
-    fecha: "Hace 3 días",
+    fecha: msg.fecha6,
     destacado: false
   }
 ].map((t, index) => (
@@ -837,8 +818,7 @@ export default function OurikaPage() {
             <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
               <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
             </svg>
-            Recomendado
-          </span>
+            {msg.span12}</span>
         </div>
       )}
 
@@ -905,10 +885,9 @@ export default function OurikaPage() {
 
 {/* CTA Final */}
 <div className="mt-16 text-center">
-  <p className="text-gray-600 mb-6">¿Listo para explorar el Valle de Ourika?</p>
+  <p className="text-gray-600 mb-6">{msg.p9}</p>
   <button className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-semibold rounded-full shadow-lg shadow-emerald-500/30 hover:shadow-xl hover:shadow-emerald-500/40 hover:-translate-y-1 transition-all duration-300">
-    Reserva tu excursión
-    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    {msg.button1}<svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
     </svg>
   </button>
@@ -917,22 +896,22 @@ export default function OurikaPage() {
       <section className="py-24 bg-gray-50">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center mb-16">
-            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">Tarifas</span>
-            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">Precios y Opciones</h2>
+            <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">{msg.span13}</span>
+            <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">{msg.h27}</h2>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
 
             <div className="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl transition">
-              <h3 className="text-2xl font-bold mb-2">Individual</h3>
-              <p className="text-gray-600 mb-6">Para viajeros solos</p>
+              <h3 className="text-2xl font-bold mb-2">{msg.h33}</h3>
+              <p className="text-gray-600 mb-6">{msg.p10}</p>
               <div className="flex items-baseline gap-1 mb-2">
                 <p className="text-5xl font-bold text-gray-900">45</p>
                 <p className="text-xl text-gray-500">€</p>
               </div>
-              <p className="text-gray-500 mb-6">por persona</p>
+              <p className="text-gray-500 mb-6">{msg.p11}</p>
               <ul className="space-y-2 text-gray-700 mb-8">
-                {["Grupo compartido", "Guía en español", "Almuerzo incluido"].map((l) => (
+                {[msg.text17, msg.text18, msg.text19].map((l) => (
                   <li key={l} className="flex items-center gap-2">
                     <Icon.Check className="w-4 h-4 text-green-600" />
                     <span>{l}</span>
@@ -940,23 +919,21 @@ export default function OurikaPage() {
                 ))}
               </ul>
               <Link href="/contacto" className="block text-center bg-gray-900 text-white py-3 rounded-full font-semibold hover:bg-black transition">
-                Reservar
-              </Link>
+                {msg.link3}</Link>
             </div>
 
             <div className="relative bg-gradient-to-br from-orange-500 to-orange-600 p-8 rounded-3xl shadow-2xl shadow-orange-500/30 md:scale-105">
               <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-white text-orange-600 text-xs font-bold px-4 py-1.5 rounded-full shadow">
-                MÁS POPULAR
-              </div>
-              <h3 className="text-2xl font-bold mb-2 text-white">Pareja</h3>
-              <p className="text-orange-100 mb-6">Para 2 personas</p>
+                {msg.div1}</div>
+              <h3 className="text-2xl font-bold mb-2 text-white">{msg.h34}</h3>
+              <p className="text-orange-100 mb-6">{msg.p12}</p>
               <div className="flex items-baseline gap-1 mb-2">
                 <p className="text-5xl font-bold text-white">80</p>
                 <p className="text-xl text-orange-100">€</p>
               </div>
-              <p className="text-orange-100 mb-6">por pareja</p>
+              <p className="text-orange-100 mb-6">{msg.p13}</p>
               <ul className="space-y-2 text-white mb-8">
-                {["Todo lo del individual", "Ahorra 10€", "Atención personalizada"].map((l) => (
+                {[msg.text20, msg.text21, msg.text22].map((l) => (
                   <li key={l} className="flex items-center gap-2">
                     <Icon.Check className="w-4 h-4 text-white" />
                     <span>{l}</span>
@@ -964,20 +941,19 @@ export default function OurikaPage() {
                 ))}
               </ul>
               <Link href="/contacto" className="block text-center bg-white text-orange-600 py-3 rounded-full font-bold hover:bg-gray-100 transition">
-                Reservar
-              </Link>
+                {msg.link3}</Link>
             </div>
 
             <div className="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl transition">
-              <h3 className="text-2xl font-bold mb-2">Privado</h3>
-              <p className="text-gray-600 mb-6">Tour exclusivo</p>
+              <h3 className="text-2xl font-bold mb-2">{msg.h35}</h3>
+              <p className="text-gray-600 mb-6">{msg.p14}</p>
               <div className="flex items-baseline gap-1 mb-2">
                 <p className="text-5xl font-bold text-gray-900">150</p>
                 <p className="text-xl text-gray-500">€</p>
               </div>
-              <p className="text-gray-500 mb-6">hasta 6 personas</p>
+              <p className="text-gray-500 mb-6">{msg.p15}</p>
               <ul className="space-y-2 text-gray-700 mb-8">
-                {["Vehículo privado", "Horario flexible", "Itinerario personalizable"].map((l) => (
+                {[msg.text23, msg.text24, msg.text25].map((l) => (
                   <li key={l} className="flex items-center gap-2">
                     <Icon.Check className="w-4 h-4 text-green-600" />
                     <span>{l}</span>
@@ -985,8 +961,7 @@ export default function OurikaPage() {
                 ))}
               </ul>
               <Link href="/contacto" className="block text-center bg-gray-900 text-white py-3 rounded-full font-semibold hover:bg-black transition">
-                Reservar
-              </Link>
+                {msg.link3}</Link>
             </div>
 
           </div>
@@ -1006,25 +981,22 @@ export default function OurikaPage() {
     <div className="text-center mb-20">
       <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-500 font-semibold uppercase tracking-wider text-xs backdrop-blur-sm">
         <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
-        Dudas
-      </span>
+        {msg.span14}</span>
       <h2 className="mt-6 text-4xl md:text-6xl font-bold tracking-tight bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-600 bg-clip-text text-transparent">
-        Preguntas Frecuentes
-      </h2>
+        {msg.h28}</h2>
       <p className="mt-5 text-lg text-neutral-500 max-w-2xl mx-auto leading-relaxed">
-        Resolvemos todas tus dudas para que disfrutes de las cascadas sin preocupaciones.
-      </p>
+        {msg.p16}</p>
     </div>
 
     {/* Lista de FAQs */}
     <div className="space-y-4">
       {[
-        { q: "¿Es difícil la caminata a las cascadas?", a: "La caminata hasta la primera cascada es de dificultad moderada (45 minutos). Para las cascadas superiores se necesita mejor condición física. Hay opciones para todos los niveles." },
-        { q: "¿Puedo ir con niños?", a: "Sí, la excursión es apta para niños. La caminata hasta la primera cascada es accesible para familias, aunque se recomienda calzado adecuado." },
-        { q: "¿Qué pasa si llueve?", a: "La excursión se realiza incluso con lluvia ligera. En caso de condiciones meteorológicas adversas, te ofrecemos cambio de fecha o reembolso completo." },
-        { q: "¿Hay vegetariano en el almuerzo?", a: "Sí, ofrecemos opciones vegetarianas y veganas. Por favor, indícanos tus preferencias alimentarias al reservar." },
-        { q: "¿Puedo pagar con tarjeta?", a: "Aceptamos pagos con tarjeta online. Para compras en el valle, recomendamos llevar efectivo (dirhams marroquíes)." },
-        { q: "¿Cuál es la política de cancelación?", a: "Cancelación gratuita hasta 24 horas antes. Cancelaciones posteriores tienen un cargo del 50%." },
+        { q: msg.q1, a: msg.a1 },
+        { q: msg.q2, a: msg.a2 },
+        { q: msg.q3, a: msg.a3 },
+        { q: msg.q4, a: msg.a4 },
+        { q: msg.q5, a: msg.a5 },
+        { q: msg.q6, a: msg.a6 },
       ].map((faq, index) => (
         <details
           key={index}
@@ -1078,20 +1050,20 @@ export default function OurikaPage() {
       <section className="py-24 bg-gray-50">
         <div className="mx-auto max-w-7xl px-6 text-center">
 
-          <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">Esenciales</span>
-          <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">Lo más destacado</h2>
+          <span className="text-orange-500 font-semibold uppercase tracking-wider text-sm">{msg.span15}</span>
+          <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">{msg.h29}</h2>
 
           <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4">
 
             {[
-              "Cascadas naturales",
-              "Pueblos bereberes",
-              "Montañas del Atlas",
-              "Naturaleza verde",
-              "Río Ourika",
-              "Senderismo",
-              "Vistas increíbles",
-              "Experiencia cultural",
+              msg.text26,
+              msg.text27,
+              msg.text28,
+              msg.text29,
+              msg.text30,
+              msg.text31,
+              msg.text32,
+              msg.text33,
             ].map((item) => (
               <div key={item} className="group p-6 bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-lg hover:border-orange-200 hover:-translate-y-1 transition-all duration-300">
                 <div className="w-8 h-8 mx-auto rounded-lg bg-orange-50 flex items-center justify-center mb-3 group-hover:bg-orange-500 transition">
@@ -1119,19 +1091,17 @@ export default function OurikaPage() {
         <div className="relative text-center text-white max-w-3xl mx-auto px-6">
 
           <h2 className="text-4xl md:text-6xl font-bold tracking-tight">
-            Reserva tu excursión a <span className="bg-gradient-to-r from-orange-400 to-amber-300 bg-clip-text text-transparent">Ourika</span>
+            {msg.h210}{" "}<span className="bg-gradient-to-r from-orange-400 to-amber-300 bg-clip-text text-transparent">{msg.span2}</span>
           </h2>
 
           <p className="mt-6 text-lg md:text-xl text-gray-200 leading-relaxed">
-            Vive la naturaleza del Atlas en una experiencia inolvidable.
-          </p>
+            {msg.p17}</p>
 
           <Link
             href="/contacto"
             className="mt-10 inline-flex items-center gap-2 bg-orange-500 px-10 py-5 rounded-full font-bold shadow-lg shadow-orange-500/40 hover:bg-orange-600 hover:shadow-orange-500/60 transition"
           >
-            Reservar ahora
-            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            {msg.link4}<svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M5 12h14M13 5l7 7-7 7" />
             </svg>
           </Link>
@@ -1142,3 +1112,7 @@ export default function OurikaPage() {
     </main>
   );
 }
+
+// ===== Textos por idioma (locales/*/pages/excursions/ourika.ts) =====
+type Messages = typeof messagesEs
+const MESSAGES: Record<Locale, Messages> = { es: messagesEs, en: messagesEn }
